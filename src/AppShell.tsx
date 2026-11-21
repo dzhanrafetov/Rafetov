@@ -37,6 +37,7 @@ export type Pages = {
   Planner: ComponentType;
   SiteCheck: ComponentType;
   Builders: ComponentType;
+  Stroiteli: ComponentType;
   NotFound: ComponentType;
 };
 
@@ -100,10 +101,30 @@ function Home({ pages }: { pages: Pages }) {
   );
 }
 
+/** /stroiteli (страницата за рекламата в Meta) има свой тесен хедър и футър, без лентата за контакт. */
+const isStroiteli = (pathname: string) => /^\/stroiteli(\/|$)/.test(pathname);
+
+function SiteHeader() {
+  const { pathname } = useLocation();
+  return isStroiteli(pathname) ? null : <Header />;
+}
+
+function SiteFooter() {
+  const { pathname } = useLocation();
+  return isStroiteli(pathname) ? null : <Footer />;
+}
+
+/** Място под лепкавата лента на телефон; на /stroiteli лента няма. */
+function BottomSpacer() {
+  const { pathname } = useLocation();
+  if (isStroiteli(pathname)) return null;
+  return <div aria-hidden className="lg:hidden" style={{ height: "calc(4.5rem + env(safe-area-inset-bottom, 0px))" }} />;
+}
+
 /** Общите бутони за контакт; страницата за строители има своя лепкава лента в нейния вид. */
 function SiteContact() {
   const { pathname } = useLocation();
-  if (pathname === "/stroitelstvo") return null;
+  if (pathname === "/stroitelstvo" || isStroiteli(pathname)) return null;
   return (
     <>
       <FloatingContact />
@@ -129,11 +150,11 @@ export default function AppShell({
   /** Само за браузъра (Analytics и др.). */
   children?: React.ReactNode;
 }) {
-  const { PrivacyPolicy, LegalNotice, BlogIndex, BlogPost, ServicePage, ProjectPage, ProjectsIndex, AboutPage, Planner, SiteCheck, Builders, NotFound } = pages;
+  const { PrivacyPolicy, LegalNotice, BlogIndex, BlogPost, ServicePage, ProjectPage, ProjectsIndex, AboutPage, Planner, SiteCheck, Builders, Stroiteli, NotFound } = pages;
   return (
     <LanguageProvider initialLang={initialLang}>
       <ScrollManager />
-      <Header />
+      <SiteHeader />
       <Suspense fallback={<Loader />}>
         <Routes>
           {PREFIXES.map((p) => (
@@ -154,14 +175,17 @@ export default function AppShell({
           ))}
           {/* Само на български: целта на линка в биото на видеата за строители. */}
           <Route path="/stroitelstvo" element={<Builders />} />
+          {/* Страницата за рекламата в Meta (отделна от /stroitelstvo) и благодарността след формата. */}
+          <Route path="/stroiteli" element={<Stroiteli />} />
+          <Route path="/stroiteli/blagodarya" element={<Stroiteli />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
-      <Footer />
+      <SiteFooter />
       <SiteContact />
       {/* Резервира мястото под лепкавата лента — иначе тя закрива дъното на всяка страница
           (вкл. бутона „Изпрати запитване“) и тапът попада в „Обади се“. */}
-      <div aria-hidden className="lg:hidden" style={{ height: "calc(4.5rem + env(safe-area-inset-bottom, 0px))" }} />
+      <BottomSpacer />
       {children}
     </LanguageProvider>
   );

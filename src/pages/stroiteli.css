@@ -1,0 +1,527 @@
+/* Стилове на /stroiteli — пренесени от reklama-meta/ramka/ramka-f.html, всичко е под .st */
+.st {
+      --bg: #F4F2ED;
+      --ink: #161616;
+      --muted: #57544E;
+      --line: #D6D1C6;
+      --surface: #FFFFFF;
+      --accent: #FFC20E;
+      --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius: 3px;
+      --col: 560px;
+      --wide: 880px;
+      --gutter: 20px;
+    }
+.st *, .st *::before, .st *::after {
+      box-sizing: border-box;
+    }
+.st {
+      background-color: var(--bg);
+      color: var(--ink);
+      -webkit-text-size-adjust: 100%;
+    }
+.st {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.5;
+      background-color: var(--bg);
+      color: var(--ink);
+      overflow-x: clip;
+    }
+.st h1, .st p, .st figure {
+      margin: 0;
+    }
+.st img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+.st a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-decoration-color: var(--muted);
+      text-underline-offset: 3px;
+    }
+.st a:hover {
+      text-decoration-thickness: 2px;
+      text-decoration-color: var(--ink);
+    }
+.st a:focus-visible, .st button:focus-visible, .st input:focus-visible, .st [tabindex="-1"]:focus {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+.st .col {
+      width: 100%;
+      max-width: var(--col);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+.st .site-header {
+      padding-top: 12px;
+    }
+.st .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+.st .brand {
+      font-family: var(--sans);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      line-height: 1;
+    }
+.st .header-phone {
+      font-family: var(--mono);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      padding-block: 10px;
+      line-height: 1;
+    }
+.st .header-phone:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 4px;
+    }
+.st .intro {
+      padding-top: 36px;
+    }
+.st h1 {
+      font-family: var(--sans);
+      font-size: clamp(1.75rem, 6vw, 2.375rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+.st .lead {
+      margin-top: 14px;
+      font-size: 1.125rem;
+      line-height: 1.45;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+.st .form-section {
+      margin-top: 28px;
+    }
+.st .lead-form {
+      display: grid;
+      gap: 18px;
+    }
+.st .field {
+      display: grid;
+      gap: 6px;
+    }
+.st .field label {
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+.st .field input {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 14px;
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.4;
+      color: var(--ink);
+      background-color: var(--surface);
+      border: 1.5px solid var(--muted);
+      border-radius: var(--radius);
+      appearance: none;
+    }
+.st .field input::placeholder {
+      color: var(--muted);
+      opacity: 1;
+    }
+.st .field input:hover, .st .field input:focus {
+      border-color: var(--ink);
+    }
+.st .field input:focus {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+.st .submit-btn {
+      width: 100%;
+      min-height: 56px;
+      margin-top: 4px;
+      padding: 14px 20px;
+      font-family: var(--sans);
+      font-size: 1.125rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+      background-color: var(--accent);
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius);
+      cursor: pointer;
+      appearance: none;
+    }
+.st .submit-btn:hover {
+      outline: 1.5px solid var(--ink);
+      outline-offset: -4px;
+    }
+.st .submit-btn:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+.st .team {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      min-width: 0;
+    }
+.st .team legend {
+      padding: 0;
+      margin-bottom: 6px;
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+.st .team-opts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+.st .team-opts label {
+      position: relative;
+      cursor: pointer;
+    }
+.st .team-opts input {
+      position: absolute;
+      opacity: 0;
+      inset: 0;
+      margin: 0;
+      cursor: pointer;
+    }
+.st .team-opts span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 8px 6px;
+      font-size: 1rem;
+      font-weight: 500;
+      white-space: nowrap;
+      background-color: var(--surface);
+      border: 1.5px solid var(--muted);
+      border-radius: var(--radius);
+    }
+.st .team-opts label:hover span {
+      border-color: var(--ink);
+    }
+.st .team-opts input:checked + span {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+.st .team-opts input:focus-visible + span {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+.st .privacy {
+      margin-top: -8px;
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+.st .privacy a {
+      color: var(--muted);
+    }
+.st .back-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 56px;
+      margin-top: 32px;
+      padding: 14px 20px;
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      background-color: var(--accent);
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius);
+    }
+.st .back-btn:hover {
+      text-decoration: none;
+      outline: 1.5px solid var(--ink);
+      outline-offset: -4px;
+    }
+.st {
+      scroll-behavior: smooth;
+    }
+.st .shot {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: zoom-in;
+      border-radius: 14px;
+    }
+.st .shot:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+.st .domain {
+      display: inline-block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 0.8125rem;
+    }
+.st .lightbox {
+      width: 100%;
+      max-width: 100%;
+      height: 100%;
+      max-height: 100%;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: rgba(22, 22, 22, 0.92);
+    }
+.st .lightbox[open] {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+.st .lightbox::backdrop {
+      background: rgba(22, 22, 22, 0.92);
+    }
+.st .lightbox-close {
+      align-self: flex-end;
+      min-height: 48px;
+      margin: 8px 8px 0;
+      padding: 10px 16px;
+      font-family: var(--sans);
+      font-size: 1rem;
+      font-weight: 500;
+      color: #F4F2ED;
+      background: none;
+      border: 1.5px solid #F4F2ED;
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+.st .lightbox-scroll {
+      flex: 1;
+      width: 100%;
+      overflow-y: auto;
+      padding: 12px var(--gutter) 24px;
+    }
+.st .lightbox img {
+      width: 100%;
+      max-width: 420px;
+      margin-inline: auto;
+      border-radius: 14px;
+    }
+.st .lightbox-domain {
+      margin-top: 10px;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 0.875rem;
+      color: #D6D1C6;
+    }
+.st .form-note {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+.st .form-done {
+      padding-block: 20px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      font-size: 1.125rem;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--ink);
+      text-wrap: pretty;
+    }
+.st .proof {
+      margin-top: 44px;
+      padding-top: 32px;
+      border-top: 1px solid var(--line);
+    }
+.st .proof-text {
+      font-size: 1.125rem;
+      line-height: 1.5;
+      color: var(--ink);
+      text-wrap: pretty;
+    }
+.st .proof-text strong {
+      font-weight: 700;
+    }
+.st .proof-note {
+      margin-top: 6px;
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+.st .proof-second {
+      margin-top: 24px;
+    }
+.st .proof-shot {
+      margin-top: 16px;
+    }
+.st .proof-shot .shot {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+.st .quotes {
+      margin: 28px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 20px;
+    }
+.st .quote {
+      margin: 0;
+      padding-left: 14px;
+      border-left: 2px solid var(--line);
+    }
+.st .quote p {
+      font-size: 1.0625rem;
+      line-height: 1.5;
+      color: var(--ink);
+      text-wrap: pretty;
+    }
+.st .quote footer {
+      margin-top: 6px;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+.st .trust {
+      margin-top: 10px;
+      font-size: 1rem;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+.st .sites-band {
+      width: 100%;
+      max-width: var(--wide);
+      margin: 28px auto 0;
+    }
+.st .sites-strip {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: min(58%, 230px);
+      gap: 14px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      padding: 0 var(--gutter) 8px;
+      scroll-padding-inline: var(--gutter);
+      scrollbar-width: thin;
+      scrollbar-color: var(--line) transparent;
+    }
+.st .site-item {
+      scroll-snap-align: start;
+    }
+.st .site-item a { color: inherit; text-decoration: none; display: block; }
+.st .site-item b { color: var(--ink); font-weight: 500; }
+.st .site-item img {
+      width: 100%;
+      aspect-ratio: 585 / 996;
+      object-fit: cover;
+      object-position: top;
+      border: 1px solid #161616;
+      border-radius: 14px;
+      background-color: var(--surface);
+    }
+.st .site-item figcaption {
+      margin-top: 8px;
+      font-family: var(--mono);
+      font-size: 0.875rem;
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+.st .site-footer {
+      margin-top: 40px;
+      padding-bottom: 44px;
+    }
+.st .footer-inner {
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+.st .contact-line {
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--ink);
+      text-wrap: pretty;
+    }
+.st .contact-line a {
+      font-weight: 500;
+    }
+.st .mono-phone {
+      font-family: var(--mono);
+      font-size: 0.9375rem;
+      white-space: nowrap;
+    }
+.st .colophon {
+      margin-top: 24px;
+      font-family: var(--mono);
+      font-size: 0.875rem;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+.st .colophon a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+.st .colophon a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+@media (min-width: 720px) {
+.st .site-header {
+        padding-top: 20px;
+      }
+.st .intro {
+        padding-top: 52px;
+      }
+.st .form-section {
+        margin-top: 32px;
+      }
+.st .proof {
+        margin-top: 56px;
+        padding-top: 40px;
+      }
+.st .sites-band {
+        margin-top: 32px;
+      }
+.st .sites-strip {
+        grid-auto-flow: row;
+        grid-auto-columns: unset;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        overflow-x: visible;
+        scroll-snap-type: none;
+        padding: 0 var(--gutter);
+      }
+.st .site-footer {
+        margin-top: 52px;
+        padding-bottom: 56px;
+      }
+}
+
+.st { min-height: 100vh; }
+
+/* Като в рамката: българските форми на буквите (сайтът ги изключва глобално с locl 0). */
+.st, .st * { font-feature-settings: normal; }

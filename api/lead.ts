@@ -15,6 +15,13 @@ type Lead = {
   lang?: string;
   page?: string;
   source?: string;
+  /** Само от страницата за строители (/stroitelstvo): дейност, какво трябва, бюджет за сайта. По желание за другите форми. */
+  trade?: string;
+  need?: string;
+  budget?: string;
+  /** Само от /stroiteli: колко души работят и „дейност и град“. */
+  team?: string;
+  work?: string;
   /** Скрито поле: попълват го само ботове. */
   website?: string;
 };
@@ -47,6 +54,11 @@ export async function POST(request: Request): Promise<Response> {
     lang: clean(body.lang),
     page: clean(body.page),
     source: clean(body.source),
+    trade: clean(body.trade),
+    need: clean(body.need),
+    budget: clean(body.budget),
+    team: clean(body.team),
+    work: clean(body.work),
   };
   if (!lead.phone && !lead.email) return Response.json({ ok: false, error: "no_contact" }, { status: 400 });
 
@@ -57,6 +69,11 @@ export async function POST(request: Request): Promise<Response> {
     lead.email && `✉️ ${esc(lead.email)}`,
     lead.service && `🧩 ${esc(lead.service)}`,
     lead.reply && `💬 Да отговорим: ${esc(lead.reply)}`,
+    lead.trade && `🏗 Дейност: ${esc(lead.trade)}`,
+    lead.need && `🎯 Трябва: ${esc(lead.need)}`,
+    lead.budget && `💶 Бюджет за сайта: ${esc(lead.budget)}`,
+    lead.work && `🏗 Дейност и град: ${esc(lead.work)}`,
+    lead.team && `👷 Колко души: ${esc(lead.team)}`,
     lead.message && `\n${esc(lead.message)}`,
     "",
     [lead.lang && `🌐 ${esc(lead.lang)}`, lead.page && esc(lead.page), lead.source && esc(lead.source)].filter(Boolean).join(" · "),

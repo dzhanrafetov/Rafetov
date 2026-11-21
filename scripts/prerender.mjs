@@ -50,7 +50,7 @@ const abs = (p) => `${SITE_ORIGIN}${p}`;
 const esc = (s) => s.replace(/&/g, "&amp;");
 const withLang = (p, lang) => (lang === "bg" ? p : p === "/" ? `/${lang}` : `/${lang}${p}`);
 
-const urls = routes.map((r) => {
+const urls = routes.filter((r) => r.sitemap !== false).map((r) => {
   const alts = ["bg", "en", "de", "nl"]
     .filter((l) => r.alternates[l])
     .map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${esc(abs(withLang(r.alternates[l], l)))}" />`)
@@ -75,4 +75,4 @@ ${urls.join("\n")}
 await fs.writeFile(path.join(DIST, "sitemap.xml"), sitemap, "utf8");
 
 await fs.rm(path.join(DIST, "server"), { recursive: true, force: true });
-console.log(`prerender: ${written} страници, sitemap с ${routes.length} адреса`);
+console.log(`prerender: ${written} страници, sitemap с ${urls.length} адреса`);

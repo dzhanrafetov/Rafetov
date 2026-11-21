@@ -26,6 +26,7 @@ const pages: Pages = {
   Planner: React.lazy(() => import("./pages/Planner")),
   SiteCheck: React.lazy(() => import("./pages/SiteCheck")),
   Builders: React.lazy(() => import("./pages/Builders")),
+  Stroiteli: React.lazy(() => import("./pages/Stroiteli")),
   NotFound: React.lazy(() => import("./pages/NotFound")),
 };
 

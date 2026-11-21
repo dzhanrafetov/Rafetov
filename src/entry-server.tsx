@@ -27,6 +27,7 @@ import AboutPage from "./pages/AboutPage";
 import Planner from "./pages/Planner";
 import SiteCheck from "./pages/SiteCheck";
 import Builders, { BUILDERS_PATH } from "./pages/Builders";
+import Stroiteli, { STROITELI_PATH, STROITELI_THANKS_PATH } from "./pages/Stroiteli";
 import NotFound from "./pages/NotFound";
 import { SeoCollectorContext, headToHtml, type HeadData } from "./seo/head";
 import { LANGS, langFromPath, withLang, type Lang } from "./i18n";
@@ -38,7 +39,7 @@ import { AUDIT_BASE, PLANNER_BASE } from "./constants/tools";
 
 const pages: Pages = {
   Hero, About, Services, Tools, Guarantees, Market, Portfolio, Reviews, BlogTeaser, Contact,
-  PrivacyPolicy, LegalNotice, BlogIndex, BlogPost, ServicePage, ProjectPage, ProjectsIndex, AboutPage, Planner, SiteCheck, Builders, NotFound,
+  PrivacyPolicy, LegalNotice, BlogIndex, BlogPost, ServicePage, ProjectPage, ProjectsIndex, AboutPage, Planner, SiteCheck, Builders, Stroiteli, NotFound,
 };
 
 export type RouteEntry = {
@@ -52,6 +53,8 @@ export type RouteEntry = {
   lastmod: string;
   changefreq: "weekly" | "monthly" | "yearly";
   priority: number;
+  /** false = пререндерира се, но не влиза в sitemap.xml (страници само за реклами). */
+  sitemap?: false;
 };
 
 const LEGAL_LASTMOD = "2026-09-06";
@@ -81,6 +84,9 @@ export function getRoutes(): RouteEntry[] {
     out.push({ url: withLang(PLANNER_BASE[lang], lang), lang, path: PLANNER_BASE[lang], alternates: { ...PLANNER_BASE }, lastmod: BUILD_DATE, changefreq: "monthly", priority: 0.8 });
     out.push({ url: withLang(AUDIT_BASE[lang], lang), lang, path: AUDIT_BASE[lang], alternates: { ...AUDIT_BASE }, lastmod: BUILD_DATE, changefreq: "monthly", priority: 0.8 });
     if (lang === "bg") out.push({ url: BUILDERS_PATH, lang, path: BUILDERS_PATH, alternates: { bg: BUILDERS_PATH }, lastmod: BUILD_DATE, changefreq: "monthly", priority: 0.8 });
+    if (lang === "bg") {
+      for (const p of [STROITELI_PATH, STROITELI_THANKS_PATH]) out.push({ url: p, lang, path: p, alternates: { bg: p }, lastmod: BUILD_DATE, changefreq: "monthly", priority: 0.1, sitemap: false });
+    }
     out.push({ url: withLang("/privacy", lang), lang, path: "/privacy", alternates: same("/privacy"), lastmod: LEGAL_LASTMOD, changefreq: "yearly", priority: 0.3 });
     out.push({ url: withLang("/legal", lang), lang, path: "/legal", alternates: same("/legal"), lastmod: LEGAL_LASTMOD, changefreq: "yearly", priority: 0.3 });
   }
