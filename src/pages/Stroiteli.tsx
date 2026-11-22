@@ -10,7 +10,7 @@ import css from "./stroiteli.css?raw";
 import { useSeo } from "../hooks/useSeo";
 import { useLang } from "../i18n";
 import ConsentBanner from "../components/ConsentBanner";
-import { trackPixel } from "../service/metaPixel";
+import { openConsent, trackPixel } from "../service/metaPixel";
 import { attributionLine } from "../service/attribution";
 import sendEmail from "../service/emailService";
 
@@ -300,7 +300,8 @@ function Landing() {
               <a className="mono-phone" href={PHONE_HREF} onClick={() => trackPixel("Contact", { content_name: "stroiteli_phone" })}>{PHONE_TEXT}</a>.
             </p>
             <p className="colophon">
-              Rafetov · <a href="/">rafetov.com</a>
+              Rafetov · <a href="/">rafetov.com</a> ·{" "}
+              <a href="#bisquitki" onClick={(e) => { e.preventDefault(); openConsent(); }}>Бисквитки</a>
             </p>
           </div>
         </div>
