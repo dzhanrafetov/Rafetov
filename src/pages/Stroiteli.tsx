@@ -9,8 +9,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import css from "./stroiteli.css?raw";
 import { useSeo } from "../hooks/useSeo";
 import { useLang } from "../i18n";
-import ConsentBanner from "../components/ConsentBanner";
-import { openConsent, trackPixel } from "../service/metaPixel";
+import { startPixelWithoutBanner, trackPixel } from "../service/metaPixel";
 import { attributionLine } from "../service/attribution";
 import sendEmail from "../service/emailService";
 
@@ -175,7 +174,8 @@ function LeadForm() {
         </p>
       )}
       <p className="privacy">
-        Ползвам номера ти само за да ти звънна за това запитване. <a href="/privacy" target="_blank" rel="noopener">Лични данни</a>
+        Ползвам номера ти само за да ти звънна за това запитване. Страницата ползва Meta Pixel, за да виждам коя реклама работи.{" "}
+        <a href="/privacy" target="_blank" rel="noopener">Лични данни</a>
       </p>
 
       <p className="form-note">
@@ -300,8 +300,7 @@ function Landing() {
               <a className="mono-phone" href={PHONE_HREF} onClick={() => trackPixel("Contact", { content_name: "stroiteli_phone" })}>{PHONE_TEXT}</a>.
             </p>
             <p className="colophon">
-              Rafetov · <a href="/">rafetov.com</a> ·{" "}
-              <a href="#bisquitki" onClick={(e) => { e.preventDefault(); openConsent(); }}>Бисквитки</a>
+              Rafetov · <a href="/">rafetov.com</a>
             </p>
           </div>
         </div>
@@ -370,6 +369,10 @@ export default function Stroiteli() {
   const { pathname } = useLocation();
   const thanks = pathname.replace(/\/$/, "") === STROITELI_THANKS_PATH;
   useOnlyBg();
+  // Пикселът тръгва веднага, без банер (виж startPixelWithoutBanner).
+  useEffect(() => {
+    startPixelWithoutBanner();
+  }, []);
   useSeo({
     title: thanks ? "Записах ти номера | Rafetov" : "За какви обекти искаш да ти звънят? | Rafetov",
     description: "Правя сайта и рекламата във Facebook и Instagram за строителни фирми и майстори. Ти вдигаш телефона.",
@@ -383,7 +386,6 @@ export default function Stroiteli() {
       <style dangerouslySetInnerHTML={{ __html: THANKS_CSS }} />
       <Header />
       {thanks ? <Thanks /> : <Landing />}
-      <ConsentBanner />
     </div>
   );
 }

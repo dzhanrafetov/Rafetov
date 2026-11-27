@@ -97,9 +97,23 @@ export function startPixel(justGranted = false) {
   window.fbq?.("track", "PageView");
 }
 
-/** Стандартно събитие. Нищо не прави без ID и съгласие. */
+/**
+ * Само за /stroiteli (решение на Джан, 27 ное 2026, за първите седмици на рекламата): пикселът тръгва веднага, без банер,
+ * както на taupe.bg. Политиката за поверителност го описва така. Отказ може да се даде от „Отказвам“ (ако банерът се покаже другаде)
+ * — тогава не тръгва и тук.
+ */
+export function startPixelWithoutBanner() {
+  if (typeof window === "undefined" || !PIXEL_ID || started) return;
+  if (getConsent() === "denied") return;
+  started = true;
+  installFbq();
+  window.fbq?.("init", PIXEL_ID);
+  window.fbq?.("track", "PageView");
+}
+
+/** Стандартно събитие. Нищо не прави, ако пикселът не е тръгнал (няма ID, няма съгласие или е отказан). */
 export function trackPixel(event: "Lead" | "Contact", params?: Record<string, string>) {
-  if (!started || getConsent() !== "granted") return;
+  if (!started || getConsent() === "denied") return;
   window.fbq?.("track", event, params ?? {});
 }
 
