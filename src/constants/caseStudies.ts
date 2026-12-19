@@ -246,6 +246,36 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     ["Katalog mit Druck-, Präsentations- und Werbeartikeln", "Preis inkl. MwSt. für jede Auflage sofort, ohne Anfrage", "Datei-Upload mit kostenloser Prüfung, Vorlagen im exakten Format oder Design-Auftrag", "Versand mit Econt an Adresse oder Filiale oder Abholung in der Druckerei", "Admin-Bereich für Produkte, Preise, Dateien und Bestellungen"],
     ["Catalogus met drukwerk, presentatiemateriaal en relatiegeschenken", "Prijs met btw voor elke oplage meteen, zonder offerteaanvraag", "Bestand uploaden met gratis controle, sjablonen op exact formaat of een ontwerp bestellen", "Levering met Econt naar adres of kantoor, of afhalen bij de drukkerij", "Beheerpaneel voor producten, prijzen, bestanden en bestellingen"],
   ),
+  "concrete-art": cs(
+    ["Отделна страница за всяка от 11-те системи: смола, микроцимент, каменен килим", "Реализирани обекти и сравнения преди и след", "Кой под за какво помещение, като първа насока", "Запитване за оферта с форма, WhatsApp или телефон", "Админ панел за снимки, текстове и запитвания"],
+    ["A page for each of the 11 systems: resin, microcement, stone carpet", "Completed projects and before-and-after comparisons", "Which floor suits which room, as a first guide", "Quote request by form, WhatsApp or phone", "Admin panel for photos, texts and enquiries"],
+    ["Eine Seite für jedes der 11 Systeme: Harz, Mikrozement, Steinteppich", "Referenzen und Vorher-Nachher-Vergleiche", "Welcher Boden für welchen Raum, als erste Orientierung", "Angebotsanfrage per Formular, WhatsApp oder Telefon", "Admin-Bereich für Fotos, Texte und Anfragen"],
+    ["Een pagina voor elk van de 11 systemen: hars, microcement, steentapijt", "Gerealiseerde projecten en voor-en-navergelijkingen", "Welke vloer bij welke ruimte past, als eerste houvast", "Offerteaanvraag via formulier, WhatsApp of telefoon", "Beheerpaneel voor foto’s, teksten en aanvragen"],
+  ),
+  krisped: cs(
+    ["Митническо представителство, гаранции за транзит и хладилен транспорт", "Представителство пред БАБХ с отделен телефон", "Страници за офисите в Свиленград и Видин", "Документите се пращат през WhatsApp или Viber преди границата", "Пет езика: български, английски, немски, турски и румънски"],
+    ["Customs representation, transit guarantees and refrigerated transport", "Representation before the food safety agency, with its own phone line", "Pages for the offices in Svilengrad and Vidin", "Documents sent via WhatsApp or Viber before the border", "Five languages: Bulgarian, English, German, Turkish and Romanian"],
+    ["Zollvertretung, Transitbürgschaften und Kühltransport", "Vertretung bei der Lebensmittelbehörde mit eigener Telefonnummer", "Seiten für die Büros in Swilengrad und Widin", "Dokumente per WhatsApp oder Viber schon vor der Grenze", "Fünf Sprachen: Bulgarisch, Englisch, Deutsch, Türkisch und Rumänisch"],
+    ["Douanevertegenwoordiging, transitgaranties en koeltransport", "Vertegenwoordiging bij de voedselveiligheidsdienst met een eigen nummer", "Pagina’s voor de kantoren in Svilengrad en Vidin", "Documenten via WhatsApp of Viber al vóór de grens", "Vijf talen: Bulgaars, Engels, Duits, Turks en Roemeens"],
+  ),
+  masterwalls: cs(
+    ["Страница за всяка от шестте услуги", "Реални обекти от Норвегия и Дания", "Сравнения преди и след с плъзгач", "Квалификациите от Норвегия с документите", "Страници за София и Варна, съвети и запитване в четири стъпки"],
+    ["A page for each of the six services", "Real projects from Norway and Denmark", "Before-and-after comparisons with a slider", "The Norwegian qualifications with the documents", "Pages for Sofia and Varna, advice articles and a four-step enquiry"],
+    ["Eine Seite für jede der sechs Leistungen", "Echte Projekte aus Norwegen und Dänemark", "Vorher-Nachher-Vergleiche mit Schieberegler", "Die norwegischen Qualifikationen mit den Nachweisen", "Seiten für Sofia und Warna, Ratgeber und Anfrage in vier Schritten"],
+    ["Een pagina voor elk van de zes diensten", "Echte projecten uit Noorwegen en Denemarken", "Voor-en-navergelijkingen met een schuifbalk", "De Noorse kwalificaties met de documenten", "Pagina’s voor Sofia en Varna, advies en een aanvraag in vier stappen"],
+  ),
+  arugen: cs(
+    ["Акациев и полифлорен мед и комплекти по избор", "Поръчка без регистрация и наложен платеж", "Доставка с Еконт до офис, Еконтомат или адрес", "Рецепти и блог за меда", "Админ панел за поръчките"],
+    ["Acacia and wildflower honey, plus bundles of your choice", "Ordering without registration and cash on delivery", "Econt delivery to an office, parcel locker or address", "Honey recipes and a blog", "Admin panel for orders"],
+    ["Akazien- und Blütenhonig sowie frei kombinierbare Sets", "Bestellung ohne Registrierung und Zahlung per Nachnahme", "Versand mit Econt an Filiale, Paketautomat oder Adresse", "Rezepte und ein Blog rund um Honig", "Admin-Bereich für Bestellungen"],
+    ["Acaciahoning en bloemenhoning, plus zelf samengestelde sets", "Bestellen zonder registratie en betalen bij levering", "Levering met Econt naar kantoor, pakketautomaat of adres", "Recepten en een blog over honing", "Beheerpaneel voor bestellingen"],
+  ),
+  burgundy: cs(
+    ["Представяне на сградата и квартала", "Свободни апартаменти и схема на плащане", "Запитване за апартамент, офис или паркомясто", "Форма за предлагане на парцел", "Админ панел за цени и статус на обектите"],
+    ["The building and the neighbourhood presented", "Available apartments and the payment plan", "Enquiry for an apartment, office or parking space", "Form for offering a land plot", "Admin panel for prices and unit status"],
+    ["Vorstellung des Gebäudes und des Viertels", "Freie Wohnungen und Zahlungsplan", "Anfrage für Wohnung, Büro oder Stellplatz", "Formular für Grundstücksangebote", "Admin-Bereich für Preise und Status der Einheiten"],
+    ["Het gebouw en de wijk in beeld", "Beschikbare appartementen en het betalingsschema", "Aanvraag voor een appartement, kantoor of parkeerplaats", "Formulier om grond aan te bieden", "Beheerpaneel voor prijzen en status van de units"],
+  ),
   "gs-aluminium": cs(
     ["Нова визия на мястото на стария сайт", "Страница за всяка от осемте системи", "3D конфигуратор за пергола, веранда, зимна градина и навес", "Запитване за безплатен оглед със снимки на мястото"],
     ["A new look replacing the old site", "A page for each of the eight systems", "3D configurator for pergolas, verandas, conservatories and carports", "Request for a free site visit with photos of the place"],

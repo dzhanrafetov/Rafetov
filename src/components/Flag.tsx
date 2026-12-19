@@ -1,6 +1,6 @@
 import { useId } from "react";
 
-export type FlagCode = "NL" | "BG" | "DE" | "BE" | "GB" | "ES" | "NO";
+export type FlagCode = "NL" | "BG" | "DE" | "BE" | "GB" | "ES" | "NO" | "FR";
 
 /**
  * SVG знамена вместо емоджи — Windows не рисува емоджи знамена и показва само буквите („BG“, „DE“).
@@ -40,6 +40,15 @@ export default function Flag({ code, className = "" }: { code: FlagCode; classNa
           <rect width="1" height="2" fill="#000" />
           <rect x="1" width="1" height="2" fill="#FDDA24" />
           <rect x="2" width="1" height="2" fill="#EF3340" />
+        </>
+      );
+      break;
+    case "FR":
+      body = (
+        <>
+          <rect width="1" height="2" fill="#002395" />
+          <rect x="1" width="1" height="2" fill="#fff" />
+          <rect x="2" width="1" height="2" fill="#ED2939" />
         </>
       );
       break;

@@ -54,6 +54,7 @@ const en: Dict = {
     GB: "United Kingdom",
     ES: "Spain",
     NO: "Norway",
+    FR: "France",
   },
   services: {
     eyebrow: "services",
@@ -196,6 +197,11 @@ const en: Dict = {
       "gs-aluminium": "New four-language website for GS Aluminium from Ruse: conservatories, pergolas, verandas, carports and windows. A completely new look replacing the old site, a 3D configurator, photos and video from real projects and a request for a free site visit.",
       czpo: "Complete training platform for a licensed vocational training centre in Varna, with separate accounts for admins, teachers, students and Employment Agency inspectors. Online applications, training groups and schedules, live online lessons with attendance reports, course materials and tests with automatic scoring.",
       printtopia: "Online shop for a print house: flyers, business cards, brochures, display materials and branded gifts. The price with VAT for the chosen quantity shows at once, the customer uploads a file with a free check or orders a design, and delivery goes through Econt. The owner adds products, changes prices and handles orders from a custom admin panel.",
+      "concrete-art": "French-language website for Concrete Art from Arnouville, north of Paris: epoxy resin floors, microcement and stone carpet for homes, garages, shops and commercial kitchens. A page for each system, completed projects with before and after, and quote requests by phone, WhatsApp or form. The owner changes photos and texts and sees enquiries in a custom admin panel.",
+      krisped: "Website in five languages for KRISPED from Svilengrad and Vidin: customs representation, transit guarantees and refrigerated transport between Turkey and Europe. Separate pages for each service and both offices, documents sent quickly via WhatsApp and Viber, and a quote request.",
+      masterwalls: "Website for MASTER WALLS BG: machine plastering, sanding, painting, drywall and facades for houses and apartments in Sofia and Varna. Real projects from Norway and Denmark, before-and-after comparisons, a qualifications page, advice articles and an enquiry in four short steps.",
+      arugen: "Online shop for organic honey from a family apiary near Popovo: acacia and wildflower honey in jars and bundles of your choice. Ordering without registration, cash on delivery and Econt shipping, with the delivery cost shown before the order is sent. Orders are handled in a custom admin panel, and the shop comes with recipes and a blog.",
+      burgundy: "Website for BURGUNDY, a boutique residential building in Banishora, Sofia, with the project vision, available apartments, the payment plan and an enquiry form. A separate form for offering land plots, and availability is updated from an admin panel.",
     },
   },
   reviews: {

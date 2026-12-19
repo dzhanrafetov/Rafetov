@@ -54,6 +54,7 @@ const de: Dict = {
     GB: "Großbritannien",
     ES: "Spanien",
     NO: "Norwegen",
+    FR: "Frankreich",
   },
   services: {
     eyebrow: "Leistungen",
@@ -196,6 +197,11 @@ const de: Dict = {
       "gs-aluminium": "Neue Website in vier Sprachen für GS Aluminium aus Russe: Wintergärten, Pergolen, Terrassendächer, Carports und Fenster. Ein komplett neuer Auftritt anstelle der alten Website, 3D-Konfigurator, Fotos und Videos von echten Projekten und Anfrage für einen kostenlosen Vor-Ort-Termin.",
       czpo: "Komplette Schulungsplattform für ein lizenziertes Berufsbildungszentrum in Warna, mit eigenen Bereichen für Administratoren, Lehrkräfte, Teilnehmende und Prüfer der Arbeitsagentur. Online-Bewerbung, Kursgruppen und Stundenpläne, Live-Unterricht mit Anwesenheitsberichten, Lernmaterialien und Tests mit automatischer Auswertung.",
       printtopia: "Onlineshop für eine Druckerei: Flyer, Visitenkarten, Broschüren, Werbematerialien und Werbegeschenke. Der Preis inkl. MwSt. für die gewählte Auflage ist sofort sichtbar, die Datei wird mit kostenloser Prüfung hochgeladen oder ein Design bestellt, Versand über Econt. Der Inhaber legt Produkte an, ändert Preise und bearbeitet Bestellungen in einem eigenen Admin-Bereich.",
+      "concrete-art": "Französischsprachige Website für Concrete Art aus Arnouville nördlich von Paris: Epoxidharzböden, Mikrozement und Steinteppich für Wohnungen, Garagen, Läden und Profiküchen. Eine Seite für jedes System, Referenzen mit Vorher-Nachher-Vergleich und Angebotsanfrage per Telefon, WhatsApp oder Formular. Der Inhaber tauscht Fotos und Texte selbst aus und sieht die Anfragen in einem eigenen Admin-Bereich.",
+      krisped: "Website in fünf Sprachen für KRISPED aus Swilengrad und Widin: Zollvertretung, Transitbürgschaften und Kühltransport zwischen der Türkei und Europa. Eigene Seiten für jede Leistung und beide Büros, Dokumente schnell per WhatsApp und Viber senden und eine Angebotsanfrage.",
+      masterwalls: "Website für MASTER WALLS BG: maschinelles Spachteln, Schleifen, Malerarbeiten, Trockenbau und Fassaden für Häuser und Wohnungen in Sofia und Warna. Echte Projekte aus Norwegen und Dänemark, Vorher-Nachher-Vergleiche, eine Seite mit den Qualifikationen, Ratgeber und eine Anfrage in vier kurzen Schritten.",
+      arugen: "Onlineshop für Bio-Honig aus einer Familienimkerei bei Popowo: Akazien- und Blütenhonig im Glas und in frei kombinierbaren Sets. Bestellung ohne Registrierung, Zahlung per Nachnahme und Versand mit Econt, die Versandkosten sind vor dem Absenden sichtbar. Bestellungen werden in einem eigenen Admin-Bereich bearbeitet, dazu gibt es Rezepte und einen Blog.",
+      burgundy: "Website für BURGUNDY, ein Boutique-Wohngebäude im Viertel Banischora in Sofia, mit Projektvorstellung, freien Wohnungen, Zahlungsplan und Anfrageformular. Dazu ein eigenes Formular für Grundstücksangebote, die Verfügbarkeit wird im Admin-Bereich gepflegt.",
     },
   },
   reviews: {

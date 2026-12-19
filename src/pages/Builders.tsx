@@ -68,16 +68,19 @@ const PAINS = [
 const WORK: { id: string; place: string; note: string }[] = [
   { id: "nn-bau", place: "Дуисбург", note: "Саниране, хидроизолация" },
   { id: "bk-handwerk", place: "Мюнхен", note: "PVC дограма, щори" },
+  { id: "concrete-art", place: "Арнувил, Франция", note: "Подове от смола" },
   { id: "innenausbau-ahmedov", place: "Ханау", note: "Довършителни работи" },
   { id: "hh-edelstahl", place: "Берлин", note: "Неръждаема стомана" },
   { id: "gs-aluminium", place: "Русе", note: "Перголи, дограма, 3D" },
   { id: "active-solar", place: "България", note: "Фотоволтаици" },
   { id: "pachka-stil", place: "Търговище, Шумен", note: "Ремонти" },
+  { id: "masterwalls", place: "София, Варна", note: "Шпакловка, боядисване" },
   { id: "creative-homes", place: "София", note: "Ремонт и интериор" },
   { id: "korn-metal", place: "България", note: "Метални конструкции" },
   { id: "dudo-group", place: "България", note: "Строителни материали" },
   { id: "mig-group", place: "София", note: "Геодезия" },
   { id: "taupe", place: "София", note: "Жилищен проект" },
+  { id: "burgundy", place: "София", note: "Жилищен проект" },
 ];
 
 const GET = ["Сайт с вашите обекти и снимки", "Бутон за WhatsApp и обаждане", "Форма за оглед, която наистина праща", "На български, немски или няколко езика"];

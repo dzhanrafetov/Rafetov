@@ -3,7 +3,7 @@ export type Lang = "bg" | "en" | "de" | "nl";
 /** „Откъде научихте за нас?“ във формите. */
 export type SourceKey = "tiktok" | "social" | "google" | "referral" | "trustlocal" | "other";
 
-export type CountryCode = "BG" | "DE" | "BE" | "GB" | "ES" | "NO";
+export type CountryCode = "BG" | "DE" | "BE" | "GB" | "ES" | "NO" | "FR";
 
 export type ServiceKey = "site" | "shop" | "ads" | "menu";
 export type CareKey = "hosting" | "support" | "training" | "price";
