@@ -31,7 +31,7 @@ import { CardsGrid } from "./OnlinePresenceCTA";
 /** Сайтовете в началото: различни от проектите по-долу на същата страница. */
 const SHOTS: Partial<Record<Service["id"], [string, string, string]>> = {
   site: ["chef-resat-site", "emis-cleaning", "beca"],
-  shop: ["arugen", "printtopia", "zirve1"],
+  shop: ["vulcho", "zirve1", "printtopia"],
 };
 /** Услугите, които предлагаме активно; останалите страници остават на адресите си. */
 const MAIN: Service["id"][] = ["site", "ads", "shop"];
@@ -108,7 +108,7 @@ function ServiceView({ service }: { service: Service }) {
   const available = projectsFor(lang);
   const find = (ids: string[]) => ids.map((id) => available.find((p) => p.id === id)).filter((p): p is Project => !!p);
   const shots = SHOTS[service.id];
-  const picked = service.id === "ads" ? find(["alpha-reiniging", "maremov", "creative-homes"]) : service.id === "site" ? find(["alpha-reiniging", "maremov", "gs-aluminium"]) : service.id === "shop" ? find(["vulcho", "azteca-site", "szo"]) : service.projects ? find(service.projects) : service.tag ? available.filter((p) => p.tag === service.tag) : [];
+  const picked = service.id === "ads" ? find(["alpha-reiniging", "maremov", "creative-homes"]) : service.id === "site" ? find(["alpha-reiniging", "maremov", "gs-aluminium"]) : service.id === "shop" ? find(["arugen", "azteca-site", "szo"]) : service.projects ? find(service.projects) : service.tag ? available.filter((p) => p.tag === service.tag) : [];
   const projects = picked.slice(0, 3);
   const visual = !!shots || service.id === "ads";
   const items = c.cases ?? c.includes.map((title) => ({ title, text: "" }));

@@ -306,7 +306,7 @@ function Shops({ lang }: { lang: Lang }) {
             </div>
           </div>
         </div>
-        <div className="order-2 mt-8 lg:order-none lg:mt-0"><ShotTrio ids={["arugen", "printtopia", "zirve1"]} /></div>
+        <div className="order-2 mt-8 lg:order-none lg:mt-0"><ShotTrio ids={["vulcho", "zirve1", "printtopia"]} /></div>
       </div>
     </section>
   );
@@ -348,11 +348,11 @@ function Contact({ lang }: { lang: Lang }) {
   const direct = "flex h-14 items-center justify-center gap-2.5 rounded-xl border border-[#565654] px-4 text-[17px] font-semibold transition-colors hover:bg-paper hover:text-night focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper";
   return (
     <section id="contact" className="scroll-mt-16 bg-night py-14 text-paper sm:py-24">
-      <div className={`${WRAP} grid lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-16`}>
-        <div>
+      <div className={`${WRAP} grid lg:grid-cols-[1fr_1fr] lg:gap-16`}>
+        <div className="flex flex-col">
           <h2 className={H2}>{c.h2}</h2>
-          <div className="mt-7 flex items-center gap-5 lg:mt-10 lg:gap-8">
-            <img src="/about/dzhan-bw.webp" alt={c.photoAlt} width={900} height={1000} loading="lazy" decoding="async" className="h-[150px] w-[124px] shrink-0 rounded-[16px] object-cover object-[45%_15%] lg:h-[290px] lg:w-[232px] lg:rounded-[20px]" />
+          <div className="mt-7 flex items-center gap-5 lg:mt-9 lg:flex-1 lg:flex-col lg:items-stretch lg:gap-6">
+            <img src="/about/dzhan-bw.webp" alt={c.photoAlt} width={900} height={1000} loading="lazy" decoding="async" className="h-[150px] w-[124px] shrink-0 rounded-[16px] object-cover object-[45%_15%] lg:h-0 lg:min-h-[340px] lg:w-full lg:flex-1 lg:object-[50%_22%]" />
             <p className="text-pretty text-[19px] font-medium leading-[1.4] lg:text-[22px]">{c.text}</p>
           </div>
         </div>
