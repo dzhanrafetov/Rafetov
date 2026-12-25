@@ -13,6 +13,8 @@ export type Project = {
   siteLangs?: string[];
   /** Името на автора на отзива в Google за този проект (от constants/reviews.ts), ако има такъв. */
   review?: string;
+  /** Не се показва в портфолиото (решение на Джан, 25.12.2026), но страницата му остава на адреса си заради стари връзки и Google. */
+  hidden?: boolean;
   /** Само на страницата за строители (/stroitelstvo): не се показва в портфолиото на сайта и няма своя страница. */
   buildersOnly?: boolean;
 };
@@ -28,10 +30,10 @@ export const ABOUT_BASE: Record<Lang, string> = { bg: "/za-nas", en: "/about", d
  * (строителство, магазин, ресторант, соларни, платформа, чужбина). Останалите се разгъват с бутон.
  */
 export const FEATURED: Record<Lang, string[]> = {
-  bg: ["chef-resat-site", "vulcho", "alpha-reiniging", "creative-homes", "nn-bau", "emis-cleaning", "jitara", "zirve1", "czpo"],
-  en: ["emis-cleaning", "chef-resat-site", "vulcho", "alpha-reiniging", "creative-homes", "nn-bau", "jitara", "zirve1", "czpo"],
-  de: ["nn-bau", "chef-resat-site", "vulcho", "alpha-reiniging", "creative-homes", "emis-cleaning", "jitara", "zirve1", "czpo"],
-  nl: ["alpha-reiniging", "het-pitta-loft", "chef-resat-site", "vulcho", "creative-homes", "nn-bau", "emis-cleaning", "zirve1", "beca"],
+  bg: ["chef-resat-site", "alpha-reiniging", "maremov", "gs-aluminium", "creative-homes", "vulcho", "azteca-site", "arugen", "zirve1"],
+  en: ["chef-resat-site", "alpha-reiniging", "maremov", "gs-aluminium", "creative-homes", "vulcho", "azteca-site", "arugen", "zirve1"],
+  de: ["chef-resat-site", "alpha-reiniging", "maremov", "gs-aluminium", "creative-homes", "vulcho", "azteca-site", "arugen", "zirve1"],
+  nl: ["chef-resat-site", "alpha-reiniging", "maremov", "gs-aluminium", "creative-homes", "vulcho", "azteca-site", "arugen", "zirve1"],
 };
 
 /**
@@ -39,19 +41,19 @@ export const FEATURED: Record<Lang, string[]> = {
  * Ползва се вместо мокъпа там, където снимката е голяма — мокъпите са 900×589 и изглеждат размазани.
  * Metesso и Korn Metal нямат: анимацията и видеото им не се заснемат чисто.
  */
-const LIVE_SHOTS = new Set(["burgundy", "concrete-art", "krisped", "masterwalls", "arugen", "printtopia", "gs-aluminium", "czpo", "24tours", "abi-studio", "active-solar", "aloeway", "alpha-reiniging", "amalfi-menu", "azteca-site", "beca", "chef-resat-menu", "chef-resat-site", "creative-homes", "dudo-group", "emis-cleaning", "het-pitta-loft", "hh-edelstahl", "hotel-fenix", "hustle-clothing", "innenausbau-ahmedov", "jitara", "kapisel", "mig-group", "nn-bau", "bk-handwerk", "opaka-fits", "pachka-stil", "pancetita-menu", "pet-zvezdi", "primasell", "santander", "shop4home", "slapfight", "szo", "taupe", "vulcho", "zirve1"]);
+const LIVE_SHOTS = new Set(["maremov", "burgundy", "concrete-art", "krisped", "masterwalls", "arugen", "printtopia", "gs-aluminium", "czpo", "24tours", "abi-studio", "active-solar", "aloeway", "alpha-reiniging", "amalfi-menu", "azteca-site", "beca", "chef-resat-menu", "chef-resat-site", "creative-homes", "dudo-group", "emis-cleaning", "het-pitta-loft", "hh-edelstahl", "hotel-fenix", "hustle-clothing", "innenausbau-ahmedov", "jitara", "kapisel", "mig-group", "nn-bau", "bk-handwerk", "opaka-fits", "pachka-stil", "pancetita-menu", "pet-zvezdi", "primasell", "santander", "shop4home", "slapfight", "szo", "taupe", "vulcho", "zirve1"]);
 export const liveShot = (id: string): string | undefined => (LIVE_SHOTS.has(id) ? `/work/live/${id}.webp?v=4` : undefined);
 
 /** Мобилни снимки (390×844 @2x → 780×1688) в public/work/mobile/ — за мокъпи с телефон. */
-const MOBILE_SHOTS = new Set(["burgundy", "concrete-art", "krisped", "masterwalls", "arugen", "printtopia", "gs-aluminium", "amalfi-menu", "chef-resat-menu", "pancetita-menu", "alpha-reiniging", "beca", "chef-resat-site", "creative-homes", "czpo", "emis-cleaning", "het-pitta-loft", "innenausbau-ahmedov", "jitara", "nn-bau", "bk-handwerk", "shop4home", "vulcho", "zirve1"]);
-export const mobileShot = (id: string): string | undefined => (MOBILE_SHOTS.has(id) ? `/work/mobile/${id}.webp?v=3` : undefined);
+const MOBILE_SHOTS = new Set(["maremov", "azteca-site", "burgundy", "concrete-art", "krisped", "masterwalls", "arugen", "printtopia", "gs-aluminium", "amalfi-menu", "chef-resat-menu", "pancetita-menu", "alpha-reiniging", "beca", "chef-resat-site", "creative-homes", "czpo", "emis-cleaning", "het-pitta-loft", "innenausbau-ahmedov", "jitara", "nn-bau", "bk-handwerk", "shop4home", "vulcho", "zirve1"]);
+export const mobileShot = (id: string): string | undefined => (MOBILE_SHOTS.has(id) ? `/work/mobile/${id}.webp?v=4` : undefined);
 
 /**
  * Цялата страница на живия сайт (десктоп 1440 → 1200 px, телефон 390 @2x → 600 px) в public/work/full/.
  * Страницата на проекта я превърта бавно в рамка на браузър и телефон. Заснети с Playwright на 2026-10-23.
  * Metesso е от metesso.vercel.app: домейнът metesso.com е изтекъл.
  */
-const FULL_SHOTS = new Set(["burgundy", "concrete-art", "krisped", "masterwalls", "arugen", "printtopia", "gs-aluminium", "czpo", "24tours", "abi-studio", "active-solar", "aloeway", "alpha-reiniging", "amalfi-menu", "azteca-site", "beca", "chef-resat-menu", "chef-resat-site", "creative-homes", "dudo-group", "emis-cleaning", "het-pitta-loft", "hh-edelstahl", "hotel-fenix", "hustle-clothing", "innenausbau-ahmedov", "jitara", "kapisel", "korn-metal", "metesso", "mig-group", "nn-bau", "bk-handwerk", "opaka-fits", "pachka-stil", "pancetita-menu", "pet-zvezdi", "primasell", "santander", "shop4home", "slapfight", "szo", "taupe", "vulcho", "zirve1"]);
+const FULL_SHOTS = new Set(["maremov", "burgundy", "concrete-art", "krisped", "masterwalls", "arugen", "printtopia", "gs-aluminium", "czpo", "24tours", "abi-studio", "active-solar", "aloeway", "alpha-reiniging", "amalfi-menu", "azteca-site", "beca", "chef-resat-menu", "chef-resat-site", "creative-homes", "dudo-group", "emis-cleaning", "het-pitta-loft", "hh-edelstahl", "hotel-fenix", "hustle-clothing", "innenausbau-ahmedov", "jitara", "kapisel", "korn-metal", "metesso", "mig-group", "nn-bau", "bk-handwerk", "opaka-fits", "pachka-stil", "pancetita-menu", "pet-zvezdi", "primasell", "santander", "shop4home", "slapfight", "szo", "taupe", "zirve1"]);
 export const fullShot = (id: string, kind: "d" | "m"): string | undefined => (FULL_SHOTS.has(id) ? `/work/full/${id}-${kind}.webp?v=3` : undefined);
 
 export const PROJECTS: Project[] = [
@@ -106,6 +108,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "amalfi-menu",
+    hidden: true,
     siteLangs: ["no", "en"],
     tag: "menu",
     title: "Amalfi",
@@ -124,6 +127,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "pancetita-menu",
+    hidden: true,
     siteLangs: ["no", "en"],
     tag: "menu",
     title: "Pizza Pancetita",
@@ -168,6 +172,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "metesso",
+    hidden: true,
     review: "Ersin Metesoy",
     tag: "site",
     title: "Metesso",
@@ -266,6 +271,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "hustle-clothing",
+    hidden: true,
     tag: "shop",
     title: "Hustle Clothing",
     img: "/work/hustle-clothing.webp",
@@ -398,6 +404,15 @@ export const PROJECTS: Project[] = [
     country: "FR",
   },
   {
+    id: "maremov",
+    siteLangs: ["fr"],
+    tag: "site",
+    title: "Maremov Travaux",
+    img: "/work/maremov.webp",
+    href: "https://maremov-travaux.fr/",
+    country: "FR",
+  },
+  {
     id: "krisped",
     siteLangs: ["bg", "en", "de", "tr", "ro"],
     tag: "site",
@@ -408,6 +423,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "masterwalls",
+    hidden: true,
     tag: "site",
     title: "Master Walls",
     img: "/work/masterwalls.webp",
@@ -440,7 +456,7 @@ export const PROJECTS: Project[] = [
 const NL_FIRST = [
   "alpha-reiniging", "het-pitta-loft",
   "nn-bau", "bk-handwerk", "beca", "hh-edelstahl", "innenausbau-ahmedov",
-  "concrete-art", "emis-cleaning", "santander",
+  "maremov", "concrete-art", "emis-cleaning", "santander",
   "vulcho", "zirve1", "chef-resat-site",
   "chef-resat-menu", "amalfi-menu", "pancetita-menu",
   "active-solar", "creative-homes",
@@ -451,9 +467,18 @@ const NL_PROJECTS: Project[] = [
   ...PROJECTS.filter((p) => !NL_FIRST.includes(p.id)),
 ];
 
-export function projectsFor(lang: Lang): Project[] {
+/** Всички проекти със своя страница, включително скритите от портфолиото. */
+export function projectPagesFor(lang: Lang): Project[] {
   const list = (lang === "nl" ? NL_PROJECTS : PROJECTS).filter((p) => !p.buildersOnly);
   return lang === "bg" ? list.map((p) => (p.imgBg ? { ...p, img: p.imgBg } : p)) : list;
+}
+
+/** Проектите в портфолиото: избраните отпред, после останалите. */
+export function projectsFor(lang: Lang): Project[] {
+  const first = FEATURED[lang];
+  const list = projectPagesFor(lang).filter((p) => !p.hidden);
+  const rank = (p: Project) => (first.includes(p.id) ? first.indexOf(p.id) : first.length);
+  return lang === "nl" ? list : [...list].sort((a, b) => rank(a) - rank(b));
 }
 
 /** Всички проекти за страницата за строители, включително тези само за нея (buildersOnly). */
@@ -469,8 +494,46 @@ export function projectAlternates(p: Project): Record<Lang, string> {
   return { bg: projectPath(p, "bg"), en: projectPath(p, "en"), de: projectPath(p, "de"), nl: projectPath(p, "nl") };
 }
 
+/**
+ * Браншове: клиентът търси „за фирма като моята“, затова портфолиото се филтрира по бранш, а видът (сайт, магазин)
+ * остава само като етикет на картата. Всеки бранш има свой адрес (/proekti/stroitelstvo …) за реклами и видеа.
+ */
+export type Branch = "build" | "shop" | "food" | "services" | "platform";
+export const BRANCH_ORDER: Branch[] = ["build", "shop", "food", "services", "platform"];
+
+const BRANCH_IDS: Record<Branch, string[]> = {
+  build: ["maremov", "nn-bau", "bk-handwerk", "gs-aluminium", "taupe", "burgundy", "dudo-group", "mig-group", "hh-edelstahl", "korn-metal", "innenausbau-ahmedov", "active-solar", "creative-homes", "pachka-stil", "concrete-art", "masterwalls"],
+  shop: ["vulcho", "zirve1", "azteca-site", "szo", "hustle-clothing", "shop4home", "kapisel", "aloeway", "printtopia", "arugen"],
+  food: ["chef-resat-site", "het-pitta-loft", "opaka-fits", "hotel-fenix", "amalfi-menu", "chef-resat-menu", "pancetita-menu"],
+  services: ["emis-cleaning", "alpha-reiniging", "beca", "abi-studio", "krisped", "santander", "pet-zvezdi", "primasell", "metesso", "jitara"],
+  platform: ["czpo", "24tours", "slapfight"],
+};
+
+const BRANCH_OF: Record<string, Branch> = Object.fromEntries(
+  BRANCH_ORDER.flatMap((b) => BRANCH_IDS[b].map((id) => [id, b] as const)),
+);
+
+/** Браншът на проекта; нов проект без бранш попада в „Услуги“, докато не му се даде свой. */
+export const branchOf = (p: Project): Branch => BRANCH_OF[p.id] ?? "services";
+
+/** Адресът на всеки бранш под страницата с проектите, за всеки език. Не трябва да съвпада с id на проект. */
+export const BRANCH_SLUG: Record<Lang, Record<Branch, string>> = {
+  bg: { build: "stroitelstvo", shop: "magazini", food: "restoranti", services: "uslugi", platform: "platformi" },
+  en: { build: "construction", shop: "online-stores", food: "restaurants", services: "services", platform: "platforms" },
+  de: { build: "bau", shop: "onlineshops", food: "gastronomie", services: "dienstleistungen", platform: "plattformen" },
+  nl: { build: "bouw", shop: "webshops", food: "horeca", services: "diensten", platform: "platformen" },
+};
+
+export const branchPath = (b: Branch, lang: Lang): string => `${PROJECT_BASE[lang]}/${BRANCH_SLUG[lang][b]}`;
+
+export const branchAlternates = (b: Branch): Record<Lang, string> => ({ bg: branchPath(b, "bg"), en: branchPath(b, "en"), de: branchPath(b, "de"), nl: branchPath(b, "nl") });
+
+export function findBranch(lang: Lang, slug: string): Branch | undefined {
+  return BRANCH_ORDER.find((b) => BRANCH_SLUG[lang][b] === slug);
+}
+
 export function findProject(lang: Lang, slug: string): Project | undefined {
-  return projectsFor(lang).find((p) => p.id === slug);
+  return projectPagesFor(lang).find((p) => p.id === slug);
 }
 
 /** Избраните проекти за езика, в реда от FEATURED; липсващи id-та се пропускат. */

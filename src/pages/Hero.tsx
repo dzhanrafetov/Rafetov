@@ -80,8 +80,8 @@ export default function Hero() {
               rel="noopener noreferrer"
               onClick={() => track("hero_cta", { channel: "whatsapp" })}
               className="inline-flex h-14 w-full max-w-sm items-center justify-center gap-3 rounded-[14px] bg-accent pl-5 pr-7 text-[16px] font-semibold text-ink
-                         shadow-[0_8px_24px_-10px_rgba(34,211,238,0.6)] transition-[transform,box-shadow,background-color] duration-300 ease-out
-                         hover:bg-[#4fdcf2] hover:shadow-[0_12px_30px_-10px_rgba(34,211,238,0.75)] active:translate-y-px
+                         shadow-[0_8px_24px_-10px_rgb(var(--accent)/0.6)] transition-[transform,box-shadow,background-color] duration-300 ease-out
+                         hover:bg-[#4fdcf2] hover:shadow-[0_12px_30px_-10px_rgb(var(--accent)/0.75)] active:translate-y-px
                          focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-text focus-visible:ring-offset-2 focus-visible:ring-offset-ink sm:w-auto"
             >
               <WhatsAppIcon className="h-[22px] w-[22px]" />
@@ -196,12 +196,12 @@ export default function Hero() {
                   decoding="async"
                   className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                 />
-                <span aria-hidden className="absolute inset-0 rounded-[10px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]" />
+                <span aria-hidden className="absolute inset-0 rounded-[10px] shadow-[inset_0_0_0_1px_rgb(var(--white)/0.08)]" />
               </span>
               {/* „Сайтът е онлайн“ стои под снимката, за да не закрива сайта. */}
               <span className="flex items-center justify-between gap-3 px-1.5 pb-1 pt-2.5 text-[13px]">
                 <span className="flex min-w-0 items-center gap-2">
-                  <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent shadow-[0_0_0_3px_rgba(34,211,238,0.25)]" />
+                  <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent shadow-[0_0_0_3px_rgb(var(--accent)/0.25)]" />
                   <b className="truncate font-semibold text-slate-200">{project.title}</b>
                   <span className="hidden shrink-0 text-[11px] font-semibold uppercase tracking-[0.06em] text-accent-text sm:inline">· {c.chat.live}</span>
                 </span>
@@ -235,8 +235,8 @@ export default function Hero() {
         .hc.is-play .hc-card { animation-name: hc-card; animation-duration: .8s; }
         .hc.is-play .hc-typing { animation: hc-typing 1.5s ease 1s both; }
         .hc.is-play .hc-dot { animation: hc-dot 1s ease-in-out infinite; }
-        .hc-node { box-shadow: 0 0 0 6px rgba(34,211,238,.18), 0 0 24px rgba(34,211,238,.6); }
-        .hc-line { background: linear-gradient(180deg, #22d3ee, rgba(34,211,238,0)); transform-origin: top; }
+        .hc-node { box-shadow: 0 0 0 6px rgb(var(--accent)/.18), 0 0 24px rgb(var(--accent)/.6); }
+        .hc-line { background: linear-gradient(180deg, rgb(var(--accent)), rgb(var(--accent)/0)); transform-origin: top; }
         .hc-path.is-play .hc-node { animation: hc-node .5s cubic-bezier(.16,1,.3,1) 4.2s both; }
         .hc-path.is-play .hc-line { animation: hc-line .9s cubic-bezier(.16,1,.3,1) 4.4s both; }
         @keyframes hc-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }

@@ -10,7 +10,7 @@ export const aiService: Service = {
   visual: { vignette: "ai" },
   caseIcons: ["MessageCircle", "Bot", "ClipboardList", "FileText", "ScanText", "Star"],
   tag: null,
-  accent: "#22D3EE",
+  accent: "rgb(var(--accent))",
   relatedPosts: [],
   includeIcons: [],
   forWhomIcons: [],

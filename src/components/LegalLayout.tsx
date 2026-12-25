@@ -22,7 +22,7 @@ export default function LegalLayout({
   return (
     <main
       className="relative isolate min-h-screen overflow-hidden text-slate-300"
-      style={{ backgroundColor: "#07090f", "--hairline": "#1a2234" } as CSSProperties}
+      style={{ backgroundColor: "rgb(var(--ink))", "--hairline": "#1a2234" } as CSSProperties}
     >
       {/* ── Background ── */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
@@ -30,7 +30,7 @@ export default function LegalLayout({
           [background-image:linear-gradient(rgba(148,163,184,.15)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,.15)_1px,transparent_1px)]
           [background-size:28px_28px]" />
         <div className="absolute -left-72 top-24 h-[600px] w-[600px] rounded-full opacity-[0.05]"
-          style={{ background: "radial-gradient(circle,#22D3EE 0%,transparent 65%)" }} />
+          style={{ background: "radial-gradient(circle,rgb(var(--accent)) 0%,transparent 65%)" }} />
         <div className="absolute -right-72 top-1/2 h-[500px] w-[500px] rounded-full opacity-[0.04]"
           style={{ background: "radial-gradient(circle,#A78BFA 0%,transparent 65%)" }} />
       </div>
@@ -115,7 +115,7 @@ export function Card({ children }: { children: ReactNode }) {
   return (
     <div className="relative overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.025] p-5 sm:p-6">
       <div aria-hidden className="absolute inset-x-0 top-0 h-[2px]"
-        style={{ background: "linear-gradient(90deg,#22d3ee,#a78bfa,#34d399)", opacity: 0.45 }} />
+        style={{ background: "linear-gradient(90deg,rgb(var(--accent)),#a78bfa,#34d399)", opacity: 0.45 }} />
       {children}
     </div>
   );
@@ -128,7 +128,7 @@ export function A({ href, children, external }: { href: string; children: ReactN
       href={href}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
-      className="font-semibold text-slate-200 underline decoration-slate-700 underline-offset-4 transition-colors hover:text-white hover:decoration-[#22D3EE]"
+      className="font-semibold text-slate-200 underline decoration-slate-700 underline-offset-4 transition-colors hover:text-white hover:decoration-accent"
     >
       {children}
     </a>

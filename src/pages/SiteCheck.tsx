@@ -263,8 +263,8 @@ export default function SiteCheck() {
                 <div className="flex flex-col items-center gap-6 rounded-3xl bg-ink-panel p-6 ring-1 ring-inset ring-white/[0.08] sm:flex-row sm:gap-8 sm:p-8">
                   <div className="relative h-[124px] w-[124px] shrink-0" role="img" aria-label={`${c.score.title}: ${score} ${c.score.of}`}>
                     <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90">
-                      <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.08)" strokeWidth="8" />
-                      <circle cx="60" cy="60" r="52" fill="none" stroke="#22d3ee" strokeWidth="8" strokeLinecap="round" strokeDasharray={ring} strokeDashoffset={ring * (1 - score / 100)} className="motion-safe:transition-[stroke-dashoffset] motion-safe:duration-700" />
+                      <circle cx="60" cy="60" r="52" fill="none" stroke="rgb(var(--white)/.08)" strokeWidth="8" />
+                      <circle cx="60" cy="60" r="52" fill="none" stroke="rgb(var(--accent))" strokeWidth="8" strokeLinecap="round" strokeDasharray={ring} strokeDashoffset={ring * (1 - score / 100)} className="motion-safe:transition-[stroke-dashoffset] motion-safe:duration-700" />
                     </svg>
                     <span className="absolute inset-0 flex flex-col items-center justify-center">
                       <span className="text-[2.1rem] font-extrabold leading-none tracking-[-0.03em] text-white tabular-nums">{score}</span>

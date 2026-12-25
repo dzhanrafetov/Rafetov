@@ -10,7 +10,7 @@ export default function NotFound() {
   return (
     <main
       className="relative isolate flex min-h-screen items-center justify-center overflow-hidden px-5 text-center text-slate-200"
-      style={{ backgroundColor: "#07090f" }}
+      style={{ backgroundColor: "rgb(var(--ink))" }}
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 opacity-[0.03]
         [background-image:linear-gradient(rgba(148,163,184,.15)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,.15)_1px,transparent_1px)]

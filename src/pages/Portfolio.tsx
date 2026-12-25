@@ -26,7 +26,7 @@ export default function SectionProcessSimple() {
       <FaqChapter />
       <style>{`
         .balance { text-wrap: balance; }
-        .vis-card { background: #0e1626; border: 1px solid rgba(255,255,255,.08); border-radius: 20px; box-shadow: 0 30px 70px -30px rgba(0,0,0,.75); }
+        .vis-card { background: rgb(var(--ink-panel)); border: 1px solid rgb(var(--white)/.08); border-radius: 20px; box-shadow: 0 30px 70px -30px rgba(0,0,0,.75); }
         .vis-stage > * { position: absolute; inset: 0; display: flex; align-items: center; transition: opacity .55s ${EASE}, transform .7s ${EASE}, filter .55s ${EASE}; }
         .vis-stage > [data-active="false"] { opacity: 0; transform: translateY(18px) scale(.985); filter: blur(6px); pointer-events: none; visibility: hidden; transition-delay: 0s, 0s, 0s, .55s; }
         .vis-stage > [data-active="true"] { opacity: 1; transform: none; filter: none; visibility: visible; }
@@ -37,7 +37,7 @@ export default function SectionProcessSimple() {
         @keyframes build-reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
         @keyframes build-scan { 0% { left: 0; opacity: 1; } 85% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
         .live-dot { animation: live-pulse 2s ease-in-out infinite; }
-        @keyframes live-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(34,211,238,.45); } 60% { box-shadow: 0 0 0 6px rgba(34,211,238,0); } }
+        @keyframes live-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgb(var(--accent)/.45); } 60% { box-shadow: 0 0 0 6px rgb(var(--accent)/0); } }
         .faq-plus::before, .faq-plus::after { content: ""; position: absolute; left: 50%; top: 50%; background: currentColor; border-radius: 1px; transition: transform .35s ${EASE}; }
         .faq-plus::before { width: 12px; height: 2px; transform: translate(-50%,-50%); }
         .faq-plus::after { width: 2px; height: 12px; transform: translate(-50%,-50%); }
@@ -153,7 +153,7 @@ function ProcessChapter() {
                       <span
                         className={`relative z-10 mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-[12.5px] font-bold tabular-nums transition-all duration-500 ${
                           on
-                            ? "border-accent bg-accent text-ink shadow-[0_0_0_5px_rgba(34,211,238,.16),0_4px_18px_rgba(34,211,238,.45)]"
+                            ? "border-accent bg-accent text-ink shadow-[0_0_0_5px_rgb(var(--accent)/.16),0_4px_18px_rgb(var(--accent)/.45)]"
                             : "border-white/15 bg-ink text-slate-400 group-hover:border-white/30 group-hover:text-slate-200"
                         }`}
                       >
@@ -312,7 +312,7 @@ function BuildVisual({ c, active }: { c: ProcessCopy; active: boolean }) {
           src={c.build.shot} width={SHOT.w} height={SHOT.h} alt="" loading="lazy" decoding="async"
           className="build-shot absolute inset-0 h-full w-full object-cover object-top"
         />
-        <span aria-hidden className="build-scan absolute bottom-0 top-0 w-px bg-accent shadow-[0_0_14px_2px_rgba(34,211,238,.6)]" />
+        <span aria-hidden className="build-scan absolute bottom-0 top-0 w-px bg-accent shadow-[0_0_14px_2px_rgb(var(--accent)/.6)]" />
         <span className="absolute left-3 top-3 rounded-full border border-white/[0.1] bg-ink/85 px-2.5 py-1 text-[11px] font-semibold text-slate-200 backdrop-blur">
           {c.build.badge}
         </span>
@@ -377,7 +377,7 @@ function FaqChapter() {
                 href={whatsappHref(t.whatsapp.text)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 flex h-12 w-full items-center justify-center gap-2.5 rounded-xl bg-accent px-5 text-[15px] font-semibold text-ink shadow-[0_6px_20px_-8px_rgba(34,211,238,.45)] transition-[transform,box-shadow] duration-300 hover:-translate-y-px hover:shadow-[0_10px_26px_-8px_rgba(34,211,238,.6)] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-panel"
+                className="mt-5 flex h-12 w-full items-center justify-center gap-2.5 rounded-xl bg-accent px-5 text-[15px] font-semibold text-ink shadow-[0_6px_20px_-8px_rgb(var(--accent)/.45)] transition-[transform,box-shadow] duration-300 hover:-translate-y-px hover:shadow-[0_10px_26px_-8px_rgb(var(--accent)/.6)] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-panel"
               >
                 <WhatsAppIcon className="h-5 w-5" />
                 {f.whatsapp}

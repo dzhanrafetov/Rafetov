@@ -3,10 +3,10 @@ import { useLang, withLang } from "../i18n";
 import { formatDate, postPath, postReadingMinutes, type Post } from "./index";
 
 export const TAG_ACCENT: Record<Post["tag"], string> = {
-  site: "#22D3EE",
-  shop: "#34D399",
-  menu: "#A78BFA",
-  general: "#FBBF24",
+  site: "rgb(var(--accent))",
+  shop: "#565654",
+  menu: "#565654",
+  general: "#565654",
 };
 
 export default function BlogCard({ post, eager = false }: { post: Post; eager?: boolean }) {

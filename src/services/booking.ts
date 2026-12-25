@@ -10,7 +10,7 @@ export const bookingService: Service = {
   visual: { vignette: "booking" },
   caseIcons: ["CalendarCheck", "Bell", "Users", "MapPin", "MessageCircle", "Workflow"],
   tag: null,
-  accent: "#22D3EE",
+  accent: "rgb(var(--accent))",
   relatedPosts: [],
   includeIcons: [],
   forWhomIcons: [],

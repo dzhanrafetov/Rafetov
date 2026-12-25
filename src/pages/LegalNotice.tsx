@@ -106,7 +106,7 @@ export default function LegalNotice() {
           при посещение на сайта, са описани подробно в{" "}
           <Link
             to={href(ROUTES.privacy)}
-            className="font-semibold text-slate-200 underline decoration-slate-700 underline-offset-4 transition-colors hover:text-white hover:decoration-[#22D3EE]"
+            className="font-semibold text-slate-200 underline decoration-slate-700 underline-offset-4 transition-colors hover:text-white hover:decoration-accent"
           >
             Политиката за поверителност
           </Link>

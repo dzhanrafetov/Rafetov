@@ -2,7 +2,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
-import "@fontsource-variable/onest/wght.css";
+import "@fontsource-variable/sofia-sans/wght.css";
 import "./index.css";
 import { stripLang } from "./i18n";
 import { captureFirstTouch, trackContactClicks } from "./service/attribution";
@@ -14,16 +14,7 @@ import { captureFirstTouch, trackContactClicks } from "./service/attribution";
  */
 function preloadFor(path: string): Promise<unknown>[] {
   if (path === "/") {
-    return [
-      import("./pages/Hero"),
-      import("./pages/About"),
-      import("./pages/Services"),
-      import("./pages/Guarantees"),
-      import("./pages/OnlinePresenceCTA"),
-      import("./pages/Portfolio"),
-      import("./pages/BlogTeaser"),
-      import("./pages/ContactUs"),
-    ];
+    return [import("./pages/Home")];
   }
   if (path === "/blog") return [import("./pages/BlogIndex")];
   if (path.startsWith("/blog/")) return [import("./pages/BlogPost")];

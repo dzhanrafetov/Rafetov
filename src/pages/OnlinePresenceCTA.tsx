@@ -4,15 +4,12 @@ import { ArrowRight, ArrowUpRight, ChevronDown, Globe, LayoutGrid, QrCode, Shopp
 import { useLang } from "../i18n";
 import type { WorkTag } from "../i18n/types";
 import { PROJECTS_COPY } from "../i18n/sections/projects";
-import { featuredFor, liveShot, mobileShot, projectPath, projectsFor, type Project } from "../constants/projects";
-import { CLIENT_LOGOS } from "../components/TrustedBy";
+import { BRANCH_ORDER, PROJECT_BASE, branchOf, branchPath, featuredFor, liveShot, mobileShot, projectPath, projectsFor, type Branch, type Project } from "../constants/projects";
 import PathMark from "../components/PathMark";
 import Flag from "../components/Flag";
 
 type Tag = WorkTag;
 type Size = "hero" | "medium" | "small";
-
-const CATEGORY_ORDER: Tag[] = ["site", "shop", "platform", "menu"];
 
 const TAG_ICON: Record<Tag, LucideIcon> = {
   site: Globe,
@@ -21,12 +18,6 @@ const TAG_ICON: Record<Tag, LucideIcon> = {
   menu: UtensilsCrossed,
 };
 
-/** Плочка под логото: тъмните логота на светла, светлите на тъмна (както в лентата „Доверяват ни се“). */
-const TILE: Record<"light" | "dark" | "photo", string> = {
-  light: "bg-white ring-1 ring-black/5",
-  dark: "bg-[#141f33] ring-1 ring-white/10",
-  photo: "bg-[#d6c9b8] ring-1 ring-black/5",
-};
 
 /**
  * Екранната снимка. Мокъпите в public/work са 900×589 с нарисуван браузър: прозорецът е x 82–818,
@@ -43,7 +34,7 @@ function Shot({ p, alt, sizes, eager }: { p: Project; alt: string; sizes: string
       {phone ? (
         // Дигиталното меню се гледа от телефона — показваме го в телефон, за да е ясно какво е.
         <div className="absolute inset-0 flex items-start justify-center pt-[6%]">
-          <span aria-hidden className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#07090f]/80 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-300">
+          <span aria-hidden className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-ink/80 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-300">
             <QrCode className="h-3.5 w-3.5 text-accent-text" strokeWidth={2} />
             QR
           </span>
@@ -94,25 +85,6 @@ function Shot({ p, alt, sizes, eager }: { p: Project; alt: string; sizes: string
   );
 }
 
-function LogoTile({ id, name, size }: { id: string; name: string; size: "lg" | "sm" }) {
-  const c = CLIENT_LOGOS.find((x) => x.id === id);
-  if (!c) return null;
-  // Правоъгълна плочка: широките логота (с надпис) иначе стават нечетливи в квадрат.
-  const box = size === "lg" ? "h-14 w-28 rounded-xl px-3" : "h-10 w-20 rounded-lg px-2";
-  return (
-    <span className={`inline-flex shrink-0 items-center justify-center overflow-hidden ${box} ${TILE[c.tile]}`}>
-      <img
-        src={c.logo}
-        alt={name}
-        className={c.tile === "photo" ? "h-full w-full object-cover" : size === "lg" ? "max-h-10 max-w-full object-contain" : "max-h-7 max-w-full object-contain"}
-        style={c.scale ? { transform: `scale(${c.scale})` } : undefined}
-        loading="lazy"
-        decoding="async"
-      />
-    </span>
-  );
-}
-
 function TypeBadge({ tag, label }: { tag: Tag; label: string }) {
   const Icon = TAG_ICON[tag];
   return (
@@ -153,11 +125,6 @@ function WorkCard({ p, size, index, animate }: { p: Project; size: Size; index: 
       </div>
 
       <div className={`flex flex-1 flex-col ${hero ? "p-5 sm:p-6 lg:col-span-5 lg:justify-center lg:p-9" : size === "medium" ? "p-5 sm:p-6" : "p-5"}`}>
-        {hero && (
-          <div className="mb-5 hidden lg:block">
-            <LogoTile id={p.id} name={name} size="lg" />
-          </div>
-        )}
 
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <TypeBadge tag={p.tag} label={t.work.tags[p.tag]} />
@@ -170,8 +137,6 @@ function WorkCard({ p, size, index, animate }: { p: Project; size: Size; index: 
         </div>
 
         <div className={`flex items-center gap-3 ${hero ? "mt-4" : "mt-3.5"}`}>
-          {size === "medium" && <LogoTile id={p.id} name={name} size="sm" />}
-          {hero && <span className="lg:hidden"><LogoTile id={p.id} name={name} size="sm" /></span>}
           <h3 className={`min-w-0 truncate font-extrabold tracking-[-0.025em] text-slate-50 ${hero ? "text-[1.5rem] sm:text-[1.75rem] lg:text-[2rem]" : size === "medium" ? "text-[1.25rem] sm:text-[1.35rem]" : "text-[1.1rem]"}`}>
             {name}
           </h3>
@@ -229,7 +194,7 @@ function WorkStyles() {
       @media (hover: hover) and (prefers-reduced-motion: no-preference) { .work-card:hover .work-phone { transform: translateY(2%); } }
       @keyframes work-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
       @media (hover: hover) and (min-width: 1024px) {
-        .work-card:hover { border-color: rgba(255,255,255,.16); transform: translateY(-3px); box-shadow: 0 28px 60px -34px rgba(0,0,0,.85); }
+        .work-card:hover { border-color: rgb(var(--white)/.16); transform: translateY(-3px); box-shadow: 0 28px 60px -34px rgba(0,0,0,.85); }
         .work-card:hover img.work-shot-page { transform: translateY(-4.5%) scale(1.1); }
         .work-card:hover div.work-shot-page { transform: translateX(-50%) translateY(-4.5%) scale(1.1); }
       }
@@ -247,18 +212,19 @@ function WorkStyles() {
 
 /**
  * Глава 02 „Проекти“: бенто от избраните проекти (FEATURED, в реда за езика) — първият голям с лого,
- * следващите два средни, останалите малки. Чиповете филтрират по тип и разгъват всички проекти;
- * „Покажи всички N“ разгъва без филтър. Една покана за действие накрая → #contact.
- * `page`: отделната страница с всички проекти — h1, всичко разгънато, без възел от пътя и без бутон.
+ * следващите два средни, останалите малки. Чиповете филтрират по бранш (строителство, магазини …) и разгъват
+ * всички проекти; „Покажи всички N“ разгъва без филтър. Една покана за действие накрая → #contact.
+ * `page`: отделната страница с проектите — h1, всичко разгънато, без възел от пътя и без бутон; там чиповете са
+ * връзки към адреса на бранша (/proekti/stroitelstvo …), а `branch` е браншът на текущия адрес.
  */
-export default function SectionWorkGalleryMinimal({ page = false }: { page?: boolean }) {
+export default function SectionWorkGalleryMinimal({ page = false, branch }: { page?: boolean; branch?: Branch }) {
   const { t, lang, href } = useLang();
   const c = PROJECTS_COPY[lang];
   // Дигиталните менюта са по-слаб продукт — винаги последни (собственикът, 2026-10-22).
   const projects = [...projectsFor(lang).filter((p) => p.tag !== "menu"), ...projectsFor(lang).filter((p) => p.tag === "menu")];
   const featured = featuredFor(lang);
   const [showAll, setShowAll] = useState(page);
-  const [filter, setFilter] = useState<Tag | "all">("all");
+  const [filter, setFilter] = useState<Branch | "all">(branch ?? "all");
   const Heading = page ? "h1" : "h2";
 
   // Картите, които са в първия рендер (SSR), са видими веднага; само добавените после се появяват с движение.
@@ -268,44 +234,52 @@ export default function SectionWorkGalleryMinimal({ page = false }: { page?: boo
   }, []);
 
   const source = showAll ? projects : featured;
-  const list = filter === "all" ? source : source.filter((p) => p.tag === filter);
-  const chips: (Tag | "all")[] = ["all", ...CATEGORY_ORDER.filter((tag) => projects.some((p) => p.tag === tag))];
+  const list = filter === "all" ? source : source.filter((p) => branchOf(p) === filter);
+  const countOf = (b: Branch) => projects.filter((p) => branchOf(p) === b).length;
+  const chips: (Branch | "all")[] = ["all", ...BRANCH_ORDER.filter((b) => countOf(b) > 0)];
+  const bp = branch ? c.branchPage[branch] : undefined;
 
-  const pick = (tag: Tag | "all") => {
-    setFilter(tag);
-    if (tag !== "all") setShowAll(true);
+  const pick = (b: Branch | "all") => {
+    setFilter(b);
+    if (b !== "all") setShowAll(true);
   };
 
   const sizeFor = (i: number): Size => (i === 0 ? "hero" : i < 3 ? "medium" : "small");
   const spanFor = (s: Size) => (s === "hero" ? "sm:col-span-12" : s === "medium" ? "sm:col-span-6" : "sm:col-span-6 lg:col-span-4");
 
   return (
-    <section id="work" className="relative text-slate-200" style={{ backgroundColor: "#07090f" }}>
+    <section id="work" className="relative text-slate-200" style={{ backgroundColor: "rgb(var(--ink))" }}>
       <div className={`mx-auto max-w-7xl px-4 pb-16 sm:px-6 sm:pb-24 ${page ? "pt-28 sm:pt-36" : "pt-4 sm:pt-6"}`}>
         {!page && <PathMark n="03" label={c.label} />}
 
         <div className={`text-center ${page ? "" : "mt-8 sm:mt-10"}`}>
           <Heading className="mx-auto max-w-[22ch] text-[clamp(1.9rem,5.5vw,3rem)] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-50">
-            {t.work.h2a} <span className="text-accent-text">{t.work.h2b}</span>
+            {bp ? bp.h1a : t.work.h2a} <span className="text-accent-text">{bp ? bp.h1b : t.work.h2b}</span>
           </Heading>
-          <p className="mx-auto mt-4 max-w-[52ch] text-[15.5px] leading-relaxed text-slate-400 sm:text-base">{t.work.sub}</p>
+          <p className="mx-auto mt-4 max-w-[52ch] text-[15.5px] leading-relaxed text-slate-400 sm:text-base">{bp ? bp.sub : t.work.sub}</p>
         </div>
 
-        {/* Филтър по тип: леки чипове, на телефон се плъзгат хоризонтално. */}
+        {/* Филтър по бранш: леки чипове с броя проекти, на телефон се плъзгат хоризонтално. */}
         <div className="no-scrollbar -mx-4 mt-8 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="group" aria-label={c.label}>
           <div className="mx-auto flex w-max items-center gap-2">
-            {chips.map((tag) => {
-              const active = filter === tag;
-              return (
-                <button
-                  key={tag}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => pick(tag)}
-                  className={`h-9 whitespace-nowrap rounded-full border px-4 text-[13px] font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70
-                    ${active ? "border-accent/40 bg-accent/10 text-accent-text" : "border-white/[0.09] bg-white/[0.03] text-slate-400 hover:border-white/[0.16] hover:text-slate-200"}`}
-                >
-                  {tag === "all" ? t.work.all : c.filters[tag]}
+            {chips.map((b) => {
+              const active = filter === b;
+              const cls = `inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-[13px] font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70
+                    ${active ? "border-accent/40 bg-accent/10 text-accent-text" : "border-white/[0.09] bg-white/[0.03] text-slate-400 hover:border-white/[0.16] hover:text-slate-200"}`;
+              const label = (
+                <>
+                  {b === "all" ? t.work.all : c.branches[b]}
+                  <span className={`text-[12px] font-medium tabular-nums ${active ? "text-accent-text/70" : "text-slate-500"}`}>{b === "all" ? projects.length : countOf(b)}</span>
+                </>
+              );
+              // На страницата с проектите всеки бранш е свой адрес (за реклами и видеа); на началната филтрира на място.
+              return page ? (
+                <RouterLink key={b} to={href(b === "all" ? PROJECT_BASE[lang] : branchPath(b, lang))} aria-current={active ? "page" : undefined} preventScrollReset className={cls}>
+                  {label}
+                </RouterLink>
+              ) : (
+                <button key={b} type="button" aria-pressed={active} onClick={() => pick(b)} className={cls}>
+                  {label}
                 </button>
               );
             })}
@@ -352,7 +326,7 @@ export default function SectionWorkGalleryMinimal({ page = false }: { page?: boo
         <div className="mt-14 flex flex-col items-center gap-3 text-center sm:mt-20">
           <RouterLink
             to={href("/#contact")}
-            className="inline-flex h-12 items-center gap-2 rounded-xl bg-accent px-6 text-[15px] font-semibold text-[#07090f] shadow-[0_6px_20px_-8px_rgba(34,211,238,.45)] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_10px_26px_-8px_rgba(34,211,238,.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#07090f]"
+            className="inline-flex h-12 items-center gap-2 rounded-xl bg-accent px-6 text-[15px] font-semibold text-ink shadow-[0_6px_20px_-8px_rgb(var(--accent)/.45)] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_10px_26px_-8px_rgb(var(--accent)/.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
           >
             {t.work.caseStudy.cta}
             <ArrowRight className="h-4 w-4" strokeWidth={2.25} aria-hidden />

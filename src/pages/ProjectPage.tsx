@@ -6,11 +6,11 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { Link as RouterLink, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Lock, Maximize2, Pause, Play, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Lock, Pause, Play, X } from "lucide-react";
 import { useLang, withLang } from "../i18n";
 import { useSeo } from "../hooks/useSeo";
 import { SITE_ORIGIN } from "../seo/head";
-import { PROJECT_BASE, findProject, fullShot, liveShot, mobileShot, projectAlternates, projectPath, projectsFor, type Project } from "../constants/projects";
+import { PROJECT_BASE, findBranch, findProject, fullShot, liveShot, projectAlternates, projectPath, projectsFor, type Project } from "../constants/projects";
 import { CASE_STUDIES } from "../constants/caseStudies";
 import { CASE_DETAILS, type CaseDetail, type CaseCopy } from "../constants/caseDetails";
 import { REVIEWS } from "../constants/reviews";
@@ -22,14 +22,18 @@ import { GoogleG, Stars } from "../components/GoogleRating";
 import WhatsAppIcon from "../components/WhatsAppIcon";
 import { CardsGrid } from "./OnlinePresenceCTA";
 import NotFound from "./NotFound";
+import ProjectsIndex from "./ProjectsIndex";
 
 const BTN =
-  "inline-flex h-14 items-center justify-center gap-2.5 rounded-[14px] bg-accent px-7 text-[15px] font-semibold text-ink shadow-[0_6px_20px_-8px_rgba(34,211,238,.45)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_26px_-8px_rgba(34,211,238,.6)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-text";
+  "inline-flex h-14 items-center justify-center gap-2.5 rounded-[14px] bg-accent px-7 text-[15px] font-semibold text-ink shadow-[0_6px_20px_-8px_rgb(var(--accent)/.45)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_26px_-8px_rgb(var(--accent)/.6)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-text";
 const SHADOW = "shadow-[0_40px_80px_-36px_rgba(0,0,0,.95),0_16px_32px_-16px_rgba(0,0,0,.6)]";
 
 export default function ProjectPage() {
   const { slug = "" } = useParams();
   const { lang } = useLang();
+  // /proekti/stroitelstvo и другите браншове живеят под същия адрес като проектите.
+  const branch = findBranch(lang, slug);
+  if (branch) return <ProjectsIndex key={branch} branch={branch} />;
   const project = findProject(lang, slug);
   if (!project) return <NotFound />;
   return <ProjectView key={project.id} project={project} />;
@@ -251,7 +255,7 @@ function ProjectView({ project: p }: { project: Project }) {
 
       <style>{`
         .prj-page .balance { text-wrap: balance; }
-        .prj-page ::selection { background: rgba(34,211,238,.28); color: #fff; }
+        .prj-page ::selection { background: rgb(var(--accent)/.28); color: #fff; }
         /* Превъртане на записа: равномерно, с кратка пауза горе и долу, после обратно. Спира само с бутона. Разстоянието и времето идват от JS. */
         .shot-img { will-change: transform; }
         .shot.is-ready .shot-img { animation: shot-scroll var(--dur, 20s) linear infinite alternate; }
@@ -273,53 +277,6 @@ const H2 = "balance text-[clamp(1.75rem,4.6vw,2.6rem)] font-extrabold leading-[1
 function CaseStudy({ detail, copy, title }: { detail: CaseDetail; copy: CaseCopy; title: string }) {
   const { lang } = useLang();
   const s = projectPageCopy[lang];
-  const [tab, setTab] = useState(0);
-  // Разделите се сменят сами (лентата на активния бутон отмерва времето); спират при посочване с мишката или извън екрана.
-  const [hold, setHold] = useState(false);
-  const [onScreen, setOnScreen] = useState(false);
-  const [zoom, setZoom] = useState(false);
-  const panel = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = panel.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting), { threshold: 0.35 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  const shots = detail.admin ?? [];
-  const items = copy.admin ?? [];
-  const advance = () => setTab((t) => (t + 1) % shots.length);
-  const running = onScreen && !hold && !zoom && shots.length > 1;
-  const shot = shots[tab];
-  const item = items[tab];
-  const go = (d: number) => setTab((t) => (t + d + shots.length) % shots.length);
-  const touchX = useRef(0);
-  useEffect(() => {
-    if (!zoom) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setZoom(false);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prev;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [zoom]);
-
-  const moreList = copy.more.length > 0 && (
-    <div className={shots.length > 0 ? "mt-14" : undefined}>
-      <h3 className="text-[clamp(1.2rem,2.4vw,1.45rem)] font-extrabold tracking-[-0.02em] text-white">{shots.length > 0 ? s.more : s.moreSite}</h3>
-      <ul className="mt-5 grid gap-x-10 sm:grid-cols-2">
-        {copy.more.map((m) => (
-          <li key={m} className="flex items-start gap-3.5 border-b border-white/[0.07] py-3.5 text-[15.5px] leading-snug text-slate-200">
-            <Check aria-hidden strokeWidth={2.5} className="mt-0.5 h-4 w-4 shrink-0 text-accent-text" />
-            {m}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-
   return (
     <>
       {/* Задачата */}
@@ -390,174 +347,6 @@ function CaseStudy({ detail, copy, title }: { detail: CaseDetail; copy: CaseCopy
         </section>
       )}
 
-      {/* Админ панелът (само при проекти със скрийншоти на панела) */}
-      {shots.length > 0 && item && (
-        <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-6 sm:pb-28">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h2 className={H2}>{s.admin}</h2>
-              <p className="mt-4 max-w-[60ch] text-[16px] leading-relaxed text-slate-400">{copy.adminIntro}</p>
-            </div>
-            <span className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-white/10 bg-ink-panel px-3 py-1.5 text-[12px] font-medium text-slate-400 sm:self-auto">
-              <i aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
-              {detail.demo ? s.adminDemo : s.adminReal}
-            </span>
-          </div>
-
-          <div
-            ref={panel}
-            onPointerEnter={(e) => e.pointerType === "mouse" && setHold(true)}
-            onPointerLeave={(e) => e.pointerType === "mouse" && setHold(false)}
-            className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:items-start lg:gap-8"
-          >
-            {/* Десктоп: списък, в който само активният раздел е разгънат с описание, за да е колкото снимката */}
-            <div role="tablist" aria-label={s.admin} className="hidden lg:flex lg:flex-col lg:gap-1.5">
-              {items.map((a, i) => (
-                <button
-                  key={a.title}
-                  type="button"
-                  role="tab"
-                  aria-selected={tab === i}
-                  onClick={() => setTab(i)}
-                  className={`relative overflow-hidden rounded-2xl border px-5 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-text ${
-                    tab === i ? "border-accent/40 bg-accent/[0.07] py-4" : "border-transparent py-3 hover:bg-white/[0.03]"
-                  }`}
-                >
-                  <span className="flex items-baseline gap-3">
-                    <span className={`text-[12px] font-bold tabular-nums ${tab === i ? "text-accent-text" : "text-slate-500"}`}>{String(i + 1).padStart(2, "0")}</span>
-                    <span className={`text-[15.5px] font-bold tracking-[-0.01em] ${tab === i ? "text-white" : "text-slate-300"}`}>{a.title}</span>
-                  </span>
-                  {tab === i && <span className="mt-1.5 block pl-[30px] text-[14px] leading-relaxed text-slate-400">{a.text}</span>}
-                  {tab === i && shots.length > 1 && (
-                    <span
-                      key={tab}
-                      aria-hidden
-                      onAnimationEnd={advance}
-                      className="prj-timer absolute inset-x-0 bottom-0 h-[2px] origin-left bg-accent"
-                      style={{ animationPlayState: running ? "running" : "paused" }}
-                    />
-                  )}
-                </button>
-              ))}
-            </div>
-
-            <figure>
-              {/* Телефон: лентички като в сторита вместо хоризонтален ред бутони */}
-              {shots.length > 1 && (
-                <div aria-hidden className="mb-3 flex gap-1.5 lg:hidden">
-                  {shots.map((_, i) => (
-                    <span key={i} className="relative h-[3px] flex-1 overflow-hidden rounded-full bg-white/[0.12]">
-                      {i < tab && <span className="absolute inset-0 bg-accent" />}
-                      {i === tab && (
-                        <span
-                          key={tab}
-                          onAnimationEnd={advance}
-                          className="prj-timer absolute inset-0 origin-left bg-accent"
-                          style={{ animationPlayState: running ? "running" : "paused" }}
-                        />
-                      )}
-                    </span>
-                  ))}
-                </div>
-              )}
-              <div className={`overflow-hidden rounded-[14px] border border-white/[0.12] bg-[#1a2437] p-[3px] ${SHADOW}`}>
-                <div className="overflow-hidden rounded-[11px] bg-white">
-                  <div className="flex h-8 items-center gap-1.5 bg-ink-raised px-3">
-                    <i aria-hidden className="h-2 w-2 rounded-full bg-white/[0.14]" />
-                    <i aria-hidden className="h-2 w-2 rounded-full bg-white/[0.14]" />
-                    <i aria-hidden className="h-2 w-2 rounded-full bg-white/[0.14]" />
-                    <span className="ml-2 truncate text-[11.5px] text-slate-400">{item.title}</span>
-                  </div>
-                  {/* На телефон снимката е изрязана до съдържанието (без менюто вляво), за да се чете; цялата се отваря на цял екран */}
-                  <button
-                    type="button"
-                    onClick={() => setZoom(true)}
-                    onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
-                    onTouchEnd={(e) => {
-                      const dx = e.changedTouches[0].clientX - touchX.current;
-                      if (Math.abs(dx) > 40) {
-                        e.preventDefault();
-                        go(dx < 0 ? 1 : -1);
-                      }
-                    }}
-                    aria-label={`${s.zoom}: ${item.title}`}
-                    className="group relative block w-full cursor-zoom-in"
-                  >
-                    <img key={shot} src={shot} alt={`${title}, ${s.admin.toLowerCase()}: ${item.title}`} width={1440} height={691} loading="lazy" decoding="async" className="prj-admin block aspect-[1440/691] h-auto w-full object-cover object-top" />
-                    <span className="absolute bottom-2 right-2 inline-flex items-center gap-1.5 rounded-full bg-ink/80 p-2 text-[11.5px] font-semibold text-white opacity-90 backdrop-blur transition-opacity group-hover:opacity-100 sm:bottom-2.5 sm:right-2.5 sm:px-2.5 sm:py-1.5 lg:opacity-0">
-                      <Maximize2 aria-hidden className="h-3.5 w-3.5" />
-                      <span className="sr-only sm:not-sr-only">{s.zoom}</span>
-                    </span>
-                  </button>
-                </div>
-              </div>
-              {/* Телефон: стрелки, номер и описание под снимката */}
-              <figcaption className="mt-4 lg:hidden">
-                <div className="flex items-center gap-3">
-                  <span className="flex min-w-0 flex-1 items-baseline gap-2.5">
-                    <span className="text-[13px] font-bold tabular-nums text-accent-text">{String(tab + 1).padStart(2, "0")}</span>
-                    <span className="text-[18px] font-bold leading-snug tracking-[-0.01em] text-white">{item.title}</span>
-                  </span>
-                  {shots.length > 1 && (
-                    <span className="flex shrink-0 gap-2">
-                      <button type="button" onClick={() => go(-1)} aria-label={s.prevTab} className="grid h-11 w-11 place-items-center rounded-full border border-white/[0.12] text-slate-200 active:bg-white/[0.06]">
-                        <ArrowLeft aria-hidden className="h-[18px] w-[18px]" />
-                      </button>
-                      <button type="button" onClick={() => go(1)} aria-label={s.nextTab} className="grid h-11 w-11 place-items-center rounded-full border border-white/[0.12] text-slate-200 active:bg-white/[0.06]">
-                        <ArrowRight aria-hidden className="h-[18px] w-[18px]" />
-                      </button>
-                    </span>
-                  )}
-                </div>
-                <p className="mt-2 text-[15px] leading-relaxed text-slate-400">{item.text}</p>
-              </figcaption>
-            </figure>
-          </div>
-
-          {zoom && (
-            <div role="dialog" aria-modal="true" aria-label={item.title} onClick={() => setZoom(false)} className="fixed inset-0 z-[100] flex flex-col bg-ink/95 backdrop-blur-sm">
-              <div className="flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
-                <span className="truncate text-[14px] font-semibold text-white">{item.title}</span>
-                <button type="button" onClick={() => setZoom(false)} aria-label={s.close} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/[0.14] text-white">
-                  <X aria-hidden className="h-5 w-5" />
-                </button>
-              </div>
-              {/* На телефон снимката е широка: превърта се хоризонтално, може и с два пръста */}
-              <div className="flex flex-1 items-center overflow-auto px-4 pb-6 sm:px-6" onClick={(e) => e.stopPropagation()}>
-                <img src={shot} alt={`${title}, ${s.admin.toLowerCase()}: ${item.title}`} className="mx-auto block h-auto w-[220%] max-w-none rounded-lg sm:w-full sm:max-w-[1440px]" />
-              </div>
-            </div>
-          )}
-
-          {copy.roles && (
-            <div className="mt-14">
-              <h3 className="text-[clamp(1.2rem,2.4vw,1.45rem)] font-extrabold tracking-[-0.02em] text-white">{s.roles}</h3>
-              <ul className="mt-5 grid overflow-hidden rounded-[22px] border border-white/[0.08] bg-ink-panel sm:grid-cols-2">
-                {copy.roles.map((r) => (
-                  <li key={r.name} className="prj-role p-6 sm:p-7">
-                    <span className="text-[16px] font-bold text-white">{r.name}</span>
-                    <p className="mt-1.5 text-[15px] leading-relaxed text-slate-400">{r.text}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          {moreList}
-        </section>
-      )}
-
-      {/* Още в проекта: без панел списъкът стои в собствена секция */}
-      {shots.length === 0 && moreList && <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-6 sm:pb-28">{moreList}</section>}
-      <style>{`
-        .prj-admin { animation: prj-fade .35s ease both; }
-        .prj-timer { transform: scaleX(0); animation: prj-timer 4s linear forwards; }
-        @keyframes prj-timer { to { transform: scaleX(1); } }
-        @keyframes prj-fade { from { opacity: .4; } to { opacity: 1; } }
-        .prj-role { box-shadow: inset 0 -1px 0 rgba(255,255,255,.07); }
-        @media (min-width: 640px) { .prj-role { box-shadow: inset -1px -1px 0 rgba(255,255,255,.07); } }
-        @media (prefers-reduced-motion: reduce) { .prj-admin, .prj-timer { animation: none; } .prj-timer { display: none; } }
-      `}</style>
     </>
   );
 }
@@ -568,12 +357,11 @@ function Showcase({ project: p, title, host }: { project: Project; title: string
   const { lang } = useLang();
   const s = projectPageCopy[lang];
   const desk = fullShot(p.id, "d");
-  const phone = fullShot(p.id, "m") ?? mobileShot(p.id);
   const still = liveShot(p.id) ?? p.img;
   const [paused, setPaused] = useState(false);
 
   return (
-    <section aria-label={s.recording} className="mx-auto max-w-6xl px-5 pb-20 pt-14 sm:px-6 sm:pb-28 sm:pt-16">
+    <section aria-label={s.recording} className="mx-auto max-w-[1060px] px-5 pb-20 pt-14 sm:px-6 sm:pb-28 sm:pt-16">
       <div className="mb-4 flex items-center justify-between gap-3">
         <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-ink-panel px-3 py-1.5 text-[12px] font-semibold text-white">
           <i aria-hidden className="prj-dot h-1.5 w-1.5 rounded-full bg-accent" />
@@ -592,9 +380,9 @@ function Showcase({ project: p, title, host }: { project: Project; title: string
         )}
       </div>
 
-      <div className="shot-stage relative pb-[12%] sm:pb-[6%]">
+      <div className="shot-stage">
         {/* Браузър */}
-        <div className={`w-full rounded-[14px] border border-white/[0.12] bg-[#1a2437] p-[3px] sm:w-[84%] ${SHADOW}`}>
+        <div className={`w-full rounded-[14px] border border-line bg-fog p-[3px]`}>
           <div className="overflow-hidden rounded-[11px] bg-ink-raised">
             <div className="flex h-9 items-center gap-1.5 border-b border-white/[0.08] px-3.5">
               <i aria-hidden className="h-2.5 w-2.5 rounded-full bg-white/[0.14]" />
@@ -613,22 +401,11 @@ function Showcase({ project: p, title, host }: { project: Project; title: string
           </div>
         </div>
 
-        {/* Телефон */}
-        {phone && (
-          <div className="absolute bottom-0 right-0 w-[30%] max-w-[260px] sm:w-[24%]">
-            <div className={`border border-white/[0.16] bg-[#1a2437] p-[3.5%] ${SHADOW}`} style={{ borderRadius: "17% / 8%" }}>
-              <div className="relative overflow-hidden bg-ink-raised" style={{ borderRadius: "14% / 6.6%" }}>
-                <Scroller src={phone} width={600} alt="" paused={paused} className="aspect-[390/844]" />
-                <i aria-hidden className="absolute left-1/2 top-[1.6%] h-[2.4%] w-[30%] -translate-x-1/2 rounded-full bg-ink" />
-              </div>
-            </div>
-          </div>
-        )}
       </div>
       {desk && <p className="mt-6 text-center text-[13px] text-slate-500">{s.hint}</p>}
       <style>{`
         .prj-dot { animation: prj-pulse 2.4s ease-out infinite; }
-        @keyframes prj-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(34,211,238,.4); } 50% { box-shadow: 0 0 0 5px rgba(34,211,238,0); } }
+        @keyframes prj-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgb(var(--accent)/.4); } 50% { box-shadow: 0 0 0 5px rgb(var(--accent)/0); } }
         @media (prefers-reduced-motion: reduce) { .prj-dot { animation: none; } }
       `}</style>
     </section>

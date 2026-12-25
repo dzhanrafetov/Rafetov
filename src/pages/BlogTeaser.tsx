@@ -21,7 +21,7 @@ export default function BlogTeaser() {
     <section
       id="blog"
       className="relative isolate overflow-hidden text-slate-200"
-      style={{ backgroundColor: "#07090f", ["--hairline" as string]: "#1a2234" } as React.CSSProperties}
+      style={{ backgroundColor: "rgb(var(--ink))", ["--hairline" as string]: "#1a2234" } as React.CSSProperties}
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 opacity-[0.03]

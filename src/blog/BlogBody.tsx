@@ -4,7 +4,7 @@ import { useLang } from "../i18n";
 import { parseInline } from "./inline";
 import type { Block } from "./types";
 
-const ACCENT = "#22D3EE";
+const ACCENT = "rgb(var(--accent))";
 
 function Inline({ text }: { text: string }) {
   const { href } = useLang();
@@ -13,7 +13,7 @@ function Inline({ text }: { text: string }) {
       {parseInline(text).map((s, i) => {
         if (s.kind === "text") return <Fragment key={i}>{s.text}</Fragment>;
         if (s.kind === "bold") return <strong key={i} className="font-semibold text-slate-100">{s.text}</strong>;
-        const cls = "font-semibold text-slate-100 underline decoration-slate-600 underline-offset-4 transition-colors hover:text-white hover:decoration-[#22D3EE]";
+        const cls = "font-semibold text-slate-100 underline decoration-slate-600 underline-offset-4 transition-colors hover:text-white hover:decoration-accent";
         if (s.href.startsWith("/")) {
           return <RouterLink key={i} to={href(s.href)} className={cls}>{s.text}</RouterLink>;
         }
@@ -87,7 +87,7 @@ function renderBlock(b: Block, i: number): ReactNode {
           key={i}
           className="relative rounded-2xl border border-white/[0.07] bg-white/[0.025] px-6 py-5 text-[17px] font-medium leading-relaxed text-slate-200"
         >
-          <span aria-hidden className="absolute left-0 top-4 bottom-4 w-[3px] rounded-full" style={{ background: `linear-gradient(180deg,#22d3ee,#a78bfa)` }} />
+          <span aria-hidden className="absolute left-0 top-4 bottom-4 w-[3px] rounded-full" style={{ background: `linear-gradient(180deg,rgb(var(--accent)),#a78bfa)` }} />
           <Inline text={b.text} />
         </blockquote>
       );
@@ -97,8 +97,8 @@ function renderBlock(b: Block, i: number): ReactNode {
           key={i}
           className="relative overflow-hidden rounded-2xl border px-5 py-4 text-[15px] leading-relaxed text-slate-300"
           style={{
-            borderColor: "color-mix(in srgb, #FBBF24 25%, transparent)",
-            background: "color-mix(in srgb, #FBBF24 6%, rgba(255,255,255,0.02))",
+            borderColor: "color-mix(in srgb, #0a0a0a 18%, transparent)",
+            background: "color-mix(in srgb, #0a0a0a 4%, rgb(var(--white)/0.02))",
           }}
         >
           <Inline text={b.text} />

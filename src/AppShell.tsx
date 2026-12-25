@@ -2,30 +2,15 @@ import React, { Suspense, type ComponentType } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
-import FloatingContact from "./components/FloatingContact";
 import MobileBar from "./components/MobileBar";
 import ScrollManager from "./components/ScrollManager";
-import { LanguageProvider, PREFIXED_LANGS, useLang, withLang, type Lang } from "./i18n";
-import { useSeo } from "./hooks/useSeo";
-import { organizationJsonLd, SITE_ORIGIN } from "./seo/head";
-import { SERVICES, servicePath } from "./services";
-import { servicesCopy } from "./i18n/sections/services";
+import { LanguageProvider, PREFIXED_LANGS, useLang, type Lang } from "./i18n";
 import { ABOUT_BASE, PROJECT_BASE } from "./constants/projects";
 import { AUDIT_BASE, PLANNER_BASE } from "./constants/tools";
-import TrustedBy from "./components/TrustedBy";
 import { BLOG_BASE } from "./blog";
 
 export type Pages = {
-  Hero: ComponentType;
-  About: ComponentType;
-  Services: ComponentType;
-  Tools: ComponentType;
-  Guarantees: ComponentType;
-  Market: ComponentType;
-  Portfolio: ComponentType;
-  Reviews: ComponentType;
-  BlogTeaser: ComponentType;
-  Contact: ComponentType;
+  Home: ComponentType;
   PrivacyPolicy: ComponentType;
   LegalNotice: ComponentType;
   BlogIndex: ComponentType;
@@ -41,68 +26,25 @@ export type Pages = {
   NotFound: ComponentType;
 };
 
-const Loader = ({ small = false }: { small?: boolean }) => {
+const Loader = () => {
   const { t } = useLang();
   return (
-    <div className={`flex items-center justify-center text-gray-500 ${small ? "min-h-[40vh]" : "min-h-screen"}`}>
+    <div className="flex min-h-screen items-center justify-center">
       <span className="loader" aria-label={t.loader} />
     </div>
   );
 };
 
-function Home({ pages }: { pages: Pages }) {
-  const { t, lang } = useLang();
-  useSeo({
-    title: t.meta.title,
-    description: t.meta.description,
-    path: "/",
-    jsonLd: [
-      organizationJsonLd(lang),
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: t.process.faq.map((f) => ({
-          "@type": "Question",
-          name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
-        })),
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "ItemList",
-        itemListElement: SERVICES.map((s, i) => ({
-          "@type": "ListItem",
-          position: i + 1,
-          item: {
-            "@type": "Service",
-            name: servicesCopy[lang].items[s.key].name,
-            description: s.content[lang].metaDescription,
-            url: `${SITE_ORIGIN}${withLang(servicePath(s, lang), lang)}`,
-            provider: { "@id": `${SITE_ORIGIN}/#organization` },
-          },
-        })),
-      },
-    ],
-  });
-  const { Hero, Services, Tools, Market, Portfolio, Reviews, Contact } = pages;
-  // Редът е „пътят“ от редизайна (2026-10): hero с чат → лога → 01 услуги → 02 безплатни инструменти →
-  // 03 проекти → 04 отзиви → 05 процес и 06 въпроси → 07 запитване. Всяка глава започва с PathMark.
-  return (
-    <>
-      <Hero />
-      <TrustedBy />
-      <Suspense fallback={<Loader small />}><Services /></Suspense>
-      <Suspense fallback={<Loader small />}><Tools /></Suspense>
-      <Suspense fallback={<Loader small />}><Market /></Suspense>
-      <Suspense fallback={<Loader small />}><Reviews /></Suspense>
-      <Suspense fallback={<Loader small />}><Portfolio /></Suspense>
-      <Suspense fallback={<Loader small />}><Contact /></Suspense>
-    </>
-  );
-}
-
-/** /stroiteli (страницата за рекламата в Meta) има свой тесен хедър и футър, без лентата за контакт. */
+/** /stroiteli (за рекламата в Meta) има свой хедър и футър; /stroitelstvo ползва общите, но със своя лепкава лента. */
 const isStroiteli = (pathname: string) => /^\/stroiteli(\/|$)/.test(pathname);
+const isBuilders = (pathname: string) => pathname === "/stroitelstvo" || pathname === "/stroitelstvo/" || isStroiteli(pathname);
+
+/** Място под лепкавата лента на телефон; на /stroiteli лента няма. */
+function BottomSpacer() {
+  const { pathname } = useLocation();
+  if (isStroiteli(pathname)) return null;
+  return <div aria-hidden className="lg:hidden" style={{ height: "calc(0rem + env(safe-area-inset-bottom, 0px))" }} />;
+}
 
 function SiteHeader() {
   const { pathname } = useLocation();
@@ -114,20 +56,12 @@ function SiteFooter() {
   return isStroiteli(pathname) ? null : <Footer />;
 }
 
-/** Място под лепкавата лента на телефон; на /stroiteli лента няма. */
-function BottomSpacer() {
-  const { pathname } = useLocation();
-  if (isStroiteli(pathname)) return null;
-  return <div aria-hidden className="lg:hidden" style={{ height: "calc(4.5rem + env(safe-area-inset-bottom, 0px))" }} />;
-}
-
 /** Общите бутони за контакт; страницата за строители има своя лепкава лента в нейния вид. */
 function SiteContact() {
   const { pathname } = useLocation();
-  if (pathname === "/stroitelstvo" || isStroiteli(pathname)) return null;
+  if (isBuilders(pathname)) return null;
   return (
     <>
-      <FloatingContact />
       <MobileBar />
     </>
   );
@@ -150,7 +84,7 @@ export default function AppShell({
   /** Само за браузъра (Analytics и др.). */
   children?: React.ReactNode;
 }) {
-  const { PrivacyPolicy, LegalNotice, BlogIndex, BlogPost, ServicePage, ProjectPage, ProjectsIndex, AboutPage, Planner, SiteCheck, Builders, Stroiteli, NotFound } = pages;
+  const { Home, PrivacyPolicy, LegalNotice, BlogIndex, BlogPost, ServicePage, ProjectPage, ProjectsIndex, AboutPage, Planner, SiteCheck, Builders, Stroiteli, NotFound } = pages;
   return (
     <LanguageProvider initialLang={initialLang}>
       <ScrollManager />
@@ -159,7 +93,7 @@ export default function AppShell({
         <Routes>
           {PREFIXES.map((p) => (
             <React.Fragment key={p || "bg"}>
-              <Route path={`${p}/`} element={<Home pages={pages} />} />
+              <Route path={`${p}/`} element={<Home />} />
               <Route path={`${p}/privacy`} element={<PrivacyPolicy />} />
               <Route path={`${p}/legal`} element={<LegalNotice />} />
               <Route path={`${p}${BLOG_BASE}`} element={<BlogIndex />} />

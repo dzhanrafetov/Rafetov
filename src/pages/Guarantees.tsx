@@ -16,8 +16,8 @@ const fade = {
 const ITEMS: { k: CareKey; accent: string; glow: string; icon: JSX.Element }[] = [
   {
     k: "hosting",
-    accent: "#22D3EE",
-    glow: "rgba(34,211,238,.15)",
+    accent: "rgb(var(--accent))",
+    glow: "rgb(var(--accent)/.15)",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
         <polyline points="20 12 20 22 4 22 4 12" />
@@ -71,7 +71,7 @@ export default function Guarantees() {
       id="care"
       className="relative isolate overflow-hidden text-slate-200"
       style={{
-        backgroundColor: "#07090f",
+        backgroundColor: "rgb(var(--ink))",
         "--hairline": "#1a2234",
       } as CSSProperties}
     >
@@ -86,7 +86,7 @@ export default function Guarantees() {
         />
         <div
           className="absolute -left-60 bottom-1/4 h-[420px] w-[420px] rounded-full opacity-[0.04]"
-          style={{ background: "radial-gradient(circle, #22D3EE 0%, transparent 65%)" }}
+          style={{ background: "radial-gradient(circle, rgb(var(--accent)) 0%, transparent 65%)" }}
         />
       </div>
 
@@ -196,7 +196,7 @@ export default function Guarantees() {
               duration={220}
               offset={-70}
               className="group relative inline-flex h-12 cursor-pointer items-center justify-center overflow-hidden rounded-full px-7 text-[14px] font-bold text-[#03060d]
-                         shadow-[0_0_28px_-8px_rgba(34,211,238,0.5)] transition-all duration-300 hover:shadow-[0_0_40px_-8px_rgba(34,211,238,0.75)]
+                         shadow-[0_0_28px_-8px_rgb(var(--accent)/0.5)] transition-all duration-300 hover:shadow-[0_0_40px_-8px_rgb(var(--accent)/0.75)]
                          focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/50"
               style={{ background: "linear-gradient(135deg, #34d9f0 0%, #0ea5e9 55%, #0284c7 100%)" }}
             >

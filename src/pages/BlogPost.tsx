@@ -72,7 +72,7 @@ function PostView({ post }: { post: (typeof POSTS)[number] }) {
   return (
     <main
       className="relative isolate min-h-screen overflow-hidden text-slate-200"
-      style={{ backgroundColor: "#07090f", ["--hairline" as string]: "#1a2234" } as React.CSSProperties}
+      style={{ backgroundColor: "rgb(var(--ink))", ["--hairline" as string]: "#1a2234" } as React.CSSProperties}
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 opacity-[0.03]
@@ -81,7 +81,7 @@ function PostView({ post }: { post: (typeof POSTS)[number] }) {
         <div className="absolute -left-72 top-24 h-[600px] w-[600px] rounded-full opacity-[0.05]"
           style={{ background: `radial-gradient(circle,${accent} 0%,transparent 65%)` }} />
         <div className="absolute -right-72 top-1/2 h-[500px] w-[500px] rounded-full opacity-[0.04]"
-          style={{ background: "radial-gradient(circle,#A78BFA 0%,transparent 65%)" }} />
+          style={{ background: "none" }} />
       </div>
 
       <article className="relative mx-auto max-w-7xl px-5 pb-16 pt-28 sm:px-6 sm:pt-36">
@@ -137,15 +137,15 @@ function PostView({ post }: { post: (typeof POSTS)[number] }) {
         <aside className="mx-auto mt-14 max-w-3xl">
           <div className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.03] p-7 text-center sm:p-10">
             <div aria-hidden className="absolute inset-x-0 top-0 h-[2px]"
-              style={{ background: "linear-gradient(90deg,#22d3ee,#a78bfa,#34d399)", opacity: 0.6 }} />
+              style={{ background: "rgb(var(--accent))", opacity: 0.6 }} />
             <div aria-hidden className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full opacity-[0.08] blur-3xl"
-              style={{ background: "radial-gradient(circle,#22d3ee,transparent)" }} />
+              style={{ background: "radial-gradient(circle,rgb(var(--accent)),transparent)" }} />
             <h2 className="text-[clamp(1.25rem,3vw,1.6rem)] font-extrabold tracking-tight text-slate-100">{t.blog.ctaTitle}</h2>
             <p className="mx-auto mt-2 max-w-[56ch] text-[15px] leading-relaxed text-slate-400">{t.blog.ctaText}</p>
             <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <RouterLink
                 to={`${href("/")}#contact`}
-                className="group relative inline-flex h-12 items-center justify-center overflow-hidden rounded-full px-7 text-[14px] font-bold text-[#03060d] shadow-[0_0_28px_-8px_rgba(34,211,238,0.5)] transition-all duration-300 hover:shadow-[0_0_40px_-8px_rgba(34,211,238,0.75)]"
+                className="group relative inline-flex h-12 items-center justify-center overflow-hidden rounded-full px-7 text-[14px] font-bold text-[#03060d] shadow-[0_0_28px_-8px_rgb(var(--accent)/0.5)] transition-all duration-300 hover:shadow-[0_0_40px_-8px_rgb(var(--accent)/0.75)]"
                 style={{ background: "linear-gradient(135deg,#34d9f0 0%,#0ea5e9 55%,#0284c7 100%)" }}
               >
                 <span aria-hidden className="absolute inset-0 -skew-x-[20deg] -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />

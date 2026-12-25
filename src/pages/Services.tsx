@@ -144,7 +144,7 @@ export default function Services() {
                 data-active={on}
                 onClick={() => choose(g.key)}
                 onKeyDown={(e) => onKey(e, i)}
-                className="group flex min-h-[76px] flex-col items-center justify-center gap-2 rounded-xl px-3 py-3 text-center text-[14px] font-semibold leading-tight text-slate-400 transition-colors duration-200 hover:text-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent-text data-[active=true]:bg-ink-raised data-[active=true]:text-white data-[active=true]:shadow-[inset_0_0_0_1px_rgba(255,255,255,.1),0_8px_24px_-16px_rgba(0,0,0,.9)] sm:min-h-[64px] sm:flex-row sm:gap-2.5 sm:px-4 sm:text-[15px] lg:text-[16px]"
+                className="group flex min-h-[76px] flex-col items-center justify-center gap-2 rounded-xl px-3 py-3 text-center text-[14px] font-semibold leading-tight text-slate-400 transition-colors duration-200 hover:text-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent-text data-[active=true]:bg-ink-raised data-[active=true]:text-white data-[active=true]:shadow-[inset_0_0_0_1px_rgb(var(--white)/.1),0_8px_24px_-16px_rgba(0,0,0,.9)] sm:min-h-[64px] sm:flex-row sm:gap-2.5 sm:px-4 sm:text-[15px] lg:text-[16px]"
               >
                 <Icon aria-hidden strokeWidth={1.75} className="h-5 w-5 shrink-0 text-slate-500 transition-colors group-data-[active=true]:text-accent-text" />
                 {c.groups[g.key]}
@@ -170,7 +170,7 @@ export default function Services() {
         <div className="mt-12 flex justify-center">
           <Link
             to={href("/#contact")}
-            className="inline-flex h-14 items-center gap-2.5 rounded-[14px] bg-accent px-7 text-[15px] font-semibold text-ink shadow-[0_6px_20px_-8px_rgba(34,211,238,.45)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_26px_-8px_rgba(34,211,238,.55)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-text"
+            className="inline-flex h-14 items-center gap-2.5 rounded-[14px] bg-accent px-7 text-[15px] font-semibold text-ink shadow-[0_6px_20px_-8px_rgb(var(--accent)/.45)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_26px_-8px_rgb(var(--accent)/.55)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-text"
           >
             {c.cta}
             <ArrowRight aria-hidden className="h-4 w-4" />
@@ -181,7 +181,7 @@ export default function Services() {
       <style>{`
         @keyframes svc-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
         .svc-enter { animation: svc-in .45s cubic-bezier(.16,1,.3,1) both; }
-        @keyframes svc-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(34,211,238,.35); } 50% { box-shadow: 0 0 0 5px rgba(34,211,238,0); } }
+        @keyframes svc-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgb(var(--accent)/.35); } 50% { box-shadow: 0 0 0 5px rgb(var(--accent)/0); } }
         .svc-live { animation: svc-pulse 2.4s ease-out infinite; }
         @keyframes svc-lap { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
         .svc-lap { animation: svc-lap .6s cubic-bezier(.16,1,.3,1) both; }
@@ -387,7 +387,7 @@ const APPS_CSS = `
   .ap-row { animation: ap-row 8s ease-in-out infinite; }
   .ap-push { animation: ap-push 8s cubic-bezier(.16,1,.3,1) infinite; }
   .ap-sync { animation: ap-sync 8s ease-in-out infinite; }
-  @keyframes ap-row { 0%, 12% { max-height: 0; opacity: 0; background: rgba(34,211,238,0); } 20% { max-height: 44px; opacity: 1; background: rgba(34,211,238,.12); } 45%, 88% { max-height: 44px; opacity: 1; background: rgba(34,211,238,0); } 96%, 100% { max-height: 0; opacity: 0; } }
+  @keyframes ap-row { 0%, 12% { max-height: 0; opacity: 0; background: rgb(var(--accent)/0); } 20% { max-height: 44px; opacity: 1; background: rgb(var(--accent)/.12); } 45%, 88% { max-height: 44px; opacity: 1; background: rgb(var(--accent)/0); } 96%, 100% { max-height: 0; opacity: 0; } }
   @keyframes ap-push { 0%, 20% { opacity: 0; transform: translateY(-10px) scale(.96); } 26%, 86% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: translateY(-6px); } }
   @keyframes ap-sync { 0%, 14% { opacity: .35; } 20%, 30% { opacity: 1; } 40%, 100% { opacity: .35; } }
   @media (prefers-reduced-motion: reduce) { .ap-row, .ap-push, .ap-sync { animation: none; } }
@@ -449,7 +449,7 @@ export function AppsVignette({ c, animate }: { c: ServicesCopy; animate: boolean
           <div className="relative flex aspect-[9/19] flex-col overflow-hidden bg-ink-raised" style={{ borderRadius: "13.5% / 6.2%" }}>
             <i aria-hidden className="absolute left-1/2 top-[2%] h-[2.6%] w-[32%] -translate-x-1/2 rounded-full bg-ink" />
             <div className="min-h-0 flex-1 overflow-hidden px-[8%] pt-[18%]">
-              <div className="ap-push flex items-start gap-1.5 rounded-lg border border-accent/30 bg-ink-panel p-1.5 shadow-[0_10px_20px_-12px_rgba(34,211,238,.5)]">
+              <div className="ap-push flex items-start gap-1.5 rounded-lg border border-accent/30 bg-ink-panel p-1.5 shadow-[0_10px_20px_-12px_rgb(var(--accent)/.5)]">
                 <Bell aria-hidden strokeWidth={1.75} className="mt-px h-3 w-3 shrink-0 text-accent-text" />
                 <span className="min-w-0 text-[7px] font-semibold leading-tight text-slate-100 sm:text-[9.5px]">{a.push}</span>
               </div>
@@ -486,11 +486,11 @@ export function AppsVignette({ c, animate }: { c: ServicesCopy; animate: boolean
 
 const LOOP = 10;
 const pct = (s: number) => `${((s / LOOP) * 100).toFixed(2)}%`;
-const DIM = "opacity:.35;border-color:rgba(255,255,255,.08);box-shadow:none";
-const LIT = "opacity:1;border-color:rgba(34,211,238,.45);box-shadow:0 0 0 1px rgba(34,211,238,.1),0 18px 36px -22px rgba(34,211,238,.5)";
+const DIM = "opacity:.35;border-color:rgb(var(--white)/.08);box-shadow:none";
+const LIT = "opacity:1;border-color:rgb(var(--accent)/.45);box-shadow:0 0 0 1px rgb(var(--accent)/.1),0 18px 36px -22px rgb(var(--accent)/.5)";
 const kfNode = (n: string, at: number) => `@keyframes ${n}{0%,${pct(at)}{${DIM}}${pct(at + 0.3)},93%{${LIT}}100%{${DIM}}}`;
 const kfChip = (n: string, at: number) => `@keyframes ${n}{0%,${pct(at)}{opacity:.2;transform:translateY(3px)}${pct(at + 0.25)},93%{opacity:1;transform:none}100%{opacity:.2;transform:translateY(3px)}}`;
-const kfLine = (n: string, at: number) => `@keyframes ${n}{0%,${pct(at)}{background:rgba(255,255,255,.1)}${pct(at + 0.3)},93%{background:rgba(34,211,238,.55)}100%{background:rgba(255,255,255,.1)}}`;
+const kfLine = (n: string, at: number) => `@keyframes ${n}{0%,${pct(at)}{background:rgb(var(--white)/.1)}${pct(at + 0.3)},93%{background:rgb(var(--accent)/.55)}100%{background:rgb(var(--white)/.1)}}`;
 const kfPulse = (n: string, from: number, to: number) => `@keyframes ${n}{0%,${pct(from)}{top:-28px;opacity:0}${pct(from + 0.1)}{opacity:1}${pct(to - 0.1)}{opacity:1}${pct(to)},100%{top:100%;opacity:0}}`;
 
 /** Времена в секунди в 10-секундния цикъл: съобщение → линия → AI (полета) → гръбнак → четири изхода. */
@@ -546,7 +546,7 @@ export function FlowVignette({ f }: { f: ServicesCopy["v"]["flow"] }) {
     },
   ];
 
-  const node = "relative z-[1] rounded-xl border border-accent/45 bg-ink-panel shadow-[0_0_0_1px_rgba(34,211,238,.1),0_18px_36px_-22px_rgba(34,211,238,.5)]";
+  const node = "relative z-[1] rounded-xl border border-accent/45 bg-ink-panel shadow-[0_0_0_1px_rgb(var(--accent)/.1),0_18px_36px_-22px_rgb(var(--accent)/.5)]";
 
   return (
     <div ref={ref} className="fl mx-auto w-full max-w-[560px]" data-play="1">
@@ -566,7 +566,7 @@ export function FlowVignette({ f }: { f: ServicesCopy["v"]["flow"] }) {
 
       {/* Линия към AI */}
       <i aria-hidden className="relative mx-auto block h-6 w-px overflow-hidden bg-accent/55" style={{ animationName: "fl-c1" }}>
-        <i className="absolute left-0 top-[-28px] h-7 w-px bg-accent opacity-0 shadow-[0_0_8px_2px_rgba(34,211,238,.6)]" style={{ animationName: "fl-c1p" }} />
+        <i className="absolute left-0 top-[-28px] h-7 w-px bg-accent opacity-0 shadow-[0_0_8px_2px_rgb(var(--accent)/.6)]" style={{ animationName: "fl-c1p" }} />
       </i>
 
       {/* 2. AI възел */}
@@ -597,7 +597,7 @@ export function FlowVignette({ f }: { f: ServicesCopy["v"]["flow"] }) {
           className="fl-spine absolute left-1/2 top-[-20px] w-px -translate-x-1/2 overflow-hidden bg-accent/55"
           style={{ animationName: "fl-spine" }}
         >
-          <i className="absolute left-0 top-[-28px] h-7 w-px bg-accent opacity-0 shadow-[0_0_8px_2px_rgba(34,211,238,.6)]" style={{ animationName: "fl-sp" }} />
+          <i className="absolute left-0 top-[-28px] h-7 w-px bg-accent opacity-0 shadow-[0_0_8px_2px_rgb(var(--accent)/.6)]" style={{ animationName: "fl-sp" }} />
         </i>
         {outputs.map((o, i) => {
           const Icon = o.icon;

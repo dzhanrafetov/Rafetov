@@ -6,16 +6,7 @@
 import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom/server";
 import AppShell, { type Pages } from "./AppShell";
-import Hero from "./pages/Hero";
-import About from "./pages/About";
-import Services from "./pages/Services";
-import Tools from "./pages/Tools";
-import Guarantees from "./pages/Guarantees";
-import Market from "./pages/OnlinePresenceCTA";
-import Portfolio from "./pages/Portfolio";
-import Reviews from "./pages/Reviews";
-import BlogTeaser from "./pages/BlogTeaser";
-import Contact from "./pages/ContactUs";
+import Home from "./pages/Home";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import LegalNotice from "./pages/LegalNotice";
 import BlogIndex from "./pages/BlogIndex";
@@ -34,11 +25,11 @@ import { LANGS, langFromPath, withLang, type Lang } from "./i18n";
 import { BLOG_BASE, POSTS, postAlternates, postPath } from "./blog";
 import { SERVICES, serviceAlternates, servicePath } from "./services";
 import { BUSINESS } from "./constants/business";
-import { PROJECT_BASE, projectAlternates, projectPath, projectsFor } from "./constants/projects";
+import { BRANCH_ORDER, PROJECT_BASE, branchAlternates, branchOf, branchPath, projectAlternates, projectPath, projectPagesFor, projectsFor } from "./constants/projects";
 import { AUDIT_BASE, PLANNER_BASE } from "./constants/tools";
 
 const pages: Pages = {
-  Hero, About, Services, Tools, Guarantees, Market, Portfolio, Reviews, BlogTeaser, Contact,
+  Home,
   PrivacyPolicy, LegalNotice, BlogIndex, BlogPost, ServicePage, ProjectPage, ProjectsIndex, AboutPage, Planner, SiteCheck, Builders, Stroiteli, NotFound,
 };
 
@@ -77,7 +68,12 @@ export function getRoutes(): RouteEntry[] {
       out.push({ url: withLang(path, lang), lang, path, alternates: postAlternates(post), lastmod: post.date, changefreq: "monthly", priority: 0.7 });
     }
     out.push({ url: withLang(PROJECT_BASE[lang], lang), lang, path: PROJECT_BASE[lang], alternates: { ...PROJECT_BASE }, lastmod: BUILD_DATE, changefreq: "monthly", priority: 0.8 });
-    for (const p of projectsFor(lang)) {
+    for (const b of BRANCH_ORDER) {
+      if (!projectsFor(lang).some((p) => branchOf(p) === b)) continue;
+      const path = branchPath(b, lang);
+      out.push({ url: withLang(path, lang), lang, path, alternates: branchAlternates(b), lastmod: BUILD_DATE, changefreq: "monthly", priority: 0.7 });
+    }
+    for (const p of projectPagesFor(lang)) {
       const path = projectPath(p, lang);
       out.push({ url: withLang(path, lang), lang, path, alternates: projectAlternates(p), lastmod: BUILD_DATE, changefreq: "monthly", priority: 0.6 });
     }

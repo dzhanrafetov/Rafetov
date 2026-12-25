@@ -11,7 +11,7 @@ export const platformService: Service = {
   projects: ["czpo", "printtopia"],
   caseIcons: ["Users", "ClipboardList", "CalendarCheck", "FileText", "LayoutDashboard", "Workflow"],
   tag: "platform",
-  accent: "#22D3EE",
+  accent: "rgb(var(--accent))",
   relatedPosts: [],
   includeIcons: [],
   forWhomIcons: [],

@@ -89,7 +89,7 @@ const TERMS = ["Фиксирана цена — до 1 час", "Виждате 
 
 /** Истински резултати от Meta реклами на наши клиенти (отчети до 8 ное 2026). Без имена — занаят и град. */
 const RESULTS = [
-  { num: "40", unit: "запитвания за 6 дни", who: "Щори и перголи · Варна", extra: "по €0,75 на запитване" },
+  { num: "40", unit: "запитвания за 6 дни", who: "Щори и перголи · Варна" },
   { num: "92", unit: "запитвания за 1 месец", who: "Фотоволтаици", extra: "" },
   { num: "10", unit: "запитвания за 4 дни", who: "Навеси и перголи · Русе", extra: "" },
   { num: "6", unit: "запитвания за 3 дни", who: "Строителна фирма · София", extra: "вече ходят на огледи" },
@@ -132,18 +132,6 @@ const AD_EXAMPLES: { src: string; alt: string }[] = [
   { src: "/builders/ads/mazilka-sofia.webp", alt: "Реклама на Ради Строй за декоративни мазилки" },
   { src: "/builders/ads/ch-edin-ekip.webp", alt: "Реклама на CreativeHomes: целият ремонт с един екип" },
 ];
-
-/** Примерен седмичен отчет: истински цифри от отчет на клиент (щори и перголи, Варна, 2–7 ное 2026), без името. */
-const REPORT = {
-  period: "2–7 ноември",
-  rows: [
-    { k: "Похарчени", v: "29,83 €" },
-    { k: "Запитвания", v: "40" },
-    { k: "Цена на запитване", v: "0,75 €" },
-    { k: "Миналата седмица", v: "31 по 1,21 €" },
-  ],
-  best: "Най-добра реклама: прозрачни щори — 19 запитвания",
-};
 
 const STEPS = ["Пишете ни в WhatsApp", "Оферта до 1 час", "Сайтът и рекламата тръгват"];
 
@@ -429,24 +417,6 @@ export default function Builders() {
           <FeedMock />
           <StoryMock />
         </div>
-
-        <h3 style={OSWALD} className="mt-10 text-center text-[24px] uppercase leading-tight">Всяка седмица получавате отчет</h3>
-        <div className="mx-auto mt-4 max-w-sm overflow-hidden rounded-2xl border" style={{ background: "#F5F2EA", borderColor: C.line, color: "#1E1E1B" }}>
-          <div className="flex items-center justify-between px-4 py-3" style={{ background: C.yellow }}>
-            <span style={OSWALD} className="text-[18px] uppercase">Отчет за рекламите</span>
-            <span className="text-[14px] font-semibold">{REPORT.period}</span>
-          </div>
-          <dl className="divide-y divide-[#1E1E1B]/10 px-4">
-            {REPORT.rows.map((row) => (
-              <div key={row.k} className="flex items-baseline justify-between gap-3 py-2.5">
-                <dt className="text-[16px]">{row.k}</dt>
-                <dd style={OSWALD} className="text-[22px] leading-none">{row.v}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="border-t border-[#1E1E1B]/10 px-4 py-3 text-[15px] font-semibold">{REPORT.best}</p>
-        </div>
-        <p className="mt-2 text-center text-[13.5px]" style={{ color: C.muted }}>Истински отчет на наш клиент (щори и перголи, Варна).</p>
       </section>
 
       {/* ── 3 стъпки ── */}
@@ -598,7 +568,7 @@ function CallbackForm({ onSent }: { onSent: () => void }) {
 function FeedMock() {
   return (
     <figure className="w-full max-w-[320px]">
-      <div className="overflow-hidden rounded-2xl border bg-white text-[#050505]" style={{ borderColor: C.line }}>
+      <div className="overflow-hidden rounded-2xl border bg-paper text-[#050505]" style={{ borderColor: C.line }}>
         <div className="flex items-center gap-2.5 px-3 pb-2 pt-3">
           <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1E1E1B] text-[11px] font-bold text-[#FFC20E]">ПБ</span>
           <span className="min-w-0 leading-tight">
@@ -628,14 +598,14 @@ function StoryMock() {
       <div className="relative aspect-[9/16] overflow-hidden rounded-2xl border bg-black" style={{ borderColor: C.line }}>
         <img src="/builders/ads/story-ch-video.webp" alt="Видео реклама на CreativeHomes като история в Instagram" width={420} height={747} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-x-0 top-0 bg-gradient-to-b from-black/60 to-transparent px-2.5 pb-6 pt-2">
-          <div className="h-[3px] rounded-full bg-white/40"><div className="h-full w-2/5 rounded-full bg-white" /></div>
-          <div className="mt-2 flex items-center gap-2 text-white">
+          <div className="h-[3px] rounded-full bg-paper/40"><div className="h-full w-2/5 rounded-full bg-paper" /></div>
+          <div className="mt-2 flex items-center gap-2 text-paper">
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#B08D57] text-[10px] font-bold">CH</span>
             <span className="text-[12.5px] font-semibold leading-tight">CreativeHomes<span className="block font-normal opacity-80">Спонсорирано</span></span>
           </div>
         </div>
         <div className="absolute inset-x-0 bottom-0 flex justify-center pb-3">
-          <span className="rounded-full bg-white px-4 py-1.5 text-[13px] font-semibold text-[#050505]">⌃ Научете повече</span>
+          <span className="rounded-full bg-paper px-4 py-1.5 text-[13px] font-semibold text-[#050505]">⌃ Научете повече</span>
         </div>
       </div>
       <figcaption className="mt-2 text-center text-[14px]" style={{ color: C.muted }}>Като история</figcaption>

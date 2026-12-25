@@ -6,15 +6,34 @@
 /* Без „сираци“: заглавията се балансират на редове с еднаква дължина, а параграфите
    и списъците избягват сама дума на последния ред (браузъри без поддръжка просто ги пренебрегват). */
 @layer base {
+  /* Черно-бяла палитра. Имената са от стария тъмен вид: „white“ е цветът на текста, „ink“ е фонът. */
+  :root {
+    --white: 10 10 10;
+    --ink: 255 255 255;
+    --ink-panel: 247 247 246;
+    --ink-raised: 238 238 236;
+    --accent: 10 10 10;
+    --accent-text: 10 10 10;
+    --slate-50: 10 10 10;
+    --slate-100: 10 10 10;
+    --slate-200: 28 28 27;
+    --slate-300: 52 52 50;
+    --slate-400: 78 78 76;
+    --slate-500: 100 100 98;
+    --slate-600: 112 112 110;
+    --slate-700: 190 190 187;
+    --slate-800: 226 226 224;
+    --slate-900: 244 244 243;
+  }
   /* macOS и iOS рисуват българските форми на буквите при lang="bg" (д като „g“, т като „m“).
      Типографски са правилни, но част от читателите ги разчитат по-трудно, затова ги изключваме. */
   html {
     font-feature-settings: "locl" 0;
-    font-family: "Onest Variable", ui-sans-serif, system-ui, sans-serif;
+    font-family: "Sofia Sans Variable", ui-sans-serif, system-ui, sans-serif;
   }
-  ::selection { background: rgba(34, 211, 238, 0.28); color: #fff; }
-  :focus-visible { outline: 2px solid #67e8f9; outline-offset: 3px; }
-  html { scrollbar-color: #1f2a3f #07090f; background-color: #07090f; }
+  ::selection { background: #0a0a0a; color: #fff; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  html { background-color: #fff; color: #0a0a0a; }
 
   h1, h2, h3, h4, h5, h6, dt, summary, figcaption, blockquote {
     text-wrap: balance;
@@ -28,8 +47,7 @@
    tight line-height descenders (д, з, у, р) fall outside and vanish. Padding extends
    the painted area; the negative margin keeps layout unchanged. */
 .gradient-text {
-  /* Един акцент, плътен циан. Преливащият текст отпадна при редизайна (2026-10). */
-  color: #67e8f9;
+  color: rgb(var(--accent-text));
 }
 
 html, body {
@@ -45,7 +63,7 @@ html, body {
   width: 36px;
   height: 36px;
   border: 3px solid rgba(148, 163, 184, 0.15);
-  border-left-color: #22d3ee;
+  border-left-color: #0a0a0a;
   border-radius: 50%;
   animation: loader-spin 0.9s linear infinite;
 }

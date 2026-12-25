@@ -43,7 +43,7 @@ export const CLIENT_LOGOS: ClientLogo[] = [
 
 const TILE: Record<ClientLogo["tile"], string> = {
   light: "bg-white ring-1 ring-black/5",
-  dark: "bg-[#0e1626] ring-1 ring-white/[0.08]",
+  dark: "bg-ink-panel ring-1 ring-white/[0.08]",
   photo: "bg-[#d6c9b8] ring-1 ring-black/5",
 };
 
@@ -58,7 +58,7 @@ export default function TrustedBy() {
   const row = [...items, ...items];
 
   return (
-    <section aria-label={t.about.trustTitle} className="relative border-b border-[#1a2234] text-slate-200" style={{ backgroundColor: "#07090f" }}>
+    <section aria-label={t.about.trustTitle} className="relative border-b border-[#1a2234] text-slate-200" style={{ backgroundColor: "rgb(var(--ink))" }}>
       <div className="mx-auto max-w-7xl px-5 py-10 sm:px-6 sm:py-14">
         <p className="text-center text-sm font-semibold text-slate-400 sm:text-[15px]">{t.about.trustTitle}</p>
       </div>

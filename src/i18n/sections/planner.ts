@@ -16,7 +16,7 @@ export const WHEN_KEYS: WhenKey[] = ["asap", "month", "exploring"];
 export type TimelineKey = "short" | "shop" | "large" | "call";
 
 /** Услугите в стъпка 1, по ред. */
-export const PLANNER_SERVICES: ServiceKey[] = ["sites", "shop", "menu", "booking", "platform", "mobile", "desktop", "ai", "ads", "seo", "care"];
+export const PLANNER_SERVICES: ServiceKey[] = ["sites", "shop", "menu", "booking", "ads", "seo"];
 
 /** Функциите за избор в стъпка 3 според услугата. Текстовете са в `features` на всеки език. */
 export const FEATURES: Record<ServiceKey, string[]> = {

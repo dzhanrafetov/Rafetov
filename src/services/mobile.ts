@@ -10,7 +10,7 @@ export const mobileService: Service = {
   visual: { vignette: "mobile" },
   caseIcons: ["Smartphone", "Bell", "Users", "WifiOff", "ClipboardList", "Star"],
   tag: null,
-  accent: "#22D3EE",
+  accent: "rgb(var(--accent))",
   relatedPosts: [],
   includeIcons: [],
   forWhomIcons: [],

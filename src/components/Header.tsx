@@ -1,324 +1,147 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { FiMenu, FiX } from 'react-icons/fi';
-import { FaInstagram, FaFacebook, FaEnvelope, FaTiktok } from 'react-icons/fa';
-import { Link } from 'react-scroll';
-import { Link as RouterLink, useLocation, useNavigate } from 'react-router-dom';
-import { LANGS, LANG_META, setLangCookie, stripLang, useLang, withLang, type Lang } from '../i18n';
-import { BLOG_BASE } from '../blog';
-import { AUDIT_BASE, PLANNER_BASE } from '../constants/tools';
-import { SOCIALS } from '../constants/business';
-import Flag from './Flag';
-import LogoMark from './LogoMark';
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { ChevronDown, Menu, Phone, X } from "lucide-react";
+import { FaFacebook, FaInstagram, FaTiktok } from "react-icons/fa";
+import { LANGS, LANG_META, setLangCookie, stripLang, useLang, withLang, type Lang } from "../i18n";
+import { HOME } from "../i18n/sections/home";
+import { BUSINESS, SOCIALS, VIBER_HREF, whatsappHref } from "../constants/business";
+import { PROJECT_BASE } from "../constants/projects";
+import { SERVICES, servicePath } from "../services";
+import Flag from "./Flag";
+import LogoMark from "./LogoMark";
+import ViberIcon from "./ViberIcon";
+import WhatsAppIcon from "./WhatsAppIcon";
+import { useFormLink } from "./ui";
 
-type MenuItem = {
-  key: 'hero' | 'services' | 'about' | 'work' | 'process' | 'blog' | 'contact' | 'check' | 'planner';
-  section?: string;
-  route?: string | ((lang: Lang) => string);
-  /** Инструмент: с малка циан точка. В десктоп лентата се показва от xl нагоре (на 1024 px холандският ред не се събира);
-   *  `mobileOnly` го показва само в мобилното меню, за да не се претрупва лентата. */
-  tool?: boolean;
-  mobileOnly?: boolean;
-};
-const MENU_ITEMS: MenuItem[] = [
-  { key: 'hero',     section: 'hero'     },
-  { key: 'services', section: 'services' },
-  { key: 'work',     section: 'work'     },
-  { key: 'process',  section: 'process'  },
-  { key: 'blog',     route: BLOG_BASE    },
-  { key: 'check',    route: (lang) => AUDIT_BASE[lang],   tool: true },
-  { key: 'planner',  route: (lang) => PLANNER_BASE[lang], tool: true, mobileOnly: true },
-  { key: 'contact',  section: 'contact'  },
+const SOCIAL = [
+  { l: "Instagram", u: SOCIALS.instagram, I: FaInstagram },
+  { l: "TikTok", u: SOCIALS.tiktok, I: FaTiktok },
+  { l: "Facebook", u: SOCIALS.facebook, I: FaFacebook },
 ];
 
-/** Малка циан точка пред инструментите — спокоен знак „безплатно/ново“, без надпис. */
-const ToolDot = () => <span aria-hidden className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />;
-
-/** Страницата за строители е само на български. */
-const BUILDERS_LABEL = 'За строители';
-
-const MENU_LINK_CLASS =
-  'hover:text-gray-600 transition-colors duration-300 transform hover:scale-105 cursor-pointer';
-
-const CONTACT_BTN_CLASS =
-  'hidden lg:inline-flex items-center border-2 border-white text-white text-sm font-semibold py-2 px-6 rounded-full hover:bg-white hover:text-black transition-all duration-300 cursor-pointer';
-
-const Header = () => {
+/** Бял хедър: лого, връзки, телефон и един черен бутон. На телефон — обаждане и меню на цял екран. */
+export default function Header() {
   const { pathname, hash } = useLocation();
   const navigate = useNavigate();
   const { lang, t, href, alternates } = useLang();
-  const isHome = stripLang(pathname) === '/';
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const n = HOME[lang].nav;
+  const [open, setOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const langRef = useRef<HTMLDivElement>(null);
 
+  const page = (id: string) => href(servicePath(SERVICES.find((x) => x.id === id)!, lang));
+  const toForm = useFormLink();
+
+  // `wide` се показват в лентата само на широк екран; в мобилното меню са всички.
+  const links = [
+    { label: t.header.links.hero, to: href("/") },
+    { label: n.work, to: href(PROJECT_BASE[lang]) },
+    { label: n.sites, to: page("site") },
+    { label: n.ads, to: page("ads") },
+    { label: n.shops, to: page("shop") },
+    { label: n.reviews, to: href("/#reviews"), wide: true },
+    { label: n.faq, to: href("/#faq"), wide: true },
+  ];
+
+  const current = (to: string) => (to === pathname && !hash ? "page" as const : undefined);
+
   const switchLang = (next: Lang) => {
     setLangOpen(false);
+    setOpen(false);
     if (next === lang) return;
     setLangCookie(next);
-    // Същата страница, само с друг езиков префикс; запазваме hash-а (секцията).
-    // Страници със свой адрес на всеки език (статии) подават алтернативния път; иначе същият път с друг префикс.
+    // Същата страница с друг езиков префикс; страници със свой адрес на всеки език подават алтернативния път.
     const target = alternates[next] ?? (next === "nl" && stripLang(pathname).startsWith("/blog/") ? "/blog" : stripLang(pathname));
-    navigate(withLang(target, next) + hash, { replace: false });
+    navigate(withLang(target, next) + hash);
   };
 
   useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (langRef.current && !langRef.current.contains(e.target as Node)) {
-        setLangOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
+    if (!langOpen) return;
+    const close = (e: MouseEvent) => { if (!langRef.current?.contains(e.target as Node)) setLangOpen(false); };
+    document.addEventListener("mousedown", close);
+    return () => document.removeEventListener("mousedown", close);
+  }, [langOpen]);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    if (!open) return;
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", key);
+    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", key); };
+  }, [open]);
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
-
-  const goHome = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    setIsMenuOpen(false);
-    if (!isHome) return; // друга страница: RouterLink навигира към "/"
-    e.preventDefault();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    if (hash) navigate(href('/'), { replace: true });
+  const goHome = () => {
+    setOpen(false);
+    if (stripLang(pathname) === "/") window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
     <>
-      {/* Header Section */}
-      <header
-        className={`fixed top-0 left-0 w-full z-50 transition-[background-color,backdrop-filter] duration-150 ${
-          isScrolled || isMenuOpen
-            ? 'backdrop-blur-md bg-black/50'
-            : 'bg-transparent'
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-4 py-2.5 md:px-6 md:py-6 flex justify-between items-center">
-          {/* Логото винаги води към началната страница; на нея само скролва най-горе. */}
-          {!isMenuOpen && (
-            <RouterLink
-              to={href('/')}
-              onClick={goHome}
-              aria-label={t.header.links.hero}
-              className="flex items-center gap-2 text-white transition-opacity hover:opacity-80 md:gap-2.5"
-            >
-              {/* Знакът „R“ от логото + името: знакът дава разпознаваемост, името е адресът от видеата */}
-              <LogoMark className="h-[18px] w-auto md:h-6" />
-              <span className="text-[13px] font-bold tracking-[0.18em] md:text-xl md:tracking-widest">RAFETOV<span className="hidden sm:inline">.COM</span></span>
-            </RouterLink>
-          )}
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper text-night">
+        <div className="mx-auto flex h-[68px] max-w-[1240px] items-center gap-6 px-5 sm:px-8 lg:h-[76px]">
+          <Link to={href("/")} onClick={goHome} aria-label={t.header.links.hero} className="flex items-center gap-2.5">
+            <LogoMark className="h-7 w-auto lg:h-8" />
+            <span className="text-[19px] font-extrabold tracking-[0.06em] lg:text-[21px]">RAFETOV</span>
+          </Link>
 
-          {/* Desktop navigation */}
-          {!isMenuOpen && (
-            <nav className="hidden lg:flex items-center gap-6 xl:gap-7 mx-auto text-[14px] font-semibold text-white/75">
-              {MENU_ITEMS.filter((m) => m.key !== 'hero' && m.key !== 'contact' && !m.mobileOnly).map(({ key, section, route, tool }) =>
-                route ? (
-                  <RouterLink key={key} to={href(typeof route === 'function' ? route(lang) : route)} className={`whitespace-nowrap transition-colors hover:text-white ${tool ? 'hidden items-center gap-2 text-white/90 xl:inline-flex' : ''}`}>
-                    {tool && <ToolDot />}
-                    {t.header.links[key]}
-                  </RouterLink>
-                ) : isHome ? (
-                  <Link key={key} to={section!} smooth={true} duration={200} offset={-70} className="cursor-pointer transition-colors hover:text-white">
-                    {t.header.links[key]}
-                  </Link>
-                ) : (
-                  <RouterLink key={key} to={`${href('/')}#${section}`} className="transition-colors hover:text-white">
-                    {t.header.links[key]}
-                  </RouterLink>
-                )
+          <nav className="mx-auto hidden items-center gap-6 text-[17px] font-semibold lg:flex">
+            {links.map((l) => <Link key={l.to} to={l.to} onClick={l.to === href("/") ? goHome : undefined} aria-current={current(l.to)} className={`whitespace-nowrap underline decoration-transparent decoration-2 aria-[current]:decoration-night underline-offset-[6px] transition-colors hover:decoration-night ${l.wide ? "max-xl:hidden" : ""}`}>{l.label}</Link>)}
+          </nav>
+
+          <div className="ml-auto flex items-center gap-2.5 lg:ml-0">
+            <div ref={langRef} className="relative hidden lg:block">
+              <button type="button" onClick={() => setLangOpen((o) => !o)} aria-label={t.header.langAria} aria-haspopup="listbox" aria-expanded={langOpen} className="flex h-11 items-center gap-1.5 rounded-xl px-2 hover:bg-fog">
+                <Flag code={LANG_META[lang].flag} className="h-4 w-6 rounded-[2px] ring-1 ring-line" /><ChevronDown className="h-4 w-4" aria-hidden />
+              </button>
+              {langOpen && (
+                <div role="listbox" className="absolute right-0 mt-2 rounded-xl border border-line bg-paper py-1.5 shadow-[0_16px_40px_-16px_rgba(0,0,0,.35)]">
+                  {LANGS.map((code) => (
+                    <button key={code} type="button" role="option" aria-selected={lang === code} lang={code} onClick={() => switchLang(code)} className={`flex w-full items-center gap-2.5 whitespace-nowrap px-4 py-2.5 text-[16px] hover:bg-fog ${lang === code ? "font-bold" : ""}`}>
+                      <Flag code={LANG_META[code].flag} className="h-4 w-6 rounded-[2px] ring-1 ring-line" />{LANG_META[code].name}
+                    </button>
+                  ))}
+                </div>
               )}
-              {/* Път към страницата за строители (само на български): за хората, дошли от видеата в TikTok */}
-              {lang === 'bg' && (
-                <RouterLink to="/stroitelstvo" className="inline-flex items-center gap-2 whitespace-nowrap text-white/90 transition-colors hover:text-white">
-                  <ToolDot />
-                  {BUILDERS_LABEL}
-                </RouterLink>
-              )}
-            </nav>
-          )}
-
-          <div className="flex items-center gap-2 ml-auto">
-            {/* Phone */}
-            {!isMenuOpen && (
-              <a
-                href="tel:+359897758062"
-                aria-label={t.header.callAria}
-                className="flex items-center gap-2 text-white/85 hover:text-white border border-white/25 hover:border-white/50 rounded-full px-2.5 py-1.5 md:px-3.5 md:py-2 transition-all duration-200"
-              >
-                <svg viewBox="0 0 24 24" className="w-[18px] h-[18px] md:w-5 md:h-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M22 16.9v2a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 5.2 2 2 0 0 1 4.1 3h2a2 2 0 0 1 2 1.7c.1.8.3 1.6.6 2.3a2 2 0 0 1-.5 2.1L7.4 10a16 16 0 0 0 6.6 6.6l.9-.8a2 2 0 0 1 2.1-.5c.7.3 1.5.5 2.3.6A2 2 0 0 1 22 16.9Z" />
-                </svg>
-                <span className="hidden xl:inline text-sm font-semibold whitespace-nowrap">+359 897 758 062</span>
-              </a>
-            )}
-
-            {/* Language Selector */}
-            {!isMenuOpen && (
-              <div ref={langRef} className="relative">
-                <button
-                  onClick={() => setLangOpen((o) => !o)}
-                  className="flex items-center gap-2 text-white/80 hover:text-white border border-white/25 hover:border-white/50 rounded-full px-2.5 py-1.5 md:px-3.5 md:py-2 transition-all duration-200"
-                  aria-label={t.header.langAria}
-                  aria-haspopup="listbox"
-                  aria-expanded={langOpen}
-                >
-                  <Flag code={LANG_META[lang].flag} className="h-[14px] w-[21px] rounded-[3px] md:h-4 md:w-6" />
-                  <span className="hidden md:inline text-sm font-semibold">{LANG_META[lang].label}</span>
-                  <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 shrink-0 opacity-70" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M6 9l6 6 6-6" />
-                  </svg>
-                </button>
-
-                {langOpen && (
-                  <div role="listbox" className="absolute right-0 mt-2 rounded-xl overflow-hidden shadow-2xl border border-white/10 bg-black/90 backdrop-blur-md z-50 py-1">
-                    {LANGS.map((code) => (
-                      <button
-                        key={code}
-                        role="option"
-                        aria-selected={lang === code}
-                        lang={code}
-                        onClick={() => switchLang(code)}
-                        className={`w-full flex items-center gap-2.5 px-4 py-2 text-[13px] whitespace-nowrap transition-colors duration-150 hover:bg-white/10 ${lang === code ? 'text-white font-semibold' : 'text-white/60'}`}
-                      >
-                        <Flag code={LANG_META[code].flag} className="h-[14px] w-[21px] rounded-[3px]" />
-                        <span>{LANG_META[code].name}</span>
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
-
-            {/* Contact CTA (desktop only) */}
-            {isHome ? (
-              <Link
-                to="contact"
-                smooth={true}
-                duration={200}
-                offset={-70}
-                className={CONTACT_BTN_CLASS}
-              >
-                {t.header.ctaButton}
-              </Link>
-            ) : (
-              <RouterLink to={`${href('/')}#contact`} className={CONTACT_BTN_CLASS}>
-                {t.header.ctaButton}
-              </RouterLink>
-            )}
-
-            {/* Menu Button (mobile/tablet only) */}
-            <button
-              onClick={toggleMenu}
-              aria-label={t.header.menu}
-              aria-expanded={isMenuOpen}
-              className="lg:hidden border-2 border-white text-white font-medium py-1.5 px-3 md:py-2 md:px-6 rounded-full hover:bg-white hover:text-black transition-all duration-300 flex items-center gap-1.5"
-            >
-              <span className="hidden md:inline text-sm font-semibold">{t.header.menu}</span>
-              {isMenuOpen ? <FiX className="w-5 h-5 md:w-6 md:h-6" /> : <FiMenu className="w-5 h-5 md:w-6 md:h-6" />}
+            </div>
+            <a href={BUSINESS.phoneHref} aria-label={t.header.callAria} className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-night transition-colors hover:bg-night hover:text-paper lg:h-12 lg:w-12">
+              <Phone className="h-[19px] w-[19px] fill-current" strokeWidth={0} aria-hidden />
+            </a>
+            <Link to={href("/#contact")} onClick={toForm} className="hidden h-12 items-center whitespace-nowrap rounded-xl bg-night px-5 text-[17px] font-bold text-paper transition-colors hover:bg-[#2c2c2b] lg:inline-flex">{n.cta}</Link>
+            <button type="button" onClick={() => setOpen((o) => !o)} aria-label={open ? n.close : n.menu} aria-expanded={open} className="flex h-11 w-11 items-center justify-center rounded-full bg-night text-paper lg:hidden">
+              {open ? <X className="h-6 w-6" aria-hidden /> : <Menu className="h-6 w-6" aria-hidden />}
             </button>
           </div>
         </div>
       </header>
 
-      {/* Blur background when the menu is open */}
-      <div
-        className={`lg:hidden fixed inset-0 z-30 transition-opacity duration-300 ${
-          isMenuOpen ? 'backdrop-blur-md opacity-100' : 'opacity-0 pointer-events-none'
-        }`}
-      ></div>
-
-      {/* Menu Overlay */}
-      <div
-        className={`lg:hidden fixed inset-0 z-40 bg-black bg-opacity-60 transition-opacity duration-300 ${
-          isMenuOpen ? 'opacity-100 backdrop-blur-md' : 'opacity-0 pointer-events-none'
-        }`}
-        onClick={toggleMenu} // Close the menu when clicking outside
-      ></div>
-
-      {/* Sliding Menu with Rounded Corners */}
-      <div
-        className={`lg:hidden fixed top-0 right-0 w-64 sm:w-72 max-h-[90vh] bg-white text-black rounded-3xl z-50 transform transition-transform duration-300 flex flex-col justify-between p-6 ${
-          isMenuOpen ? 'translate-x-0' : 'translate-x-full'
-        }`}
-        style={{
-          borderRadius: '40px 0px 0px 40px',
-          boxShadow: '0 4px 20px rgba(0, 0, 0, 0.1)',
-        }}
-      >
-        {/* Close Button */}
-        <div className="flex justify-end w-full">
-          <button
-            onClick={toggleMenu}
-            className="text-black hover:text-gray-600 transition-colors duration-300"
-          >
-            <FiX className="w-6 h-6" />
-          </button>
+      {open && (
+        <div role="dialog" aria-modal="true" aria-label={n.menu} className="fixed inset-0 z-40 overflow-y-auto bg-paper px-5 pb-8 pt-[84px] text-night lg:hidden">
+          <nav className="flex min-h-full flex-col">
+            <ul>
+              {links.map((l) => (
+                <li key={l.to} className="border-b border-line"><Link to={l.to} onClick={l.to === href("/") ? goHome : () => setOpen(false)} aria-current={current(l.to)} className="flex min-h-[58px] items-center text-[24px] font-bold tracking-[-0.01em]">{l.label}</Link></li>
+              ))}
+            </ul>
+            <Link to={href("/#contact")} onClick={(e) => { setOpen(false); toForm(e); }} className="mt-6 flex h-14 items-center justify-center rounded-xl bg-night text-[18px] font-bold text-paper">{n.cta}</Link>
+            <div className="mt-2.5 grid grid-cols-2 gap-2.5 text-[17px] font-semibold">
+              <a href={VIBER_HREF} target="_blank" rel="noopener noreferrer" className="flex h-[52px] items-center justify-center gap-2 rounded-xl border border-[#c9c9c6]"><ViberIcon />Viber</a>
+              <a href={whatsappHref(t.whatsapp.text)} target="_blank" rel="noopener noreferrer" className="flex h-[52px] items-center justify-center gap-2 rounded-xl border border-[#c9c9c6]"><WhatsAppIcon />WhatsApp</a>
+            </div>
+            <div className="mt-auto flex items-center justify-between pt-8">
+              <div className="flex gap-1">
+                {LANGS.map((code) => (
+                  <button key={code} type="button" lang={code} aria-label={LANG_META[code].name} aria-pressed={lang === code} onClick={() => switchLang(code)} className={`flex h-11 w-11 items-center justify-center rounded-lg ${lang === code ? "ring-2 ring-inset ring-night" : ""}`}><Flag code={LANG_META[code].flag} className="h-[18px] w-[27px] rounded-[2px] ring-1 ring-line" /></button>
+                ))}
+              </div>
+              <div className="flex">
+                {SOCIAL.map(({ l, u, I }) => (
+                  <a key={l} href={u} target="_blank" rel="noopener noreferrer" aria-label={l} className="flex h-11 w-11 items-center justify-center"><I className="h-[22px] w-[22px]" aria-hidden /></a>
+                ))}
+              </div>
+            </div>
+          </nav>
         </div>
-
-        {/* Menu Links */}
-        <nav className="flex-1 flex flex-col justify-center space-y-6 overflow-y-auto text-2xl font-semibold text-center">
-          {/* На началната страница скролваме плавно; извън нея навигираме към "/#секция". */}
-          {MENU_ITEMS.map(({ key, section, route, tool }) =>
-            route ? (
-              <RouterLink key={key} to={href(typeof route === 'function' ? route(lang) : route)} onClick={toggleMenu} className={`${MENU_LINK_CLASS} ${tool ? 'inline-flex items-center justify-center gap-2.5 whitespace-nowrap text-[1.1rem]' : ''}`}>
-                {tool && <ToolDot />}
-                {t.header.links[key]}
-              </RouterLink>
-            ) : isHome ? (
-              <Link
-                key={key}
-                to={section!}
-                smooth={true}
-                duration={200}
-                offset={-70}
-                onClick={toggleMenu}
-                className={MENU_LINK_CLASS}
-              >
-                {t.header.links[key]}
-              </Link>
-            ) : (
-              <RouterLink key={key} to={`${href('/')}#${section}`} onClick={toggleMenu} className={MENU_LINK_CLASS}>
-                {t.header.links[key]}
-              </RouterLink>
-            )
-          )}
-          {lang === 'bg' && (
-            <RouterLink to="/stroitelstvo" onClick={toggleMenu} className={`${MENU_LINK_CLASS} inline-flex items-center justify-center gap-2.5 whitespace-nowrap text-[1.1rem]`}>
-              <ToolDot />
-              {BUILDERS_LABEL}
-            </RouterLink>
-          )}
-        </nav>
-
-        {/* Social Media Icons */}
-        <div className="flex items-center justify-center gap-2 mt-4">
-          <a href={SOCIALS.instagram} target="_blank" rel="noopener noreferrer" className="p-2" aria-label="Instagram">
-            <FaInstagram className="w-7 h-7 text-black hover:text-gray-600 transition-all duration-300" />
-          </a>
-          {SOCIALS.tiktok && (
-            <a href={SOCIALS.tiktok} target="_blank" rel="noopener noreferrer" className="p-2" aria-label="TikTok">
-              <FaTiktok className="w-6 h-6 text-black hover:text-gray-600 transition-all duration-300" />
-            </a>
-          )}
-          <a href={SOCIALS.facebook} target="_blank" rel="noopener noreferrer" className="p-2" aria-label="Facebook">
-            <FaFacebook className="w-7 h-7 text-black hover:text-gray-600 transition-all duration-300" />
-          </a>
-          <a href="mailto:business@rafetov.com" className="p-2" aria-label="Email">
-            <FaEnvelope className="w-7 h-7 text-black hover:text-gray-600 transition-all duration-300" />
-          </a>
-        </div>
-      </div>
+      )}
     </>
   );
-};
-
-export default Header;
+}

@@ -30,16 +30,16 @@ export default function BlogIndex() {
   return (
     <main
       className="relative isolate min-h-screen overflow-hidden text-slate-200"
-      style={{ backgroundColor: "#07090f", ["--hairline" as string]: "#1a2234" } as React.CSSProperties}
+      style={{ backgroundColor: "rgb(var(--ink))", ["--hairline" as string]: "#1a2234" } as React.CSSProperties}
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 opacity-[0.03]
           [background-image:linear-gradient(rgba(148,163,184,.15)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,.15)_1px,transparent_1px)]
           [background-size:28px_28px]" />
         <div className="absolute -left-72 top-24 h-[600px] w-[600px] rounded-full opacity-[0.05]"
-          style={{ background: "radial-gradient(circle,#22D3EE 0%,transparent 65%)" }} />
+          style={{ background: "radial-gradient(circle,rgb(var(--accent)) 0%,transparent 65%)" }} />
         <div className="absolute -right-72 top-1/2 h-[500px] w-[500px] rounded-full opacity-[0.04]"
-          style={{ background: "radial-gradient(circle,#A78BFA 0%,transparent 65%)" }} />
+          style={{ background: "none" }} />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-5 pb-20 pt-28 sm:px-6 sm:pb-28 sm:pt-36">

@@ -11,7 +11,7 @@ export const careService: Service = {
   visual: { vignette: "care" },
   caseIcons: ["FileText", "MapPin", "ClipboardList", "Monitor", "LifeBuoy", "Workflow"],
   tag: null,
-  accent: "#22D3EE",
+  accent: "rgb(var(--accent))",
   relatedPosts: [],
   includeIcons: [],
   forWhomIcons: [],

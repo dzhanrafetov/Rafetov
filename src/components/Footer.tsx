@@ -1,224 +1,74 @@
-import type { CSSProperties } from "react";
-import { Link as ScrollLink } from "react-scroll";
-import { Link as RouterLink, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { FaFacebook, FaInstagram, FaTiktok } from "react-icons/fa";
-import { BUSINESS, ROUTES, SOCIALS, VIBER_HREF } from "../constants/business";
+import { Phone } from "lucide-react";
+import { BUSINESS, ROUTES, SOCIALS, VIBER_HREF, whatsappHref } from "../constants/business";
 import { PROJECT_BASE } from "../constants/projects";
-import { stripLang, useLang } from "../i18n";
+import { AUDIT_BASE } from "../constants/tools";
+import { useLang } from "../i18n";
+import { HOME } from "../i18n/sections/home";
+import { auditCopy } from "../i18n/sections/audit";
 import { BLOG_BASE } from "../blog";
 import { SERVICES, servicePath } from "../services";
-import { servicesCopy } from "../i18n/sections/services";
-import { plannerCopy } from "../i18n/sections/planner";
-import { auditCopy } from "../i18n/sections/audit";
-import { AUDIT_BASE, PLANNER_BASE } from "../constants/tools";
 import LogoMark from "./LogoMark";
-
-// „За нас“ е скрита засега — страницата съществува, но не се показва в навигацията.
-const NAV_SECTIONS = ["services", "work", "process", "blog", "contact"] as const;
-
-const CONTACT_LINKS = [
-  { label: BUSINESS.phone,         href: BUSINESS.phoneHref,            external: false },
-  { label: BUSINESS.email,         href: `mailto:${BUSINESS.email}`,    external: false },
-  { label: "WhatsApp",             href: "https://wa.me/359897758062",  external: true  },
-  { label: "Viber",                href: VIBER_HREF,                    external: true  },
-];
-
-const SOCIAL_LINKS = [
-  { label: "Instagram", href: SOCIALS.instagram, Icon: FaInstagram },
-  { label: "TikTok",    href: SOCIALS.tiktok,    Icon: FaTiktok    },
-  { label: "Facebook",  href: SOCIALS.facebook,  Icon: FaFacebook  },
-].filter((s) => s.href);
+import ViberIcon from "./ViberIcon";
+import WhatsAppIcon from "./WhatsAppIcon";
 
 export default function Footer() {
-  const { pathname } = useLocation();
   const { t, href, lang } = useLang();
-  const isHome = stripLang(pathname) === "/";
-
-  const legalLinks = [
-    { label: t.footer.privacy, to: href(ROUTES.privacy) },
-    { label: t.footer.legal,   to: href(ROUTES.legal)   },
+  const c = HOME[lang];
+  const cols = [
+    { title: c.nav.services, links: [
+      ...c.services.rows.map((r) => ({ l: r.name, to: href(servicePath(SERVICES.find((s) => s.key === r.key)!, lang)) })),
+      ...(lang === "bg" ? [{ l: c.services.who.build, to: "/stroitelstvo" }] : []),
+    ] },
+    { title: c.footer.more, links: [
+      { l: c.nav.work, to: href(PROJECT_BASE[lang]) },
+      { l: c.nav.reviews, to: href("/#reviews") },
+      { l: t.header.links.blog, to: href(BLOG_BASE) },
+      { l: auditCopy[lang].nav, to: href(AUDIT_BASE[lang]) },
+    ] },
   ];
-
+  const btn = "flex h-[52px] items-center justify-center gap-2.5 rounded-xl border border-[#565654] px-4 text-[17px] font-semibold transition-colors hover:bg-paper hover:text-night";
   return (
-    <footer
-      className="relative isolate overflow-hidden text-slate-400"
-      style={{ backgroundColor: "#07090f", "--hairline": "#1a2234" } as CSSProperties}
-    >
-      <div aria-hidden className="absolute inset-x-0 top-0 h-px" style={{ backgroundColor: "var(--hairline)" }} />
-
-      <div className="relative mx-auto max-w-7xl px-5 pt-12 pb-24 sm:px-6 lg:pb-7">
-
-        {/* ── Brand (centered on mobile, left on desktop) ── */}
-        <div className="flex flex-col items-center text-center sm:flex-row sm:items-start sm:justify-between sm:text-left">
-
-          {/* Logo + tagline */}
-          <div>
-            <RouterLink
-              to={href("/")}
-              onClick={(e) => {
-                if (!isHome) return;
-                e.preventDefault();
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }}
-              className="inline-flex items-center gap-2 text-[13px] font-black uppercase tracking-[0.22em] text-slate-100 transition-opacity hover:opacity-80"
-            >
-              <LogoMark className="h-4 w-auto" />
-              <span>RAFETOV<span style={{ color: "#22D3EE" }}>.</span>COM</span>
-            </RouterLink>
-            <p className="mt-2 text-[13px] text-slate-500">
-              {t.footer.tagline}
-            </p>
-            {/* Социални профили — оттам идват повечето посетители и търсят същите канали тук */}
-            <div className="mt-4 flex items-center justify-center gap-1 sm:justify-start">
-              {SOCIAL_LINKS.map(({ label, href: url, Icon }) => (
-                <a
-                  key={label}
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.08] text-slate-400 transition-colors hover:border-white/[0.18] hover:text-slate-100"
-                >
-                  <Icon className="h-4 w-4" aria-hidden />
-                </a>
+    <footer className="border-t border-[#3a3a39] bg-night text-paper">
+      <div className="mx-auto max-w-[1240px] px-5 pb-8 pt-12 sm:px-8 lg:pt-16">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.2fr_1fr_.8fr_1.1fr] lg:gap-12">
+          <div className="max-md:flex max-md:flex-col max-md:items-center max-md:text-center">
+            <Link to={href("/")} className="inline-flex items-center gap-2.5"><LogoMark className="h-8 w-auto" /><span className="text-[21px] font-extrabold tracking-[0.06em]">RAFETOV</span></Link>
+            <p className="mt-4 text-[17px] text-[#c4c4c1]">{c.footer.line}</p>
+            <div className="mt-4 flex gap-1 md:-ml-2.5">
+              {[{ l: "Instagram", u: SOCIALS.instagram, I: FaInstagram }, { l: "TikTok", u: SOCIALS.tiktok, I: FaTiktok }, { l: "Facebook", u: SOCIALS.facebook, I: FaFacebook }].map(({ l, u, I }) => (
+                <a key={l} href={u} target="_blank" rel="noopener noreferrer" aria-label={l} className="flex h-11 w-11 items-center justify-center text-[#c4c4c1] hover:text-paper"><I className="h-[22px] w-[22px]" aria-hidden /></a>
               ))}
             </div>
           </div>
-
-          {/* Links — 2 columns on mobile, inline on desktop */}
-          <div className="mt-8 grid w-full grid-cols-2 gap-x-6 gap-y-6 text-left sm:mt-0 sm:flex sm:w-auto sm:gap-12">
-
-            {/* Services */}
-            <div>
-              <div className="mb-3 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-600">
-                {t.header.links.services}
+          <div className="contents max-md:grid max-md:grid-cols-2 max-md:gap-6">
+            {cols.map((col) => (
+              <div key={col.title}>
+                <p className="text-[17px] font-bold">{col.title}</p>
+                <ul className="mt-2.5">
+                  {col.links.map((x) => <li key={x.to}><Link to={x.to} className="inline-block py-1.5 text-[16px] leading-snug text-[#c4c4c1] hover:text-paper hover:underline hover:underline-offset-4">{x.l}</Link></li>)}
+                </ul>
               </div>
-              <ul className="space-y-2">
-                {SERVICES.map((s) => (
-                  <li key={s.id}>
-                    <RouterLink
-                      to={href(servicePath(s, lang))}
-                      className="group flex items-center gap-2 text-[13px] text-slate-400 transition-colors hover:text-slate-100"
-                    >
-                      <span aria-hidden className="h-px w-3 rounded-full bg-slate-700 transition-all duration-200 group-hover:w-4 group-hover:bg-[#22D3EE]" />
-                      {servicesCopy[lang].items[s.key].name}
-                    </RouterLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Nav */}
-            <div>
-              <div className="mb-3 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-600">
-                {t.footer.navTitle}
-              </div>
-              <ul className="space-y-2">
-                {NAV_SECTIONS.map((to) => {
-                  const inner = (
-                    <>
-                      <span aria-hidden className="h-px w-3 rounded-full bg-slate-700 transition-all duration-200 group-hover:w-4 group-hover:bg-[#22D3EE]" />
-                      {t.header.links[to]}
-                    </>
-                  );
-                  const cls =
-                    "group flex cursor-pointer items-center gap-2 text-[13px] text-slate-400 transition-colors hover:text-slate-100";
-
-                  return (
-                    <li key={to}>
-                      {to === "blog" ? (
-                        <RouterLink to={href(BLOG_BASE)} className={cls}>
-                          {inner}
-                        </RouterLink>
-                      ) : to === "work" ? (
-                        <RouterLink to={href(PROJECT_BASE[lang])} className={cls}>
-                          {inner}
-                        </RouterLink>
-                      ) : isHome ? (
-                        <ScrollLink to={to} smooth duration={220} offset={-70} className={cls}>
-                          {inner}
-                        </ScrollLink>
-                      ) : (
-                        <RouterLink to={`${href("/")}#${to}`} className={cls}>
-                          {inner}
-                        </RouterLink>
-                      )}
-                    </li>
-                  );
-                })}
-                {/* Инструменти: планер на проект и безплатна проверка на сайт */}
-                {[
-                  { label: plannerCopy[lang].nav, to: href(PLANNER_BASE[lang]) },
-                  { label: auditCopy[lang].nav, to: href(AUDIT_BASE[lang]) },
-                  ...(lang === "bg" ? [{ label: "За строителни фирми", to: "/stroitelstvo" }] : []),
-                ].map((l) => (
-                  <li key={l.to}>
-                    <RouterLink to={l.to} className="group flex items-center gap-2 text-[13px] text-slate-400 transition-colors hover:text-slate-100">
-                      <span aria-hidden className="h-px w-3 rounded-full bg-slate-700 transition-all duration-200 group-hover:w-4 group-hover:bg-[#22D3EE]" />
-                      {l.label}
-                    </RouterLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Contact */}
-            <div>
-              <div className="mb-3 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-600">
-                {t.footer.contactTitle}
-              </div>
-              <ul className="space-y-2">
-                {CONTACT_LINKS.map((l) => (
-                  <li key={l.href}>
-                    <a
-                      href={l.href}
-                      target={l.external ? "_blank" : undefined}
-                      rel={l.external ? "noopener noreferrer" : undefined}
-                      className="group flex items-center gap-2 text-[13px] text-slate-400 transition-colors hover:text-slate-100"
-                    >
-                      <span aria-hidden className="h-px w-3 rounded-full bg-slate-700 transition-all duration-200 group-hover:w-4 group-hover:bg-[#22D3EE]" />
-                      {l.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        {/* ── Divider ── */}
-        <div aria-hidden className="mt-10 h-px" style={{ backgroundColor: "var(--hairline)" }} />
-
-        {/* ── Legal (връзки към правните страници) ── */}
-        <div className="mt-5 flex justify-center">
-          <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
-            {legalLinks.map((l) => (
-              <li key={l.to}>
-                <RouterLink
-                  to={l.to}
-                  className="text-[12px] text-slate-600 underline decoration-transparent underline-offset-4 transition-colors hover:text-slate-300 hover:decoration-slate-600"
-                >
-                  {l.label}
-                </RouterLink>
-              </li>
             ))}
-          </ul>
-        </div>
-
-        <div aria-hidden className="mt-5 h-px" style={{ backgroundColor: "var(--hairline)" }} />
-
-        {/* ── Bottom ── */}
-        <div className="mt-4 flex flex-col items-center gap-1 text-center sm:flex-row sm:justify-between sm:text-left">
-          <div className="text-[12px] text-slate-600">
-            &copy; {new Date().getFullYear()}{" "}
-            <span className="text-slate-500">RAFETOV.COM</span>
-            {" "}· {t.footer.rights}
           </div>
-          <div className="text-[12px] text-slate-600">
-            {t.footer.design1} <span className="text-slate-500">{t.footer.design2}</span>.
+          <div>
+            <p className="text-[17px] font-bold max-md:text-center">{c.nav.contact}</p>
+            <div className="mt-4 grid grid-cols-2 gap-2.5">
+              <a href={BUSINESS.phoneHref} className={`${btn} col-span-2`}><Phone className="h-[18px] w-[18px] fill-current" strokeWidth={0} aria-hidden />{BUSINESS.phone}</a>
+              <a href={VIBER_HREF} target="_blank" rel="noopener noreferrer" className={btn}><ViberIcon />Viber</a>
+              <a href={whatsappHref(t.whatsapp.text)} target="_blank" rel="noopener noreferrer" className={btn}><WhatsAppIcon />WhatsApp</a>
+              <a href={`mailto:${BUSINESS.email}`} className="col-span-2 py-2 text-center text-[16px] text-[#c4c4c1] hover:text-paper hover:underline hover:underline-offset-4">{BUSINESS.email}</a>
+            </div>
           </div>
         </div>
-
+        <div className="mt-10 flex flex-col items-center gap-3 border-t border-[#3a3a39] pt-6 text-[15px] text-[#a3a3a0] md:flex-row md:justify-between">
+          <p>&copy; {new Date().getFullYear()} Rafetov</p>
+          <p className="flex flex-wrap justify-center gap-x-6 whitespace-nowrap max-sm:text-[14px]">
+            <Link to={href(ROUTES.privacy)} className="py-1 hover:text-paper">{t.footer.privacy}</Link>
+            <Link to={href(ROUTES.legal)} className="py-1 hover:text-paper">{t.footer.legal}</Link>
+          </p>
+        </div>
       </div>
     </footer>
   );

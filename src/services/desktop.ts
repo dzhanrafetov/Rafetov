@@ -10,7 +10,7 @@ export const desktopService: Service = {
   visual: { vignette: "desktop" },
   caseIcons: ["Monitor", "WifiOff", "Printer", "ScanText", "FileText", "LayoutDashboard"],
   tag: null,
-  accent: "#22D3EE",
+  accent: "rgb(var(--accent))",
   relatedPosts: [],
   includeIcons: [],
   forWhomIcons: [],

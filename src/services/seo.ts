@@ -10,7 +10,7 @@ export const seoService: Service = {
   visual: { vignette: "seo" },
   caseIcons: ["MapPin", "Star", "FileText", "ScanText", "Monitor", "LayoutDashboard"],
   tag: null,
-  accent: "#22D3EE",
+  accent: "rgb(var(--accent))",
   relatedPosts: [],
   includeIcons: [],
   forWhomIcons: [],

@@ -369,7 +369,7 @@ export default function PrivacyPolicy() {
           Вижте също{" "}
           <Link
             to={href(ROUTES.legal)}
-            className="font-semibold text-slate-200 underline decoration-slate-700 underline-offset-4 transition-colors hover:text-white hover:decoration-[#22D3EE]"
+            className="font-semibold text-slate-200 underline decoration-slate-700 underline-offset-4 transition-colors hover:text-white hover:decoration-accent"
           >
             Правна информация
           </Link>

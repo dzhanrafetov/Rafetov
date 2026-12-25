@@ -35,7 +35,7 @@ export const inputCls = `
   peer h-12 w-full rounded-xl bg-white/[0.04] px-4 text-[16px] text-slate-100 sm:h-11 sm:text-[14.5px]
   ring-1 ring-inset ring-white/[0.10] placeholder:text-slate-500
   transition-all duration-150
-  focus:outline-none focus:bg-white/[0.06] focus:ring-2 focus:ring-[#22d3ee]/40
+  focus:outline-none focus:bg-white/[0.06] focus:ring-2 focus:ring-accent/40
   [&:user-invalid]:ring-red-400/60
 `;
 

@@ -5,16 +5,7 @@ import AppShell, { type Pages } from "./AppShell";
 
 // Lazy loading pages (само в браузъра; при build се ползват eager версии — виж entry-server.tsx)
 const pages: Pages = {
-  Hero: React.lazy(() => import("./pages/Hero")),
-  About: React.lazy(() => import("./pages/About")),
-  Services: React.lazy(() => import("./pages/Services")),
-  Tools: React.lazy(() => import("./pages/Tools")),
-  Guarantees: React.lazy(() => import("./pages/Guarantees")),
-  Market: React.lazy(() => import("./pages/OnlinePresenceCTA")),
-  Portfolio: React.lazy(() => import("./pages/Portfolio")),
-  Reviews: React.lazy(() => import("./pages/Reviews")),
-  BlogTeaser: React.lazy(() => import("./pages/BlogTeaser")),
-  Contact: React.lazy(() => import("./pages/ContactUs")),
+  Home: React.lazy(() => import("./pages/Home")),
   PrivacyPolicy: React.lazy(() => import("./pages/PrivacyPolicy")),
   LegalNotice: React.lazy(() => import("./pages/LegalNotice")),
   BlogIndex: React.lazy(() => import("./pages/BlogIndex")),

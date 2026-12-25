@@ -91,7 +91,7 @@ export function organizationJsonLd(lang: Lang) {
     telephone: "+359897758062",
     email: "business@rafetov.com",
     priceRange: "€€",
-    areaServed: ["BG", "DE", "AT", "CH", "GB", "BE", "NL", "NO", "ES"],
+    areaServed: ["BG", "DE", "AT", "CH", "GB", "BE", "NL", "FR", "ES"],
     availableLanguage: ["bg", "en", "de", "nl"],
     address: { "@type": "PostalAddress", addressCountry: "BG" },
     sameAs: [SOCIALS.instagram, SOCIALS.facebook, SOCIALS.tiktok].filter(Boolean),

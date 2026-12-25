@@ -145,10 +145,10 @@ export default function Reviews() {
   const others = reviews.map((rv, i) => ({ rv, i })).filter((x) => x.i !== idx);
   const rows = [others.filter((_, k) => k % 2 === 0), others.filter((_, k) => k % 2 === 1)];
 
-  const arrow = "inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.10] text-slate-300 transition-colors duration-200 hover:border-white/[0.22] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#67e8f9]/70";
+  const arrow = "inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.10] text-slate-300 transition-colors duration-200 hover:border-white/[0.22] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-text/70";
 
   return (
-    <section id="reviews" className="relative text-slate-200" style={{ backgroundColor: "#07090f" }}>
+    <section id="reviews" className="relative text-slate-200" style={{ backgroundColor: "rgb(var(--ink))" }}>
       <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 sm:pb-24">
         <PathMark n="04" label={c.chapter} />
 
@@ -160,7 +160,7 @@ export default function Reviews() {
           <p className="mt-6 inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[14px] text-slate-400">
             <GoogleG className="h-5 w-5" />
             <b className="text-[17px] font-extrabold tabular-nums text-white">{rating}</b>
-            <span className="text-[#67e8f9]"><StarRow /></span>
+            <span className="text-accent-text"><StarRow /></span>
             <span aria-hidden className="h-1 w-1 rounded-full bg-slate-600" />
             <span>{fmt(t.reviews.count, { n: GOOGLE_REVIEWS.count })}</span>
           </p>
@@ -171,7 +171,7 @@ export default function Reviews() {
           ref={panel}
           aria-roledescription="carousel"
           aria-label={fmt(c.reviewOf, { i: idx + 1, n })}
-          className="relative mx-auto mt-10 max-w-5xl scroll-mt-24 rounded-3xl border border-white/[0.08] bg-[#0e1626] p-6 sm:mt-14 sm:p-10 lg:p-12"
+          className="relative mx-auto mt-10 max-w-5xl scroll-mt-24 rounded-3xl border border-white/[0.08] bg-ink-panel p-6 sm:mt-14 sm:p-10 lg:p-12"
           onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
           onTouchEnd={(e) => {
             const x0 = touchX.current; touchX.current = null;
@@ -196,13 +196,13 @@ export default function Reviews() {
               {logo ? (
                 <span
                   className={`flex h-16 w-28 items-center justify-center overflow-hidden rounded-xl px-3 ${
-                    logo.tile === "light" ? "bg-white ring-1 ring-black/5" : logo.tile === "photo" ? "bg-[#d6c9b8]" : "bg-[#141f33] ring-1 ring-white/10"
+                    logo.tile === "light" ? "bg-white ring-1 ring-black/5" : logo.tile === "photo" ? "bg-[#d6c9b8]" : "bg-ink-raised ring-1 ring-white/10"
                   }`}
                 >
                   <img src={logo.logo} alt={projectTitle ?? logo.name} className={logo.tile === "photo" ? "h-full w-full object-contain" : "max-h-10 max-w-full object-contain"} loading="lazy" decoding="async" />
                 </span>
               ) : (
-                <span aria-hidden className="flex h-12 w-12 items-center justify-center rounded-full bg-[#141f33] text-[17px] font-bold uppercase text-slate-100 ring-1 ring-white/10">
+                <span aria-hidden className="flex h-12 w-12 items-center justify-center rounded-full bg-ink-raised text-[17px] font-bold uppercase text-slate-100 ring-1 ring-white/10">
                   {r.name.charAt(0)}
                 </span>
               )}
@@ -214,14 +214,14 @@ export default function Reviews() {
                 )}
                 <p className="mt-2 inline-flex items-center gap-2 text-[12.5px] text-slate-500">
                   <GoogleG className="h-3.5 w-3.5" />
-                  <span className="text-[#67e8f9]"><StarRow className="h-3 w-3" /></span>
+                  <span className="text-accent-text"><StarRow className="h-3 w-3" /></span>
                 </p>
               </div>
 
               {project && (
                 <RouterLink
                   to={href(projectPath(project, lang))}
-                  className="inline-flex w-fit items-center gap-1 text-[14px] font-semibold text-[#67e8f9] underline-offset-4 hover:underline focus:outline-none focus-visible:underline"
+                  className="inline-flex w-fit items-center gap-1 text-[14px] font-semibold text-accent-text underline-offset-4 hover:underline focus:outline-none focus-visible:underline"
                 >
                   {c.viewProject}
                   <ArrowUpRight className="h-4 w-4" aria-hidden />
@@ -272,7 +272,7 @@ export default function Reviews() {
                   onClick={() => go(i)}
                   className="group flex h-6 items-center px-0.5 focus:outline-none"
                 >
-                  <span className={`block h-1.5 rounded-full transition-all duration-300 group-hover:bg-slate-400 group-focus-visible:ring-2 group-focus-visible:ring-[#67e8f9]/70 ${i === idx ? "w-6 bg-[#22d3ee]" : "w-1.5 bg-slate-600"}`} />
+                  <span className={`block h-1.5 rounded-full transition-all duration-300 group-hover:bg-slate-400 group-focus-visible:ring-2 group-focus-visible:ring-accent-text/70 ${i === idx ? "w-6 bg-accent" : "w-1.5 bg-slate-600"}`} />
                 </button>
               ))}
             </div>
@@ -301,10 +301,10 @@ export default function Reviews() {
                         tabIndex={clone ? -1 : 0}
                         onClick={() => pick(i)}
                         lang={st.lang}
-                        className="rv-chip flex h-full w-[280px] flex-col items-start gap-1.5 rounded-2xl border border-white/[0.07] bg-white/[0.025] px-4 py-3.5 text-left transition-colors duration-200 hover:border-white/[0.18] hover:bg-white/[0.05] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#67e8f9]/70 sm:w-[340px]"
+                        className="rv-chip flex h-full w-[280px] flex-col items-start gap-1.5 rounded-2xl border border-white/[0.07] bg-white/[0.025] px-4 py-3.5 text-left transition-colors duration-200 hover:border-white/[0.18] hover:bg-white/[0.05] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-text/70 sm:w-[340px]"
                       >
                         <span className="flex items-center gap-2 text-[12.5px] font-semibold text-slate-200">
-                          <span className="text-[#67e8f9]"><StarRow className="h-2.5 w-2.5" /></span>
+                          <span className="text-accent-text"><StarRow className="h-2.5 w-2.5" /></span>
                           {rv.name}
                         </span>
                         <span className="line-clamp-2 text-[13.5px] leading-snug text-slate-400">{excerpt(st.text)}</span>
@@ -334,7 +334,7 @@ export default function Reviews() {
       <style>{`
         .rv-tiny { color: #cbd5e1; text-decoration: underline; text-decoration-color: rgba(148,163,184,.5); text-underline-offset: 3px; }
         .rv-tiny:hover { color: #fff; text-decoration-color: currentColor; }
-        .rv-tiny:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; border-radius: 2px; }
+        .rv-tiny:focus-visible { outline: 2px solid rgb(var(--accent-text)); outline-offset: 2px; border-radius: 2px; }
         .rv-track { animation: rv-scroll 90s linear infinite; }
         .rv-track-rev { animation-direction: reverse; }
         .rv-mask:hover .rv-track, .rv-mask:focus-within .rv-track { animation-play-state: paused; }

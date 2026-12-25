@@ -34,7 +34,7 @@ export default function About({ page = false }: { page?: boolean }) {
     <section
       id="about"
       className="relative isolate overflow-hidden text-slate-200"
-      style={{ backgroundColor: "#07090f", "--hairline": "#1a2234" } as CSSProperties}
+      style={{ backgroundColor: "rgb(var(--ink))", "--hairline": "#1a2234" } as CSSProperties}
     >
       <div aria-hidden className="absolute inset-x-0 top-0 h-px" style={{ backgroundColor: "var(--hairline)" }} />
 

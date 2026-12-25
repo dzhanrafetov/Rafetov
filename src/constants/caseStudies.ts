@@ -252,6 +252,12 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     ["Eine Seite für jedes der 11 Systeme: Harz, Mikrozement, Steinteppich", "Referenzen und Vorher-Nachher-Vergleiche", "Welcher Boden für welchen Raum, als erste Orientierung", "Angebotsanfrage per Formular, WhatsApp oder Telefon", "Admin-Bereich für Fotos, Texte und Anfragen"],
     ["Een pagina voor elk van de 11 systemen: hars, microcement, steentapijt", "Gerealiseerde projecten en voor-en-navergelijkingen", "Welke vloer bij welke ruimte past, als eerste houvast", "Offerteaanvraag via formulier, WhatsApp of telefoon", "Beheerpaneel voor foto’s, teksten en aanvragen"],
   ),
+  maremov: cs(
+    ["Отделна страница за всяка услуга и всеки град", "Снимки преди и след от истински обекти", "Запитване с кратка форма, телефон или WhatsApp"],
+    ["A separate page for each service and town", "Before-and-after photos from real jobs", "Enquiries by short form, phone or WhatsApp"],
+    ["Eine eigene Seite für jede Leistung und jeden Ort", "Vorher-Nachher-Fotos von echten Baustellen", "Anfrage per kurzem Formular, Telefon oder WhatsApp"],
+    ["Een aparte pagina voor elke dienst en gemeente", "Foto’s voor en na van echte werven", "Aanvraag via kort formulier, telefoon of WhatsApp"],
+  ),
   krisped: cs(
     ["Митническо представителство, гаранции за транзит и хладилен транспорт", "Представителство пред БАБХ с отделен телефон", "Страници за офисите в Свиленград и Видин", "Документите се пращат през WhatsApp или Viber преди границата", "Пет езика: български, английски, немски, турски и румънски"],
     ["Customs representation, transit guarantees and refrigerated transport", "Representation before the food safety agency, with its own phone line", "Pages for the offices in Svilengrad and Vidin", "Documents sent via WhatsApp or Viber before the border", "Five languages: Bulgarian, English, German, Turkish and Romanian"],
