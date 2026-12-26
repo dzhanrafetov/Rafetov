@@ -223,9 +223,14 @@ function ProjectCard({ p, title, what, made, small, to, view, country }: { p: Pr
         <h3 className={`min-w-0 font-extrabold leading-tight tracking-[-0.02em] md:text-[28px] ${small ? "text-[19px]" : "text-[24px]"}`}>{title}</h3>
         <span className={`shrink-0 items-center gap-2 text-[16px] font-semibold ${small ? "hidden md:inline-flex" : "inline-flex"}`}><Flag code={p.country!} className="h-[15px] w-[22px] rounded-[2px] ring-1 ring-line" />{country}</span>
       </div>
-      <p className={`mt-1 leading-snug text-mute md:text-[17px] ${small ? "text-[15px]" : "text-[17px]"}`}>{what}</p>
-      <p className={`font-semibold leading-snug md:text-[17px] ${small ? "text-[15px]" : "text-[17px]"}`}>{made}</p>
-      <span className={`mt-auto inline-flex items-center gap-2 self-start pt-3 font-bold md:text-[17px] ${small ? "text-[15px]" : "text-[17px]"}`}><span className="border-b-2 border-night pb-0.5">{view}</span><ArrowRight className="h-[18px] w-[18px] transition-transform motion-safe:group-hover:translate-x-1" aria-hidden /></span>
+      {/* На компютър „Вижте проекта“ е вдясно, под държавата; на телефон и таблет остава под описанието. */}
+      <div className="flex flex-1 flex-col lg:mt-1 lg:flex-row lg:items-end lg:justify-between lg:gap-6">
+        <div className="min-w-0">
+          <p className={`mt-1 leading-snug text-mute md:text-[17px] lg:mt-0 ${small ? "text-[15px]" : "text-[17px]"}`}>{what}</p>
+          <p className={`font-semibold leading-snug md:text-[17px] ${small ? "text-[15px]" : "text-[17px]"}`}>{made}</p>
+        </div>
+        <span className={`mt-auto inline-flex shrink-0 items-center gap-2 self-start pt-3 font-bold md:text-[17px] lg:mt-0 lg:translate-y-[5px] lg:self-end lg:pt-0 ${small ? "text-[15px]" : "text-[17px]"}`}><span className="border-b-2 border-night pb-0.5">{view}</span><ArrowRight className="h-[18px] w-[18px] transition-transform motion-safe:group-hover:translate-x-1" aria-hidden /></span>
+      </div>
     </Link>
   );
 }
