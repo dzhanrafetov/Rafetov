@@ -18,7 +18,6 @@ import { PROJECT_BASE, branchPath, liveShot, projectPath, projectsFor, type Proj
 import { useSeo } from "../hooks/useSeo";
 import { useLang, withLang, type Lang } from "../i18n";
 import { HOME, REVIEW_PICKS } from "../i18n/sections/home";
-import type { CountryCode } from "../i18n/types";
 import { SITE_ORIGIN, organizationJsonLd } from "../seo/head";
 import { SERVICES, servicePath } from "../services";
 import { COMMON } from "../services/extras";
@@ -71,7 +70,7 @@ export default function Home() {
             ))}
           </div>
           <Link to={href(PROJECT_BASE[lang])} className={`${GHOST} mt-10 lg:hidden`}>{c.work.all}<Arrow /></Link>
-          <Countries all={all} title={title} heading={c.work.countriesTitle} />
+          <Countries all={all} title={title} heading={c.work.countriesTitle} sub={c.work.countriesSub} />
         </div>
       </section>
 
@@ -185,18 +184,24 @@ function Hero({ lang, rating, countries }: { lang: Lang; rating: string; countri
               <Link to={href("/#contact")} className={DARK}>{c.hero.cta}<Arrow /></Link>
               <Link to={href("/#work")} className={GHOST}>{c.hero.cta2}</Link>
             </div>
-            <dl className="mt-8 grid grid-cols-3 border-t border-line pt-5 lg:mt-10">
+            <div className="mt-8 grid grid-cols-3 border-t border-line pt-5 lg:mt-10">
               {[
-                [rating, c.hero.reviews.replace("{n}", String(GOOGLE_REVIEWS.count))],
-                [String(countries), c.hero.countries],
-                [c.hero.price, c.hero.priceLabel],
-              ].map(([n, l], i) => (
-                <div key={l} className={`px-1 max-lg:text-center lg:px-0 min-[380px]:px-2 ${i ? "border-l border-line lg:pl-6" : ""}`}>
-                  <dt className="whitespace-nowrap text-[23px] font-extrabold leading-none tracking-[-0.02em] sm:text-[32px]">{n}</dt>
-                  <dd className="mt-1.5 text-balance text-[13px] leading-[1.25] text-mute min-[380px]:text-[14px] sm:text-[16px]">{l}</dd>
-                </div>
-              ))}
-            </dl>
+                { n: rating, l: c.hero.reviews.replace("{n}", String(GOOGLE_REVIEWS.count)), url: googleReviewsUrl(lang) },
+                { n: String(countries), l: c.hero.countries, to: "/#work" },
+                { n: c.hero.reply, l: c.hero.replyLabel, to: "/#contact" },
+              ].map(({ n, l, url, to }, i) => {
+                const cls = "group block rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-night";
+                const body = <>
+                  <span className="block whitespace-nowrap text-[23px] font-extrabold leading-none tracking-[-0.02em] sm:text-[32px]">{n}</span>
+                  <span className="block mt-1.5 text-balance text-[13px] leading-[1.25] text-mute transition-colors group-hover:text-night min-[380px]:text-[14px] sm:text-[16px]">{l}</span>
+                </>;
+                return (
+                  <div key={l} className={`px-1 max-lg:text-center lg:px-0 min-[380px]:px-2 ${i ? "border-l border-line lg:pl-6" : ""}`}>
+                    {url ? <a href={url} target="_blank" rel="noopener noreferrer" className={cls}>{body}</a> : <Link to={href(to!)} className={cls}>{body}</Link>}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
 
@@ -225,27 +230,29 @@ function ProjectCard({ p, title, what, made, small, to, view, country }: { p: Pr
   );
 }
 
-const COUNTRY_ORDER: CountryCode[] = ["FR", "BE", "DE", "GB", "ES", "BG"];
+/** По държави, чуждите първо. Дванайсет, за да са пълни редовете (4 × 3 и 6 × 2). */
+const COUNTRY_SITES = ["maremov", "concrete-art", "alpha-reiniging", "het-pitta-loft", "beca", "innenausbau-ahmedov", "hh-edelstahl", "emis-cleaning", "santander", "hotel-fenix", "active-solar", "czpo"];
 
-/** Държавите с имената на клиентите: чуждите поименно, българските — най-познатите. */
-function Countries({ all, title, heading }: { all: Project[]; title: (p: Project) => string; heading: string }) {
+/** Само на компютър: на телефон знамената при проектите и „6 държави“ в началото вече го казват. */
+function Countries({ all, title, heading, sub }: { all: Project[]; title: (p: Project) => string; heading: string; sub: string }) {
   const { t, lang, href } = useLang();
+  const list = COUNTRY_SITES.map((id) => all.find((p) => p.id === id)).filter((p): p is Project => !!p);
   return (
-    <div className="mt-14 rounded-[20px] bg-fog p-5 sm:mt-20 sm:p-9">
-      <h3 className="text-[24px] font-extrabold tracking-[-0.02em] sm:text-[28px]">{heading}</h3>
-      <ul className="mt-5 grid grid-cols-[1fr_1.2fr] gap-x-2 min-[380px]:gap-x-3 gap-y-4 md:mt-6 md:grid-cols-3 md:gap-y-7 lg:grid-cols-6">
-        {COUNTRY_ORDER.map((code) => {
-          const list = all.filter((p) => p.country === code && p.tag !== "menu").slice(0, 3);
-          return (
-            <li key={code} className="max-md:flex max-md:items-center max-md:gap-2 min-[380px]:max-md:gap-3">
-              <Flag code={code} className="h-5 w-[30px] shrink-0 rounded-[3px] ring-1 ring-line md:h-6 md:w-9" />
-              <p className="text-[14px] font-bold leading-tight min-[380px]:text-[16px] md:mt-2.5 md:text-[18px]">{t.countries[code]}</p>
-              <ul className="mt-1.5 space-y-1 max-md:hidden">
-                {list.map((p) => <li key={p.id}><Link to={href(projectPath(p, lang))} className="text-[16px] leading-snug text-mute underline decoration-transparent underline-offset-[3px] transition-colors hover:text-night hover:decoration-current">{title(p)}</Link></li>)}
-              </ul>
-            </li>
-          );
-        })}
+    <div className="mt-20 rounded-[20px] bg-fog p-6 max-md:hidden lg:p-9">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1">
+        <h3 className="text-[28px] font-extrabold tracking-[-0.02em]">{heading}</h3>
+        <p className="text-[17px] text-mute">{sub}</p>
+      </div>
+      <ul className="mt-7 grid grid-cols-4 gap-x-3.5 gap-y-7 lg:gap-x-5 xl:grid-cols-6">
+        {list.map((p) => (
+          <li key={p.id} className="min-w-0">
+            <Link to={href(projectPath(p, lang))} className="group block">
+              <SiteShot id={p.id} alt="" className="!rounded-[10px]" />
+              <span className="mt-3 flex items-center gap-2 text-[16px] font-bold leading-tight"><Flag code={p.country!} className="h-[14px] w-[21px] shrink-0 rounded-[2px] ring-1 ring-line" /><span className="min-w-0 truncate">{t.countries[p.country!]}</span></span>
+              <span className="mt-1 block truncate text-[15px] leading-snug text-mute transition-colors group-hover:text-night">{title(p)}</span>
+            </Link>
+          </li>
+        ))}
       </ul>
     </div>
   );

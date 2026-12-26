@@ -158,7 +158,7 @@ const en: Dict = {
     titles: { "opaka-fits": "Opaka Fits Complex", "pet-zvezdi": "5 Zvezdi Exotics", "hotel-fenix": "Hotel Fenix", "mig-group": "MIG Engineering Group", "pachka-stil": "Pachka Stil", czpo: "CZPO" },
     projects: {
       "chef-resat-site": "Official website of restaurant Chef Resat, focused on the atmosphere, the cuisine and key visitor information.",
-      vulcho: "Online butcher shop with a loyalty programme, promo codes, vouchers and AI recipes, with full order and stock management.",
+      vulcho: "Online butcher shop with mince made to order, build-your-own boxes, recipes with an AI assistant and a loyalty programme, plus full order and stock management.",
       zirve1: "Official online store for Zirve1 metal detectors with online ordering and delivery across Europe.",
       "emis-cleaning": "Website for a cleaning company in London with fast online booking and clear service information.",
       santander: "Website for a taxi service in Santander, Spain, with a quick booking form and request submission.",

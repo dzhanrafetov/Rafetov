@@ -34,7 +34,7 @@ export const CLIENT_LOGOS: ClientLogo[] = [
   { id: "nn-bau", name: "N&N Bau", logo: "/logos/nn-bau.png", tile: "dark" },
   { id: "taupe", name: "Taupe", logo: "/logos/taupe-light.png", tile: "dark" },
   { id: "zirve1", name: "Zirve1", logo: "/logos/zirve1.png", tile: "dark" },
-  { id: "vulcho", name: "Vulcho", logo: "/logos/vulcho.png", tile: "dark", scale: 1.1 },
+  { id: "vulcho", name: "Valcho", logo: "/logos/vulcho.png?v=2", tile: "dark", scale: 1.1 },
   { id: "alpha-reiniging", name: "Alpha Reiniging", logo: "/logos/alpha-reiniging.png", tile: "dark" },
   { id: "beca", name: "BECA", logo: "/logos/beca.png", tile: "dark", wordmark: { title: "BECA", sub: "Umzugsservice" } },
   { id: "opaka-fits", name: "Комплекс Фъц", logo: "/logos/opaka-fits.png", tile: "dark" },

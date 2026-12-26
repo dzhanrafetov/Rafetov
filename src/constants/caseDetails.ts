@@ -176,24 +176,40 @@ export const CASE_DETAILS: Record<string, CaseDetail> = {
   },
 
   vulcho: {
-    // Старите кадри са от предишния дизайн на магазина; без тях, докато се заснемат нови.
-    site: [],
+    // Кадрите са от новия дизайн (26.12.2026). Старите vulcho-shop и vulcho-recipes не се ползват.
+    site: ["/work/case/vulcho-mince.webp", "/work/case/vulcho-package.webp", "/work/case/vulcho-assistant.webp"],
     copy: {
       bg: {
-        task: "Месарски магазин с няколко обекта искаше да продава прясно месо онлайн с доставка до адрес в избран час, без да губи усещането за квартален месар: съвет за разфасовката, мариноване по желание и рецепти към продуктите.",
-        site: [],
+        task: "Месарски магазин в София искаше да продава прясно месо онлайн с доставка до адрес в избран ден и час, без да губи усещането за квартален месар: кайма, смляна по поръчка, пакети по вкус и рецепти към продуктите.",
+        site: [
+          { title: "Кайма по поръчка", text: "Клиентът избира месо, количество, смилане и подправки, както пред витрината. Цената се вижда веднага, преди да добави каймата в количката." },
+          { title: "Направи си сам пакет", text: "Освен готовите пакети клиентът може да сглоби свой: избира меса и количества и вижда сумата, докато добавя." },
+          { title: "Рецепти и AI помощник", text: "Рецептите показват нужните продукти от магазина и колко излизат за избрания брой хора. Който не знае какво да сготви, отбелязва какво има вкъщи и помощникът му предлага рецепта." },
+        ],
       },
       en: {
-        task: "A butcher's shop with several locations wanted to sell fresh meat online with delivery to an address at a chosen time, without losing the feel of a neighbourhood butcher: advice on the cut, marinating on request and recipes for the products.",
-        site: [],
+        task: "A butcher's shop in Sofia wanted to sell fresh meat online with delivery to an address on a chosen day and time, without losing the feel of a neighbourhood butcher: mince ground to order, boxes to taste and recipes for the products.",
+        site: [
+          { title: "Mince made to order", text: "The customer picks the meat, the amount, the grind and the seasoning, just like at the counter. The price shows straight away, before the mince goes into the basket." },
+          { title: "Build your own box", text: "Besides the ready-made boxes, customers can put together their own: they pick meats and amounts and see the total as they add." },
+          { title: "Recipes and an AI assistant", text: "Recipes show the products needed from the shop and what they cost for the chosen number of people. Anyone unsure what to cook ticks what they have at home and the assistant suggests a recipe." },
+        ],
       },
       de: {
-        task: "Eine Metzgerei mit mehreren Filialen wollte frisches Fleisch online verkaufen, mit Lieferung an die Adresse zu einer gewählten Uhrzeit, ohne das Gefühl des Metzgers um die Ecke zu verlieren: Beratung zum Zuschnitt, Marinieren auf Wunsch und Rezepte zu den Produkten.",
-        site: [],
+        task: "Eine Metzgerei in Sofia wollte frisches Fleisch online verkaufen, mit Lieferung an die Adresse am gewählten Tag zur gewählten Zeit, ohne das Gefühl des Metzgers um die Ecke zu verlieren: Hackfleisch frisch nach Wunsch, Pakete nach Geschmack und Rezepte zu den Produkten.",
+        site: [
+          { title: "Hackfleisch nach Wunsch", text: "Der Kunde wählt Fleisch, Menge, Mahlgrad und Gewürze, wie an der Theke. Der Preis ist sofort sichtbar, noch bevor das Hackfleisch im Warenkorb liegt." },
+          { title: "Paket selbst zusammenstellen", text: "Neben den fertigen Paketen stellt der Kunde ein eigenes zusammen: Er wählt Fleisch und Mengen und sieht die Summe beim Hinzufügen." },
+          { title: "Rezepte und KI-Assistent", text: "Die Rezepte zeigen die nötigen Produkte aus dem Shop und was sie für die gewählte Personenzahl kosten. Wer nicht weiß, was er kochen soll, wählt aus, was er zu Hause hat, und der Assistent schlägt ein Rezept vor." },
+        ],
       },
       nl: {
-        task: "Een slagerij met meerdere vestigingen wilde vers vlees online verkopen met levering aan huis op een gekozen uur, zonder het gevoel van de buurtslager te verliezen: advies over de versnijding, marineren op vraag en recepten bij de producten.",
-        site: [],
+        task: "Een slagerij in Sofia wilde vers vlees online verkopen met levering aan huis op een gekozen dag en uur, zonder het gevoel van de buurtslager te verliezen: gehakt op maat gemalen, pakketten naar smaak en recepten bij de producten.",
+        site: [
+          { title: "Gehakt op maat", text: "De klant kiest vlees, hoeveelheid, maling en kruiden, net als aan de toonbank. De prijs is meteen zichtbaar, nog voor het gehakt in het winkelmandje ligt." },
+          { title: "Stel zelf een pakket samen", text: "Naast de kant-en-klare pakketten stelt de klant een eigen pakket samen: hij kiest vlees en hoeveelheden en ziet het totaal tijdens het toevoegen." },
+          { title: "Recepten en een AI-assistent", text: "De recepten tonen de nodige producten uit de winkel en wat ze kosten voor het gekozen aantal personen. Wie niet weet wat te koken, duidt aan wat er in huis is en de assistent stelt een recept voor." },
+        ],
       },
     },
   },

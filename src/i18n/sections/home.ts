@@ -12,8 +12,8 @@ export type HomeCopy = {
   meta: { title: string; description: string };
   nav: { work: string; services: string; sites: string; ads: string; shops: string; reviews: string; faq: string; contact: string; cta: string; menu: string; close: string; call: string };
   bar: { call: string; offer: string };
-  hero: { h1: string; sub: string; cta: string; cta2: string; reviews: string; countries: string; price: string; priceLabel: string; showcase: string };
-  work: { h2: string; sub: string; view: string; all: string; items: Record<string, { what: string; made: string }>; countriesTitle: string };
+  hero: { h1: string; sub: string; cta: string; cta2: string; reviews: string; countries: string; reply: string; replyLabel: string; showcase: string };
+  work: { h2: string; sub: string; view: string; all: string; items: Record<string, { what: string; made: string }>; countriesTitle: string; countriesSub: string };
   why: { h2: string; text: string; without: string; withSite: string; query: string; nothing: string; withoutEnd: string; withEnd: string };
   services: { h2: string; rows: { key: "sites" | "ads" | "shop"; name: string; text: string; side: string }[]; whoTitle: string; who: { build: string; clean: string; shop: string } };
   ads: { h2: string; sub: string; results: { n: string; unit: string; who: string }[]; note: string; careTitle: string; care: string[]; cta: string };
@@ -42,7 +42,7 @@ export const HOME: Record<Lang, HomeCopy> = {
   bg: {
     meta: {
       title: "Сайт и реклама за вашата фирма | Rafetov.com",
-      description: "Правим сайтове и онлайн магазини и водим реклама в Google и Facebook. Клиенти в 6 държави, 5,0 в Google. Сайт от 500 €.",
+      description: "Правим сайтове и онлайн магазини и водим реклама в Google и Facebook. Клиенти в 6 държави, 5,0 в Google. Отговаряме до 24 часа.",
     },
     nav: { work: "Проекти", services: "Услуги", sites: "Сайтове", ads: "Реклама", shops: "Онлайн магазини", reviews: "Отзиви", faq: "Въпроси", contact: "Контакт", cta: "Искам оферта", menu: "Меню", close: "Затвори", call: "Обадете се" },
     bar: { call: "Обаждане", offer: "Оферта" },
@@ -50,13 +50,13 @@ export const HOME: Record<Lang, HomeCopy> = {
       h1: "Сайт и реклама, с които клиентите ви намират.",
       sub: "Правим сайта, пускаме рекламата в Google и Facebook и следим какво ви носи.",
       cta: "Искам оферта", cta2: "Вижте проектите",
-      reviews: "{n} отзива в Google", countries: "държави с наши клиенти", price: "от 500 €", priceLabel: "за фирмен сайт",
+      reviews: "{n} отзива в Google", countries: "държави с наши клиенти", reply: "до 24 ч", replyLabel: "отговор на запитване",
       showcase: "Сайтове на наши клиенти",
     },
     work: {
       h2: "Фирми от 6 държави ни се довериха.",
       sub: "Истински сайтове, които можете да отворите.",
-      view: "Вижте проекта", all: "Вижте всички проекти", countriesTitle: "Къде са клиентите ни",
+      view: "Вижте проекта", all: "Вижте всички проекти", countriesTitle: "Къде са клиентите ни", countriesSub: "Натиснете сайт, за да го разгледате.",
       items: {
         "alpha-reiniging": { what: "Фирма за почистване, Гент", made: "Сайт, Google и Facebook реклама" },
         maremov: { what: "Ремонти, Бордо", made: "Сайт, Google и Facebook реклама" },
@@ -75,7 +75,7 @@ export const HOME: Record<Lang, HomeCopy> = {
     services: {
       h2: "Какво правим",
       rows: [
-        { key: "sites", name: "Сайт", text: "Подреден за телефон, с вашите снимки, услуги и лесен начин да ви пишат или звъннат.", side: "от 500 €" },
+        { key: "sites", name: "Сайт", text: "Подреден за телефон, с вашите снимки, услуги и лесен начин да ви пишат или звъннат.", side: "Цена след разговор" },
         { key: "ads", name: "Реклама в Google и Facebook", text: "Показваме ви на хората, които търсят вашата услуга във вашия район.", side: "Цена след разговор" },
         { key: "shop", name: "Онлайн магазин", text: "Продукти, поръчки, плащане и доставка на едно място.", side: "Цена след разговор" },
       ],
@@ -145,7 +145,7 @@ export const HOME: Record<Lang, HomeCopy> = {
   en: {
     meta: {
       title: "Websites and ads for your business | Rafetov.com",
-      description: "We build websites and online stores and run Google and Facebook ads. Clients in 6 countries, 5.0 on Google. Websites from €500.",
+      description: "We build websites and online stores and run Google and Facebook ads. Clients in 6 countries, 5.0 on Google. We reply within 24 hours.",
     },
     nav: { work: "Projects", services: "Services", sites: "Websites", ads: "Ads", shops: "Online stores", reviews: "Reviews", faq: "Questions", contact: "Contact", cta: "Get a quote", menu: "Menu", close: "Close", call: "Call us" },
     bar: { call: "Call", offer: "Quote" },
@@ -153,13 +153,13 @@ export const HOME: Record<Lang, HomeCopy> = {
       h1: "A website and ads that help customers find you.",
       sub: "We build the site, run your Google and Facebook ads and keep track of what they bring in.",
       cta: "Get a quote", cta2: "See the projects",
-      reviews: "{n} reviews on Google", countries: "countries with our clients", price: "from €500", priceLabel: "for a business website",
+      reviews: "{n} reviews on Google", countries: "countries with our clients", reply: "in 24 h", replyLabel: "we reply to every enquiry",
       showcase: "Our clients’ websites",
     },
     work: {
       h2: "Businesses in 6 countries trust us.",
       sub: "Real websites you can open.",
-      view: "See the project", all: "See all projects", countriesTitle: "Where our clients are",
+      view: "See the project", all: "See all projects", countriesTitle: "Where our clients are", countriesSub: "Click a website to take a look.",
       items: {
         "alpha-reiniging": { what: "Cleaning company, Ghent", made: "Website, Google and Facebook ads" },
         maremov: { what: "Renovations, Bordeaux", made: "Website, Google and Facebook ads" },
@@ -178,7 +178,7 @@ export const HOME: Record<Lang, HomeCopy> = {
     services: {
       h2: "What we do",
       rows: [
-        { key: "sites", name: "Website", text: "Made for phones first, with your photos, your services and an easy way to write or call.", side: "from €500" },
+        { key: "sites", name: "Website", text: "Made for phones first, with your photos, your services and an easy way to write or call.", side: "Price after a talk" },
         { key: "ads", name: "Google and Facebook ads", text: "We show you to people looking for your service in your area.", side: "Price after a talk" },
         { key: "shop", name: "Online store", text: "Products, orders, payment and delivery in one place.", side: "Price after a talk" },
       ],
@@ -248,7 +248,7 @@ export const HOME: Record<Lang, HomeCopy> = {
   de: {
     meta: {
       title: "Website und Werbung für Ihre Firma | Rafetov.com",
-      description: "Wir bauen Websites und Onlineshops und betreuen Werbung bei Google und Facebook. Kunden in 6 Ländern, 5,0 bei Google. Websites ab 500 €.",
+      description: "Wir bauen Websites und Onlineshops und betreuen Werbung bei Google und Facebook. Kunden in 6 Ländern, 5,0 bei Google. Antwort in 24 Stunden.",
     },
     nav: { work: "Projekte", services: "Leistungen", sites: "Websites", ads: "Werbung", shops: "Onlineshops", reviews: "Bewertungen", faq: "Fragen", contact: "Kontakt", cta: "Angebot anfragen", menu: "Menü", close: "Schließen", call: "Anrufen" },
     bar: { call: "Anrufen", offer: "Angebot" },
@@ -256,13 +256,13 @@ export const HOME: Record<Lang, HomeCopy> = {
       h1: "Website und Werbung, mit denen Kunden Sie finden.",
       sub: "Wir bauen die Website, schalten Ihre Werbung bei Google und Facebook und behalten im Blick, was sie bringt.",
       cta: "Angebot anfragen", cta2: "Projekte ansehen",
-      reviews: "{n} Bewertungen bei Google", countries: "Länder mit unseren Kunden", price: "ab 500 €", priceLabel: "für eine Firmenwebsite",
+      reviews: "{n} Bewertungen bei Google", countries: "Länder mit unseren Kunden", reply: "in 24 Std.", replyLabel: "antworten wir auf Anfragen",
       showcase: "Websites unserer Kunden",
     },
     work: {
       h2: "Firmen aus 6 Ländern vertrauen uns.",
       sub: "Echte Websites, die Sie öffnen können.",
-      view: "Projekt ansehen", all: "Alle Projekte ansehen", countriesTitle: "Wo unsere Kunden sind",
+      view: "Projekt ansehen", all: "Alle Projekte ansehen", countriesTitle: "Wo unsere Kunden sind", countriesSub: "Klicken Sie auf eine Website, um sie anzusehen.",
       items: {
         "alpha-reiniging": { what: "Reinigungsfirma, Gent", made: "Website, Google- und Facebook-Werbung" },
         maremov: { what: "Renovierungen, Bordeaux", made: "Website, Google- und Facebook-Werbung" },
@@ -281,7 +281,7 @@ export const HOME: Record<Lang, HomeCopy> = {
     services: {
       h2: "Was wir machen",
       rows: [
-        { key: "sites", name: "Website", text: "Fürs Handy gemacht, mit Ihren Fotos und Leistungen. Kunden schreiben oder rufen einfach an.", side: "ab 500 €" },
+        { key: "sites", name: "Website", text: "Fürs Handy gemacht, mit Ihren Fotos und Leistungen. Kunden schreiben oder rufen einfach an.", side: "Preis nach Gespräch" },
         { key: "ads", name: "Werbung bei Google und Facebook", text: "Wir zeigen Sie den Menschen, die Ihre Leistung in Ihrer Region suchen.", side: "Preis nach Gespräch" },
         { key: "shop", name: "Onlineshop", text: "Produkte, Bestellungen, Zahlung und Lieferung an einem Ort.", side: "Preis nach Gespräch" },
       ],
@@ -351,7 +351,7 @@ export const HOME: Record<Lang, HomeCopy> = {
   nl: {
     meta: {
       title: "Website en reclame voor uw bedrijf | Rafetov.com",
-      description: "Wij maken websites en webshops en beheren reclame op Google en Facebook. Klanten in 6 landen, 5,0 op Google. Websites vanaf € 500.",
+      description: "Wij maken websites en webshops en beheren reclame op Google en Facebook. Klanten in 6 landen, 5,0 op Google. Antwoord binnen 24 uur.",
     },
     nav: { work: "Projecten", services: "Diensten", sites: "Websites", ads: "Reclame", shops: "Webshops", reviews: "Reviews", faq: "Vragen", contact: "Contact", cta: "Offerte aanvragen", menu: "Menu", close: "Sluiten", call: "Bel ons" },
     bar: { call: "Bellen", offer: "Offerte" },
@@ -359,13 +359,13 @@ export const HOME: Record<Lang, HomeCopy> = {
       h1: "Een website en reclame waarmee klanten u vinden.",
       sub: "Wij maken de website, starten uw reclame op Google en Facebook en volgen wat die oplevert.",
       cta: "Offerte aanvragen", cta2: "Bekijk de projecten",
-      reviews: "{n} reviews op Google", countries: "landen met onze klanten", price: "vanaf € 500", priceLabel: "voor een bedrijfswebsite",
+      reviews: "{n} reviews op Google", countries: "landen met onze klanten", reply: "in 24 uur", replyLabel: "antwoord op uw aanvraag",
       showcase: "Websites van onze klanten",
     },
     work: {
       h2: "Bedrijven uit 6 landen vertrouwen ons.",
       sub: "Echte websites die u kunt openen.",
-      view: "Bekijk het project", all: "Bekijk alle projecten", countriesTitle: "Waar onze klanten zijn",
+      view: "Bekijk het project", all: "Bekijk alle projecten", countriesTitle: "Waar onze klanten zijn", countriesSub: "Klik op een website om die te bekijken.",
       items: {
         "alpha-reiniging": { what: "Schoonmaakbedrijf, Gent", made: "Website, Google- en Facebook-advertenties" },
         maremov: { what: "Renovaties, Bordeaux", made: "Website, Google- en Facebook-advertenties" },
@@ -384,7 +384,7 @@ export const HOME: Record<Lang, HomeCopy> = {
     services: {
       h2: "Wat wij doen",
       rows: [
-        { key: "sites", name: "Website", text: "Gemaakt voor de telefoon, met uw foto’s en diensten. Klanten schrijven of bellen u gemakkelijk.", side: "vanaf € 500" },
+        { key: "sites", name: "Website", text: "Gemaakt voor de telefoon, met uw foto’s en diensten. Klanten schrijven of bellen u gemakkelijk.", side: "Prijs na een gesprek" },
         { key: "ads", name: "Reclame op Google en Facebook", text: "Wij tonen u aan mensen die uw dienst zoeken in uw regio.", side: "Prijs na een gesprek" },
         { key: "shop", name: "Webshop", text: "Producten, bestellingen, betaling en levering op één plek.", side: "Prijs na een gesprek" },
       ],

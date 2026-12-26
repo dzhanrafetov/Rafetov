@@ -19,10 +19,10 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     ["Keuken en sfeer gepresenteerd met foto’s", "Openingsuren, adres en telefoon met één tik", "Link naar de digitale menukaart in drie talen"],
   ),
   vulcho: cs(
-    ["Каталог с месарски продукти и онлайн поръчка", "Лоялна програма, промокодове и ваучери", "AI рецепти към продуктите", "Админ панел за поръчки и наличности"],
-    ["Butcher product catalogue with online ordering", "Loyalty programme, promo codes and vouchers", "AI recipes linked to products", "Admin panel for orders and stock"],
-    ["Produktkatalog mit Online-Bestellung", "Treueprogramm, Gutscheincodes und Wertgutscheine", "KI-Rezepte zu den Produkten", "Admin-Bereich für Bestellungen und Lager"],
-    ["Productcatalogus met online bestellen", "Loyaliteitsprogramma, promocodes en vouchers", "AI-recepten bij de producten", "Beheerpaneel voor bestellingen en voorraad"],
+    ["Кайма по поръчка: месо, смилане и подправки", "Готови пакети и пакет по избор", "Рецепти с продуктите от магазина и AI помощник", "Доставка в избран ден и час", "Лоялна програма и промокодове", "Админ панел за поръчки и наличности"],
+    ["Mince made to order: meat, grind and seasoning", "Ready-made boxes and a build-your-own box", "Recipes with products from the shop and an AI assistant", "Delivery on a chosen day and time", "Loyalty programme and promo codes", "Admin panel for orders and stock"],
+    ["Hackfleisch nach Wunsch: Fleisch, Mahlgrad und Gewürze", "Fertige Pakete und ein Paket zum Selbstzusammenstellen", "Rezepte mit Produkten aus dem Shop und KI-Assistent", "Lieferung am gewählten Tag zur gewählten Zeit", "Treueprogramm und Gutscheincodes", "Admin-Bereich für Bestellungen und Lager"],
+    ["Gehakt op maat: vlees, maling en kruiden", "Kant-en-klare pakketten en een zelf samengesteld pakket", "Recepten met producten uit de winkel en een AI-assistent", "Levering op een gekozen dag en uur", "Loyaliteitsprogramma en promocodes", "Beheerpaneel voor bestellingen en voorraad"],
   ),
   zirve1: cs(
     ["Каталог с металдетектори и аксесоари", "Онлайн поръчка с доставка до държави в Европа", "Страници с характеристики и сравнение на модели"],
@@ -43,10 +43,10 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     ["Taxireservering in enkele stappen", "Telefoon en WhatsApp met één tik", "Routes en diensten gepresenteerd"],
   ),
   beca: cs(
-    ["Услуги по преместване и почистване в Мюнхен", "Форма за оферта", "Сайт на немски език"],
-    ["Moving and cleaning services in Munich", "Quote request form", "Website in German"],
-    ["Umzugs- und Reinigungsleistungen in München", "Formular für Angebotsanfrage", "Webseite auf Deutsch"],
-    ["Verhuis- en schoonmaakdiensten in München", "Offerteformulier", "Website in het Duits"],
+    ["Отделни страници за частни, фирмени и други премествания", "Кратка форма за оферта: откъде и накъде", "Анимация, която показва преместването стъпка по стъпка", "Сайт на немски и английски"],
+    ["Separate pages for private, office and other moves", "Short quote form: from where to where", "Animation showing the move step by step", "Website in German and English"],
+    ["Eigene Seiten für Privat-, Firmen- und weitere Umzüge", "Kurzes Angebotsformular: von wo nach wo", "Animation, die den Umzug Schritt für Schritt zeigt", "Webseite auf Deutsch und Englisch"],
+    ["Aparte pagina’s voor particuliere, zakelijke en andere verhuizingen", "Kort offerteformulier: van waar naar waar", "Animatie die de verhuizing stap voor stap toont", "Website in het Duits en Engels"],
   ),
   "amalfi-menu": cs(
     ["Меню на норвежки и английски", "Категории, снимки и алергени", "Промени от телефона без нов печат"],
