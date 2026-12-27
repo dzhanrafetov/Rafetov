@@ -5,7 +5,7 @@ import { FaFacebook, FaInstagram, FaTiktok } from "react-icons/fa";
 import { LANGS, LANG_META, setLangCookie, stripLang, useLang, withLang, type Lang } from "../i18n";
 import { HOME } from "../i18n/sections/home";
 import { BUSINESS, SOCIALS, VIBER_HREF, whatsappHref } from "../constants/business";
-import { PROJECT_BASE } from "../constants/projects";
+import { ABOUT_BASE, PROJECT_BASE } from "../constants/projects";
 import { SERVICES, servicePath } from "../services";
 import Flag from "./Flag";
 import LogoMark from "./LogoMark";
@@ -32,7 +32,7 @@ export default function Header() {
   const page = (id: string) => href(servicePath(SERVICES.find((x) => x.id === id)!, lang));
   const toForm = useFormLink();
 
-  // `wide` се показват в лентата само на широк екран; в мобилното меню са всички.
+  // `wide` се показват в лентата само на широк екран, `phone` само в мобилното меню; там са всички.
   const links = [
     { label: t.header.links.hero, to: href("/") },
     { label: n.work, to: href(PROJECT_BASE[lang]) },
@@ -41,6 +41,7 @@ export default function Header() {
     { label: n.shops, to: page("shop") },
     { label: n.reviews, to: href("/#reviews"), wide: true },
     { label: n.faq, to: href("/#faq"), wide: true },
+    { label: t.header.links.about, to: href(ABOUT_BASE[lang]), phone: true },
   ];
 
   const current = (to: string) => (to === pathname && !hash ? "page" as const : undefined);
@@ -85,7 +86,7 @@ export default function Header() {
           </Link>
 
           <nav className="mx-auto hidden items-center gap-6 text-[17px] font-semibold lg:flex">
-            {links.map((l) => <Link key={l.to} to={l.to} onClick={l.to === href("/") ? goHome : undefined} aria-current={current(l.to)} className={`whitespace-nowrap underline decoration-transparent decoration-2 aria-[current]:decoration-night underline-offset-[6px] transition-colors hover:decoration-night ${l.wide ? "max-xl:hidden" : ""}`}>{l.label}</Link>)}
+            {links.filter((l) => !l.phone).map((l) => <Link key={l.to} to={l.to} onClick={l.to === href("/") ? goHome : undefined} aria-current={current(l.to)} className={`whitespace-nowrap underline decoration-transparent decoration-2 aria-[current]:decoration-night underline-offset-[6px] transition-colors hover:decoration-night ${l.wide ? "max-xl:hidden" : ""}`}>{l.label}</Link>)}
           </nav>
 
           <div className="ml-auto flex items-center gap-2.5 lg:ml-0">

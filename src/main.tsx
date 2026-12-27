@@ -25,8 +25,10 @@ function preloadFor(path: string): Promise<unknown>[] {
   if (/^\/(uslugi|services|leistungen|diensten)\//.test(path)) return [import("./pages/ServicePage")];
   if (/^\/(proekti|projects|projekte|projecten)\//.test(path)) return [import("./pages/ProjectPage")];
   if (/^\/(proekti|projects|projekte|projecten)$/.test(path)) return [import("./pages/ProjectsIndex"), import("./pages/OnlinePresenceCTA")];
-  if (/^\/(za-nas|about|ueber-uns|over-ons)$/.test(path)) return [import("./pages/AboutPage"), import("./pages/About"), import("./pages/Reviews"), import("./pages/Portfolio")];
-  return [];
+  if (/^\/(za-nas|about|ueber-uns|over-ons)$/.test(path)) return [import("./pages/AboutPage")];
+  if (/^\/(planer|planner)$/.test(path)) return [import("./pages/Planner")];
+  if (/^\/(proverka-na-sait|website-check)$/.test(path)) return [import("./pages/SiteCheck")];
+  return [import("./pages/NotFound")];
 }
 
 const mount = () => {
@@ -38,7 +40,8 @@ const mount = () => {
   );
   // Пререндерираният HTML се хидратира (React „закача“ обработчиците към готовия DOM),
   // а не се изтрива и строи наново — иначе картите и снимките примигват при първото зареждане.
-  if (root.hasChildNodes()) ReactDOM.hydrateRoot(root, app);
+  // 404.html е само на български и е обща за всеки грешен адрес: сглобява се наново, за да е на правилния език.
+  if (root.hasChildNodes() && !root.hasAttribute("data-404")) ReactDOM.hydrateRoot(root, app);
   else ReactDOM.createRoot(root).render(app);
 };
 

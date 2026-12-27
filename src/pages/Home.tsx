@@ -9,7 +9,7 @@ import { ArrowRight, Eye, FileText, HardHat, Megaphone, MessageCircle, Monitor, 
 import Flag from "../components/Flag";
 import LeadForm from "../components/LeadForm";
 import ReviewItem from "../components/ReviewItem";
-import { Arrow, DARK, FaqList, GHOST, H1, H2, IconTile, LEAD, LIGHT, ShotTrio, SiteShot, Steps, WRAP } from "../components/ui";
+import { Arrow, DARK, FaqList, GHOST, H1, H2, IconTile, LEAD, LIGHT, Results, ShotTrio, SiteShot, Steps, WRAP } from "../components/ui";
 import ViberIcon from "../components/ViberIcon";
 import WhatsAppIcon from "../components/WhatsAppIcon";
 import { GoogleG } from "../components/GoogleRating";
@@ -105,7 +105,7 @@ export default function Home() {
                 { I: SprayCan, l: c.services.who.clean, to: href(projectPath(byId("alpha-reiniging")!, lang)) },
                 { I: ShoppingCart, l: c.services.who.shop, to: href(branchPath("shop", lang)) },
               ].map((w) => (
-                <Link key={w.l} to={w.to} className="flex min-h-[56px] items-center justify-between gap-3 rounded-xl bg-fog px-5 text-[17px] font-semibold transition-colors hover:bg-night hover:text-paper"><span className="flex items-center gap-3"><w.I className="h-[22px] w-[22px] shrink-0" strokeWidth={1.9} aria-hidden />{w.l}</span><Arrow /></Link>
+                <Link key={w.l} to={w.to} className="flex min-h-[56px] items-center justify-between gap-3 rounded-xl bg-fog px-5 text-[17px] sm:max-xl:gap-2 sm:max-xl:px-3 sm:max-xl:text-[16px] font-semibold transition-colors hover:bg-night hover:text-paper"><span className="flex items-center gap-3"><w.I className="h-[22px] w-[22px] shrink-0" strokeWidth={1.9} aria-hidden />{w.l}</span><Arrow /></Link>
               ))}
             </div>
           </div>
@@ -117,17 +117,7 @@ export default function Home() {
         <div className={WRAP}>
           <h2 className={`${H2} max-w-[17ch]`}>{c.ads.h2}</h2>
           <p className={`${LEAD} !text-[#c4c4c1]`}>{c.ads.sub}</p>
-          <dl className="mt-9 grid border-t border-[#3a3a39] sm:mt-14 md:grid-cols-3">
-            {c.ads.results.map((r, i) => (
-              <div key={r.who} className={`flex items-center gap-5 border-b border-[#3a3a39] py-6 md:block md:border-b-0 md:py-9 ${i ? "md:border-l md:pl-8" : "md:pr-8"}`}>
-                <dt className="w-[112px] shrink-0 text-[68px] font-extrabold leading-[0.9] tracking-[-0.05em] md:w-auto md:text-[128px]">{r.n}</dt>
-                <dd className="md:mt-5">
-                  <p className="text-[19px] font-bold leading-tight sm:text-[21px]">{r.unit}</p>
-                  <p className="mt-1.5 text-[16px] leading-snug text-[#c4c4c1]">{r.who}</p>
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <Results />
           <p className="mt-5 text-pretty text-[15px] text-[#a3a3a0]">{c.ads.note}</p>
           <Link to={href(servicePath(SERVICES.find((x) => x.id === "ads")!, lang))} className="mt-4 inline-flex min-h-[48px] items-center gap-2 text-[17px] font-bold underline decoration-2 underline-offset-[6px]">{COMMON[lang].more}<Arrow /></Link>
           <div className="mt-12 grid gap-8 rounded-[20px] bg-[#1b1b1a] p-6 sm:p-9 lg:grid-cols-[1fr_1.35fr] lg:items-center lg:gap-14">

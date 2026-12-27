@@ -18,6 +18,8 @@ export type SeoInput = {
   image?: string;
   ogType?: "website" | "article";
   jsonLd?: object | object[];
+  /** Страница, която не бива да влиза в Google (404): без canonical и езикови връзки. */
+  noindex?: boolean;
 };
 
 export type HeadData = {
@@ -55,6 +57,11 @@ export function buildHead(input: SeoInput): HeadData {
   const links: HeadData["links"] = [{ rel: "canonical", href: url }];
   for (const l of LANGS.filter(l => !input.alternates || input.alternates[l])) links.push({ rel: "alternate", hreflang: l, href: abs(withLang(pathFor(l), l)) });
   links.push({ rel: "alternate", hreflang: "x-default", href: abs(withLang(pathFor(DEFAULT_LANG), DEFAULT_LANG)) });
+
+  if (input.noindex) {
+    metas.push({ attr: "name", key: "robots", content: "noindex" });
+    links.length = 0;
+  }
 
   const jsonLd = input.jsonLd ? (Array.isArray(input.jsonLd) ? input.jsonLd : [input.jsonLd]) : [];
   return { lang, title, metas, links, jsonLd };

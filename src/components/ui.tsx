@@ -1,5 +1,5 @@
 /** Общите части на новия черно-бял вид (2026-12): начало, услуги, „За нас“. */
-import { ArrowRight, Phone, Plus, type LucideIcon } from "lucide-react";
+import { ArrowRight, Check, Phone, Plus, type LucideIcon } from "lucide-react";
 import type { MouseEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { BUSINESS } from "../constants/business";
@@ -47,6 +47,44 @@ export function Steps({ steps, icons, dark = false }: { steps: { t: string; d: s
         </li>
       ))}
     </ol>
+  );
+}
+
+/** Числата от рекламите върху тъмен фон: еднакви на началната и в страницата за строители. */
+export function Results() {
+  const { lang } = useLang();
+  return (
+    <dl className="mt-9 grid border-t border-[#3a3a39] sm:mt-14 md:grid-cols-2">
+      {HOME[lang].ads.results.map((r, i) => (
+        <div key={r.who} className={`flex items-center gap-5 border-b border-[#3a3a39] py-6 md:gap-9 md:border-b-0 md:py-9 ${i ? "md:border-l md:pl-12" : "md:pr-8"}`}>
+          <dt className="w-[112px] shrink-0 text-[68px] font-extrabold leading-[0.9] tracking-[-0.05em] md:w-auto md:text-[112px] lg:text-[148px]">{r.n}</dt>
+          <dd>
+            <p className="text-balance text-[19px] font-bold leading-tight sm:text-[21px] lg:text-[24px]">{r.unit}</p>
+            <p className="mt-1.5 text-[16px] leading-snug text-[#c4c4c1] lg:text-[18px]">{r.who}</p>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** „Познато ли ви е?“: проблемът с думите на клиента и какво правим ние. */
+export function Problems({ items, icons }: { items: { t: string; d: string }[]; icons: LucideIcon[] }) {
+  return (
+    <ul className="mt-8 grid gap-3.5 sm:mt-12 md:grid-cols-3 md:gap-5">
+      {items.map((p, i) => {
+        const I = icons[i];
+        return (
+          <li key={p.t} className="flex flex-col overflow-hidden rounded-[20px] ring-1 ring-line">
+            <div className="flex flex-1 items-center gap-4 bg-fog p-5 md:flex-col md:items-start md:p-7">
+              <span aria-hidden className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[13px] bg-paper ring-1 ring-line"><I className="h-6 w-6" strokeWidth={1.9} /></span>
+              <h3 className="text-pretty text-[19px] font-bold leading-[1.3] sm:text-[22px]">{p.t}</h3>
+            </div>
+            <p className="flex gap-3 p-5 text-pretty text-[17px] leading-[1.45] md:min-h-[128px] md:p-7 sm:text-[18px]"><span aria-hidden className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-night text-paper"><Check className="h-4 w-4" strokeWidth={3} /></span>{p.d}</p>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 

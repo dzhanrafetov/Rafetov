@@ -14,6 +14,7 @@ type SeoOptions = {
   image?: string;
   ogType?: "website" | "article";
   jsonLd?: object | object[];
+  noindex?: boolean;
 };
 
 const MANAGED = "data-seo";
@@ -32,6 +33,8 @@ function applyHead(h: HeadData) {
     }
     el.setAttribute("content", m.content);
   }
+
+  if (!h.metas.some((m) => m.key === "robots")) document.head.querySelector('meta[name="robots"]')?.remove();
 
   // Управляваните link/script тагове се пресъздават изцяло при всяка смяна на страница.
   document.head.querySelectorAll(`[${MANAGED}]`).forEach((el) => el.remove());
@@ -69,7 +72,7 @@ export function useSeo(opts: SeoOptions) {
   const head = useMemo(
     () => buildHead({ ...opts, lang }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [lang, opts.title, opts.description, opts.path, opts.image, opts.ogType, altKey, jsonKey],
+    [lang, opts.title, opts.description, opts.path, opts.image, opts.ogType, opts.noindex, altKey, jsonKey],
   );
 
   if (collector) collector.current = head;

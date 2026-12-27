@@ -10,11 +10,13 @@ import {
 import { FaFacebook, FaInstagram } from "react-icons/fa";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { GoogleG, Stars } from "../components/GoogleRating";
+import { AdPicks } from "../components/AdCards";
 import Journey from "../components/Journey";
 import LeadForm from "../components/LeadForm";
 import ReviewItem from "../components/ReviewItem";
-import { Arrow, DARK, EndCta, FaqList, GHOST, H1, H2, IconTile, LEAD, ShotTrio, Steps, WRAP, useFormLink } from "../components/ui";
+import { Arrow, DARK, EndCta, FaqList, GHOST, H1, H2, IconTile, LEAD, Problems, ShotTrio, Steps, WRAP, useFormLink } from "../components/ui";
 import { GOOGLE_REVIEWS, googleReviewsUrl } from "../constants/business";
+import { ADS_UI, AD_PICKS } from "../constants/projectAds";
 import { PROJECT_BASE, branchPath, projectsFor, type Project } from "../constants/projects";
 import { useSeo } from "../hooks/useSeo";
 import { useLang, withLang } from "../i18n";
@@ -28,9 +30,9 @@ import type { CountryCode } from "../i18n/types";
 import NotFound from "./NotFound";
 import { CardsGrid } from "./OnlinePresenceCTA";
 
-/** Сайтовете в началото: различни от проектите по-долу на същата страница. */
+/** Сайтовете в началото: различни от проектите по-долу и от първите снимки на началната (Джан, 27.12.2026). */
 const SHOTS: Partial<Record<Service["id"], [string, string, string]>> = {
-  site: ["chef-resat-site", "emis-cleaning", "beca"],
+  site: ["concrete-art", "het-pitta-loft", "santander"],
   shop: ["vulcho", "zirve1", "printtopia"],
 };
 /** Услугите, които предлагаме активно; останалите страници остават на адресите си. */
@@ -108,7 +110,7 @@ function ServiceView({ service }: { service: Service }) {
   const available = projectsFor(lang);
   const find = (ids: string[]) => ids.map((id) => available.find((p) => p.id === id)).filter((p): p is Project => !!p);
   const shots = SHOTS[service.id];
-  const picked = service.id === "ads" ? find(["alpha-reiniging", "maremov", "creative-homes"]) : service.id === "site" ? find(["alpha-reiniging", "maremov", "gs-aluminium"]) : service.id === "shop" ? find(["arugen", "azteca-site", "szo"]) : service.projects ? find(service.projects) : service.tag ? available.filter((p) => p.tag === service.tag) : [];
+  const picked = service.id === "ads" ? [] : service.id === "site" ? find(["alpha-reiniging", "maremov", "gs-aluminium"]) : service.id === "shop" ? find(["arugen", "azteca-site", "szo"]) : service.projects ? find(service.projects) : service.tag ? available.filter((p) => p.tag === service.tag) : [];
   const projects = picked.slice(0, 3);
   // От страницата за магазини водим само към магазините (Джан, 26.12.2026).
   const isShop = service.id === "shop";
@@ -176,17 +178,7 @@ function ServiceView({ service }: { service: Service }) {
           <section className="py-14 sm:py-24">
             <div className={WRAP}>
               <h2 className={H2}>{k.problems}</h2>
-              <ul className="mt-8 grid gap-3.5 sm:mt-12 md:grid-cols-3 md:gap-5">
-                {x.problems.map((p, i) => (
-                  <li key={p.t} className="flex flex-col overflow-hidden rounded-[20px] ring-1 ring-line">
-                    <div className="flex flex-1 items-center gap-4 bg-fog p-5 md:flex-col md:items-start md:p-7">
-                      <span aria-hidden className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[13px] bg-paper ring-1 ring-line">{(() => { const I = PROBLEM_ICONS[mainId][i]; return <I className="h-6 w-6" strokeWidth={1.9} />; })()}</span>
-                      <h3 className="text-pretty text-[19px] font-bold leading-[1.3] sm:text-[22px]">{p.t}</h3>
-                    </div>
-                    <p className="flex gap-3 p-5 text-pretty text-[17px] leading-[1.45] md:min-h-[128px] md:p-7 sm:text-[18px]"><span aria-hidden className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-night text-paper"><Check className="h-4 w-4" strokeWidth={3} /></span>{p.d}</p>
-                  </li>
-                ))}
-              </ul>
+              <Problems items={x.problems} icons={PROBLEM_ICONS[mainId]} />
               <Journey id={mainId} />
             </div>
           </section>
@@ -238,6 +230,16 @@ function ServiceView({ service }: { service: Service }) {
         </div>
       </section>
 
+      {service.id === "ads" && (
+        <section className="py-14 sm:py-20">
+          <div className={WRAP}>
+            <h2 className={H2}>{ADS_UI[lang].title}</h2>
+            <AdPicks ids={AD_PICKS[lang]} />
+            <Link to={allProjects} className={`${GHOST} mt-9 sm:mt-10`}>{home.work.all}<Arrow /></Link>
+          </div>
+        </section>
+      )}
+
       {projects.length > 0 && (
         <section className="py-14 sm:py-20">
           <div className={WRAP}>
@@ -270,7 +272,7 @@ function ServiceView({ service }: { service: Service }) {
         </>
       )}
 
-      <section className={`${projects.length ? "border-t border-line" : ""} py-14 sm:py-20`}>
+      <section className={`${projects.length || mainId ? "border-t border-line" : ""} py-14 sm:py-20`}>
         <div className={`${WRAP} lg:grid lg:grid-cols-[1fr_1.5fr] lg:gap-16`}>
           <h2 className={`${H2} lg:sticky lg:top-32 lg:self-start`}>{s.faq}</h2>
           <FaqList items={c.faq} />

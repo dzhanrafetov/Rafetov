@@ -35,9 +35,8 @@ const Loader = () => {
   );
 };
 
-/** /stroiteli (за рекламата в Meta) има свой хедър и футър; /stroitelstvo ползва общите, но със своя лепкава лента. */
+/** /stroiteli (за рекламата в Meta) има свой хедър и футър и е без лепкава лента. */
 const isStroiteli = (pathname: string) => /^\/stroiteli(\/|$)/.test(pathname);
-const isBuilders = (pathname: string) => pathname === "/stroitelstvo" || pathname === "/stroitelstvo/" || isStroiteli(pathname);
 
 /** Място под лепкавата лента на телефон; на /stroiteli лента няма. */
 function BottomSpacer() {
@@ -56,15 +55,10 @@ function SiteFooter() {
   return isStroiteli(pathname) ? null : <Footer />;
 }
 
-/** Общите бутони за контакт; страницата за строители има своя лепкава лента в нейния вид. */
+/** Общите бутони за контакт. */
 function SiteContact() {
   const { pathname } = useLocation();
-  if (isBuilders(pathname)) return null;
-  return (
-    <>
-      <MobileBar />
-    </>
-  );
+  return isStroiteli(pathname) ? null : <MobileBar />;
 }
 
 /** Едни и същи страници на "/", "/en" и "/de". */

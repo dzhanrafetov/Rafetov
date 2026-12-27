@@ -98,14 +98,14 @@ export const PROJECT_ADS: Record<string, ProjectAds> = {
     creatives: [
       { on: "facebook", img: img("creative-homes-ad-team"), text: "CreativeHomes поема всичко с един екип: интериорен проект, ремонт, мебели по поръчка", headline: "Проект, ремонт и мебели от един екип" },
       { on: "facebook", img: img("creative-homes-ad-keys"), text: "Купихте жилище и предстои ремонт? Не го правете майстор по майстор", headline: "Проект, ремонт и мебели от един екип" },
-      { on: "instagram", img: img("creative-homes-ad-choice"), text: "Интериорен проект, ремонт, мебели по поръчка, доставка и монтаж. До ключ", headline: "Проект, ремонт и мебели от един екип" },
+      { on: "instagram", img: img("creative-homes-ad-video"), text: "Един екип за целия ремонт: проект, майстори, мебели по поръчка и монтаж", headline: "Проект, ремонт и мебели от един екип", video: true },
       { on: "instagram", img: img("creative-homes-ad-real"), text: "Това, което виждате във визуализацията, е това, което получавате", headline: "Проект, ремонт и мебели от един екип" },
     ],
     copy: {
-      bg: { text: "Обяви за хора от София, на които им предстои ремонт. Всяка казва едно: целият ремонт е с един екип.", captions: ["Целият ремонт", "Ново жилище", "Вие избирате", "От проекта до дома"] },
-      en: { text: "Ads for people in Sofia with a renovation ahead. Each one says the same thing: one team for the whole job.", captions: ["The whole renovation", "A new home", "You choose", "From design to home"] },
-      de: { text: "Anzeigen für Menschen in Sofia, die vor einer Renovierung stehen. Jede sagt dasselbe: ein Team für alles.", captions: ["Die ganze Renovierung", "Neue Wohnung", "Sie wählen", "Vom Entwurf zum Zuhause"] },
-      nl: { text: "Advertenties voor mensen in Sofia die gaan renoveren. Elke advertentie zegt hetzelfde: één team voor alles.", captions: ["De hele renovatie", "Een nieuwe woning", "U kiest", "Van ontwerp tot thuis"] },
+      bg: { text: "Обяви за хора от София, на които им предстои ремонт. Всяка казва едно: целият ремонт е с един екип.", captions: ["Целият ремонт", "Ново жилище", "Видео от готов дом", "От проекта до дома"] },
+      en: { text: "Ads for people in Sofia with a renovation ahead. Each one says the same thing: one team for the whole job.", captions: ["The whole renovation", "A new home", "Video from a finished home", "From design to home"] },
+      de: { text: "Anzeigen für Menschen in Sofia, die vor einer Renovierung stehen. Jede sagt dasselbe: ein Team für alles.", captions: ["Die ganze Renovierung", "Neue Wohnung", "Video aus einer fertigen Wohnung", "Vom Entwurf zum Zuhause"] },
+      nl: { text: "Advertenties voor mensen in Sofia die gaan renoveren. Elke advertentie zegt hetzelfde: één team voor alles.", captions: ["De hele renovatie", "Een nieuwe woning", "Video uit een afgewerkte woning", "Van ontwerp tot thuis"] },
     },
   },
   "gs-aluminium": {
@@ -224,3 +224,23 @@ export const PROJECT_ADS: Record<string, ProjectAds> = {
     },
   },
 };
+
+/** Обявите в страницата „Реклама“ (проект + визия) и в страницата за строители: по една на клиент. */
+export type AdPick = [project: string, image: string];
+const PICK = {
+  creative: ["creative-homes", "creative-homes-ad-video"], gs: ["gs-aluminium", "gs-aluminium-ad-evening"], alpha: ["alpha-reiniging", "alpha-ad-roof"],
+  arugen: ["arugen", "arugen-ad-family"], nnbau: ["nn-bau", "nn-bau-ad-terrace"], solar: ["active-solar", "active-solar-ad-home"],
+} satisfies Record<string, AdPick>;
+export const AD_PICKS: Record<Lang, AdPick[]> = {
+  bg: [PICK.creative, PICK.gs, PICK.arugen, PICK.alpha],
+  en: [PICK.alpha, PICK.creative, PICK.nnbau, PICK.arugen],
+  de: [PICK.nnbau, PICK.alpha, PICK.creative, PICK.gs],
+  nl: [PICK.alpha, PICK.nnbau, PICK.creative, PICK.gs],
+};
+export const BUILDER_ADS: AdPick[] = [PICK.creative, PICK.gs, PICK.solar, PICK.nnbau];
+
+/** Обявата по проект и визия; тук всички се показват в картата на Facebook, за да са на една линия. */
+export function findAd([project, image]: AdPick): { ads: ProjectAds; ad: AdCreative } {
+  const ads = PROJECT_ADS[project];
+  return { ads, ad: { ...ads.creatives.find((c) => c.img === img(image))!, on: "facebook" } };
+}

@@ -3,7 +3,8 @@
  *  1. зарежда dist/server/entry-server.js (SSR bundle),
  *  2. за всеки адрес генерира dist/<път>/index.html със статичен HTML + правилни head тагове,
  *  3. пише dist/sitemap.xml с hreflang алтернативи,
- *  4. трие dist/server, за да не се публикува.
+ *  4. пише dist/404.html за непознатите адреси,
+ *  5. трие dist/server, за да не се публикува.
  *
  * Резултат: Google, Facebook и др. получават пълния текст на всяка страница без JavaScript.
  */
@@ -39,6 +40,9 @@ for (const r of routes) {
   await fs.writeFile(target, inject(template, result), "utf8");
   written++;
 }
+
+// ── 404.html ── Vercel я връща със статус 404 за всеки непознат адрес; браузърът я сглобява наново на езика от адреса (main.tsx).
+await fs.writeFile(path.join(DIST, "404.html"), inject(template, render("/404")).replace('<div id="root">', '<div id="root" data-404>'), "utf8");
 
 // ── sitemap.xml ──
 const byPath = new Map();

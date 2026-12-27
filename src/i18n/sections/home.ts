@@ -88,7 +88,6 @@ export const HOME: Record<Lang, HomeCopy> = {
       results: [
         { n: "193", unit: "запитвания за 4 седмици", who: "Перголи и щори, Варна" },
         { n: "20", unit: "запитвания за 7 дни", who: "Соларни системи, България" },
-        { n: "20+", unit: "запитвания за три месеца", who: "Почистване, Белгия" },
       ],
       note: "Числата са от рекламните профили на клиентите. При всяка фирма резултатът е различен.",
       careTitle: "Какво правим, докато рекламата върви",
@@ -191,7 +190,6 @@ export const HOME: Record<Lang, HomeCopy> = {
       results: [
         { n: "193", unit: "enquiries in 4 weeks", who: "Pergolas and blinds, Varna" },
         { n: "20", unit: "enquiries in 7 days", who: "Solar systems, Bulgaria" },
-        { n: "20+", unit: "enquiries in three months", who: "Cleaning, Belgium" },
       ],
       note: "Figures from our clients’ ad accounts. Results differ for every business.",
       careTitle: "What we do while your ads run",
@@ -294,7 +292,6 @@ export const HOME: Record<Lang, HomeCopy> = {
       results: [
         { n: "193", unit: "Anfragen in 4 Wochen", who: "Pergolen und Markisen, Warna" },
         { n: "20", unit: "Anfragen in 7 Tagen", who: "Solaranlagen, Bulgarien" },
-        { n: "20+", unit: "Anfragen in drei Monaten", who: "Reinigung, Belgien" },
       ],
       note: "Die Zahlen stammen aus den Werbekonten unserer Kunden. Das Ergebnis ist bei jeder Firma anders.",
       careTitle: "Was wir tun, während Ihre Werbung läuft",
@@ -397,7 +394,6 @@ export const HOME: Record<Lang, HomeCopy> = {
       results: [
         { n: "193", unit: "aanvragen in 4 weken", who: "Pergola’s en zonwering, Varna" },
         { n: "20", unit: "aanvragen in 7 dagen", who: "Zonnepanelen, Bulgarije" },
-        { n: "20+", unit: "aanvragen in drie maanden", who: "Schoonmaak, België" },
       ],
       note: "De cijfers komen uit de advertentieaccounts van onze klanten. Het resultaat verschilt per bedrijf.",
       careTitle: "Wat wij doen terwijl uw reclame loopt",

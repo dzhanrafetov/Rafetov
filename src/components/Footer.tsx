@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { FaFacebook, FaInstagram, FaTiktok } from "react-icons/fa";
 import { Phone } from "lucide-react";
 import { BUSINESS, ROUTES, SOCIALS, VIBER_HREF, whatsappHref } from "../constants/business";
-import { PROJECT_BASE } from "../constants/projects";
+import { ABOUT_BASE, PROJECT_BASE } from "../constants/projects";
 import { AUDIT_BASE } from "../constants/tools";
 import { useLang } from "../i18n";
 import { HOME } from "../i18n/sections/home";
@@ -23,6 +23,7 @@ export default function Footer() {
     ] },
     { title: c.footer.more, links: [
       { l: c.nav.work, to: href(PROJECT_BASE[lang]) },
+      { l: t.header.links.about, to: href(ABOUT_BASE[lang]) },
       { l: c.nav.reviews, to: href("/#reviews") },
       { l: t.header.links.blog, to: href(BLOG_BASE) },
       { l: auditCopy[lang].nav, to: href(AUDIT_BASE[lang]) },

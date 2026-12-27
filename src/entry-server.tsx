@@ -25,7 +25,7 @@ import { LANGS, langFromPath, withLang, type Lang } from "./i18n";
 import { BLOG_BASE, POSTS, postAlternates, postPath } from "./blog";
 import { SERVICES, serviceAlternates, servicePath } from "./services";
 import { BUSINESS } from "./constants/business";
-import { BRANCH_ORDER, PROJECT_BASE, branchAlternates, branchOf, branchPath, projectAlternates, projectPath, projectPagesFor, projectsFor } from "./constants/projects";
+import { ABOUT_BASE, BRANCH_ORDER, PROJECT_BASE, branchAlternates, branchOf, branchPath, projectAlternates, projectPath, projectPagesFor, projectsFor } from "./constants/projects";
 import { AUDIT_BASE, PLANNER_BASE } from "./constants/tools";
 
 const pages: Pages = {
@@ -77,6 +77,7 @@ export function getRoutes(): RouteEntry[] {
       const path = projectPath(p, lang);
       out.push({ url: withLang(path, lang), lang, path, alternates: projectAlternates(p), lastmod: BUILD_DATE, changefreq: "monthly", priority: 0.6 });
     }
+    out.push({ url: withLang(ABOUT_BASE[lang], lang), lang, path: ABOUT_BASE[lang], alternates: { ...ABOUT_BASE }, lastmod: BUILD_DATE, changefreq: "yearly", priority: 0.5 });
     out.push({ url: withLang(PLANNER_BASE[lang], lang), lang, path: PLANNER_BASE[lang], alternates: { ...PLANNER_BASE }, lastmod: BUILD_DATE, changefreq: "monthly", priority: 0.8 });
     out.push({ url: withLang(AUDIT_BASE[lang], lang), lang, path: AUDIT_BASE[lang], alternates: { ...AUDIT_BASE }, lastmod: BUILD_DATE, changefreq: "monthly", priority: 0.8 });
     if (lang === "bg") out.push({ url: BUILDERS_PATH, lang, path: BUILDERS_PATH, alternates: { bg: BUILDERS_PATH }, lastmod: BUILD_DATE, changefreq: "monthly", priority: 0.8 });
