@@ -22,7 +22,7 @@ export const ROUTES = {
 /** Google Business профилът. Рейтингът и броят се обновяват ръчно при нови отзиви. */
 export const GOOGLE_REVIEWS = {
   rating: 5,
-  count: 20,
+  count: 22,
   url: "https://www.google.com/search?kgmid=%2Fg%2F11zymcpw1b&q=Rafetov",
 } as const;
 

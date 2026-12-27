@@ -30,7 +30,7 @@ const de: Dict = {
     cta: "Kostenloses Gespräch anfragen",
     cta2: "Projekte ansehen",
     micro: "Kostenlos · Schreiben oder anrufen · Klares Angebot in 24 Std.",
-    clientsLabel: "Kunden aus 6 Ländern",
+    clientsLabel: "Kunden aus 7 Ländern",
   },
   about: {
     eyebrow: "wer hinter Rafetov steht",
@@ -44,7 +44,7 @@ const de: Dict = {
     call: "Anrufen",
     photoAlt: "Gründer von Rafetov",
     pageTitle: "Über uns: wer Ihre Webseite baut | Rafetov.com",
-    pageDescription: "Rafetov ist ein Ein-Mann-Webstudio in Sofia: Webseiten, Onlineshops und Werbung für Betriebe in Deutschland, Belgien, Bulgarien und drei weiteren Ländern. Sie arbeiten direkt mit der Person, die die Webseite baut.",
+    pageDescription: "Rafetov ist ein Ein-Mann-Webstudio in Sofia: Webseiten, Onlineshops und Werbung für Betriebe in Deutschland, Belgien, Bulgarien und vier weiteren Ländern. Sie arbeiten direkt mit der Person, die die Webseite baut.",
     trustTitle: "Uns vertrauen",
   },
   countries: {
@@ -197,7 +197,7 @@ const de: Dict = {
       "gs-aluminium": "Neue Website in vier Sprachen für GS Aluminium aus Russe: Wintergärten, Pergolen, Terrassendächer, Carports und Fenster. Ein komplett neuer Auftritt anstelle der alten Website, 3D-Konfigurator, Fotos und Videos von echten Projekten und Anfrage für einen kostenlosen Vor-Ort-Termin.",
       czpo: "Komplette Schulungsplattform für ein lizenziertes Berufsbildungszentrum in Warna, mit eigenen Bereichen für Administratoren, Lehrkräfte, Teilnehmende und Prüfer der Arbeitsagentur. Online-Bewerbung, Kursgruppen und Stundenpläne, Live-Unterricht mit Anwesenheitsberichten, Lernmaterialien und Tests mit automatischer Auswertung.",
       printtopia: "Onlineshop für eine Druckerei: Flyer, Visitenkarten, Broschüren, Werbematerialien und Werbegeschenke. Der Preis inkl. MwSt. für die gewählte Auflage ist sofort sichtbar, die Datei wird mit kostenloser Prüfung hochgeladen oder ein Design bestellt, Versand über Econt. Der Inhaber legt Produkte an, ändert Preise und bearbeitet Bestellungen in einem eigenen Admin-Bereich.",
-      maremov: "Französischsprachige Website für Maremov Travaux aus Cenon bei Bordeaux: Trockenbau, Wanddurchbrüche, Bäder, Malerarbeiten und Böden. Eigene Seiten für Leistungen und Orte, Vorher-Nachher-Fotos und Angebotsanfrage.",
+      maremov: "Neue Website auf Französisch, Werbung bei Google, Facebook und Instagram und ein geordnetes Google-Profil für einen Renovierungsbetrieb in Cenon bei Bordeaux.",
       "concrete-art": "Französischsprachige Website für Concrete Art aus Arnouville nördlich von Paris: Epoxidharzböden, Mikrozement und Steinteppich für Wohnungen, Garagen, Läden und Profiküchen. Eine Seite für jedes System, Referenzen mit Vorher-Nachher-Vergleich und Angebotsanfrage per Telefon, WhatsApp oder Formular. Der Inhaber tauscht Fotos und Texte selbst aus und sieht die Anfragen in einem eigenen Admin-Bereich.",
       krisped: "Website in fünf Sprachen für KRISPED aus Swilengrad und Widin: Zollvertretung, Transitbürgschaften und Kühltransport zwischen der Türkei und Europa. Eigene Seiten für jede Leistung und beide Büros, Dokumente schnell per WhatsApp und Viber senden und eine Angebotsanfrage.",
       masterwalls: "Website für MASTER WALLS BG: maschinelles Spachteln, Schleifen, Malerarbeiten, Trockenbau und Fassaden für Häuser und Wohnungen in Sofia und Warna. Echte Projekte aus Norwegen und Dänemark, Vorher-Nachher-Vergleiche, eine Seite mit den Qualifikationen, Ratgeber und eine Anfrage in vier kurzen Schritten.",

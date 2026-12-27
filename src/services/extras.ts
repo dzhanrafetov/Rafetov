@@ -20,7 +20,7 @@ export type Extras = {
 export type ExtrasCommon = {
   problems: string; why: string; process: string; reviews: string; replay: string; stepOf: string; example: string;
   firm: string; other: string; sponsored: string; newLead: string; newOrder: string; now: string; person: string; name: string; phone: string; send: string;
-  rating: string; total: string; pay: [string, string, string]; order: [string, string, string]; more: string;
+  rating: string; total: string; pay: [string, string, string]; order: [string, string, string]; more: string; shops: { see: string; all: string };
   channels: { h2: string; google: TD; facebook: TD };
 };
 
@@ -28,25 +28,25 @@ export const COMMON: Record<Lang, ExtrasCommon> = {
   bg: {
     problems: "Познато ли ви е?", why: "Какво правим ние", process: "Как работим", reviews: "Какво казват клиентите", replay: "Отначало", stepOf: "Стъпка {n} от 4", example: "Пример",
     firm: "Вашата фирма", other: "Друга фирма", sponsored: "Реклама", newLead: "Ново запитване", newOrder: "Нова поръчка", now: "сега", person: "Иван Петров", name: "Име", phone: "Телефон", send: "Изпрати",
-    rating: "Отзиви от клиенти", total: "Общо", pay: ["Карта", "Наложен платеж", "На вноски"], order: ["Приета", "Изпратена", "Получена"], more: "Вижте повече",
+    rating: "Отзиви от клиенти", total: "Общо", pay: ["Карта", "Наложен платеж", "На вноски"], order: ["Приета", "Изпратена", "Получена"], more: "Вижте повече", shops: { see: "Вижте магазините", all: "Вижте всички магазини" },
     channels: { h2: "Google или Facebook?", google: { t: "В Google ви търсят", d: "Човекът вече има нужда и пише какво търси. Тогава излиза вашата реклама." }, facebook: { t: "Във Facebook и Instagram ви виждат", d: "Показваме работата ви на хора от вашия район, преди да са тръгнали да търсят." } },
   },
   en: {
     problems: "Sound familiar?", why: "What we do", process: "How we work", reviews: "What clients say", replay: "Start again", stepOf: "Step {n} of 4", example: "Example",
     firm: "Your business", other: "Another company", sponsored: "Ad", newLead: "New enquiry", newOrder: "New order", now: "now", person: "John Smith", name: "Name", phone: "Phone", send: "Send",
-    rating: "Customer reviews", total: "Total", pay: ["Card", "Cash on delivery", "Instalments"], order: ["Received", "Shipped", "Delivered"], more: "See more",
+    rating: "Customer reviews", total: "Total", pay: ["Card", "Cash on delivery", "Instalments"], order: ["Received", "Shipped", "Delivered"], more: "See more", shops: { see: "See the stores", all: "See all online stores" },
     channels: { h2: "Google or Facebook?", google: { t: "On Google they look for you", d: "The person already needs the service and types it in. That is when your ad appears." }, facebook: { t: "On Facebook and Instagram they notice you", d: "We show your work to people in your area before they start searching." } },
   },
   de: {
     problems: "Kennen Sie das?", why: "Was wir tun", process: "So arbeiten wir", reviews: "Was Kunden sagen", replay: "Von vorn", stepOf: "Schritt {n} von 4", example: "Beispiel",
     firm: "Ihre Firma", other: "Andere Firma", sponsored: "Anzeige", newLead: "Neue Anfrage", newOrder: "Neue Bestellung", now: "jetzt", person: "Peter Müller", name: "Name", phone: "Telefon", send: "Senden",
-    rating: "Kundenbewertungen", total: "Summe", pay: ["Karte", "Nachnahme", "Ratenzahlung"], order: ["Eingegangen", "Versendet", "Geliefert"], more: "Mehr erfahren",
+    rating: "Kundenbewertungen", total: "Summe", pay: ["Karte", "Nachnahme", "Ratenzahlung"], order: ["Eingegangen", "Versendet", "Geliefert"], more: "Mehr erfahren", shops: { see: "Onlineshops ansehen", all: "Alle Onlineshops ansehen" },
     channels: { h2: "Google oder Facebook?", google: { t: "Bei Google werden Sie gesucht", d: "Jemand hat schon Bedarf und tippt ihn ein. Genau dann erscheint Ihre Anzeige." }, facebook: { t: "Auf Facebook und Instagram werden Sie gesehen", d: "Wir zeigen Ihre Arbeit Menschen in Ihrer Region, noch bevor sie suchen." } },
   },
   nl: {
     problems: "Herkent u dit?", why: "Wat wij doen", process: "Zo werken we", reviews: "Wat klanten zeggen", replay: "Opnieuw", stepOf: "Stap {n} van 4", example: "Voorbeeld",
     firm: "Uw bedrijf", other: "Ander bedrijf", sponsored: "Advertentie", newLead: "Nieuwe aanvraag", newOrder: "Nieuwe bestelling", now: "nu", person: "Jan Peeters", name: "Naam", phone: "Telefoon", send: "Versturen",
-    rating: "Klantbeoordelingen", total: "Totaal", pay: ["Kaart", "Bij levering", "In termijnen"], order: ["Ontvangen", "Verzonden", "Geleverd"], more: "Lees meer",
+    rating: "Klantbeoordelingen", total: "Totaal", pay: ["Kaart", "Bij levering", "In termijnen"], order: ["Ontvangen", "Verzonden", "Geleverd"], more: "Lees meer", shops: { see: "Bekijk de webshops", all: "Bekijk alle webshops" },
     channels: { h2: "Google of Facebook?", google: { t: "Op Google zoeken ze u", d: "Iemand heeft de dienst al nodig en typt die in. Dan verschijnt uw advertentie." }, facebook: { t: "Op Facebook en Instagram zien ze u", d: "We tonen uw werk aan mensen in uw regio, nog voordat ze gaan zoeken." } },
   },
 };

@@ -15,7 +15,7 @@ import LeadForm from "../components/LeadForm";
 import ReviewItem from "../components/ReviewItem";
 import { Arrow, DARK, EndCta, FaqList, GHOST, H1, H2, IconTile, LEAD, ShotTrio, Steps, WRAP, useFormLink } from "../components/ui";
 import { GOOGLE_REVIEWS, googleReviewsUrl } from "../constants/business";
-import { PROJECT_BASE, projectsFor, type Project } from "../constants/projects";
+import { PROJECT_BASE, branchPath, projectsFor, type Project } from "../constants/projects";
 import { useSeo } from "../hooks/useSeo";
 import { useLang, withLang } from "../i18n";
 import { HOME } from "../i18n/sections/home";
@@ -92,7 +92,7 @@ function ServiceView({ service }: { service: Service }) {
     jsonLd: [
       {
         "@context": "https://schema.org", "@type": "Service", "@id": `${url}#service`, name: c.title, description: c.metaDescription, serviceType: name,
-        provider: { "@id": `${SITE_ORIGIN}/#organization` }, areaServed: ["BG", "DE", "AT", "CH", "GB", "BE", "NL", "FR", "ES"], url, inLanguage: lang,
+        provider: { "@id": `${SITE_ORIGIN}/#organization` }, areaServed: ["BG", "DE", "AT", "CH", "GB", "BE", "NL", "FR", "ES", "NO"], url, inLanguage: lang,
       },
       { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: c.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
       {
@@ -110,6 +110,9 @@ function ServiceView({ service }: { service: Service }) {
   const shots = SHOTS[service.id];
   const picked = service.id === "ads" ? find(["alpha-reiniging", "maremov", "creative-homes"]) : service.id === "site" ? find(["alpha-reiniging", "maremov", "gs-aluminium"]) : service.id === "shop" ? find(["arugen", "azteca-site", "szo"]) : service.projects ? find(service.projects) : service.tag ? available.filter((p) => p.tag === service.tag) : [];
   const projects = picked.slice(0, 3);
+  // От страницата за магазини водим само към магазините (Джан, 26.12.2026).
+  const isShop = service.id === "shop";
+  const allProjects = href(isShop ? branchPath("shop", lang) : PROJECT_BASE[lang]);
   const visual = !!shots || service.id === "ads";
   const items = c.cases ?? c.includes.map((title) => ({ title, text: "" }));
 
@@ -125,7 +128,7 @@ function ServiceView({ service }: { service: Service }) {
             <p className={`text-pretty text-[19px] font-bold leading-snug ${visual ? "max-lg:text-center" : ""}`}>{main ? c.priceLine : home.services.rows[1].side}</p>
             <div className={`mt-5 grid gap-3 sm:flex ${visual ? "max-lg:sm:justify-center" : ""}`}>
               <Link to={brief} onClick={toForm} className={DARK}>{home.nav.cta}<Arrow /></Link>
-              <Link to={href(PROJECT_BASE[lang])} className={GHOST}>{home.hero.cta2}</Link>
+              <Link to={allProjects} className={GHOST}>{isShop ? k.shops.see : home.hero.cta2}</Link>
             </div>
           </div>
         </div>
@@ -240,7 +243,7 @@ function ServiceView({ service }: { service: Service }) {
           <div className={WRAP}>
             <h2 className={H2}>{s.projects}</h2>
             <div className="mt-8 sm:mt-10"><CardsGrid projects={projects} /></div>
-            <Link to={href(PROJECT_BASE[lang])} className={`${GHOST} mt-8`}>{home.work.all}<Arrow /></Link>
+            <Link to={allProjects} className={`${GHOST} mt-8`}>{isShop ? k.shops.all : home.work.all}<Arrow /></Link>
           </div>
         </section>
       )}

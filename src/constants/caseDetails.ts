@@ -23,8 +23,45 @@ export type CaseDetail = {
 };
 
 export const CASE_DETAILS: Record<string, CaseDetail> = {
+  maremov: {
+    site: ["/work/case/maremov-services.webp", "/work/case/maremov-slider.webp", "/work/case/maremov-works.webp"],
+    copy: {
+      bg: {
+        task: "Maremov Travaux прави ремонти в Бордо и региона и искаше повече запитвания. Поехме всичко: нов сайт на френски, реклама в Google, Facebook и Instagram и профила на фирмата в Google.",
+        site: [
+          { title: "Страница за всяка услуга", text: "Гипсокартон, носещи стени, бани, боя, подове. Всяка услуга и всеки град имат своя страница, а телефонът и офертата са винаги пред очите." },
+          { title: "Преди и след", text: "Клиентът мести плъзгача и сам вижда разликата. Снимките са от обекти на фирмата." },
+          { title: "Истински обекти", text: "Завършените ремонти са подредени по вид работа, за да намери човек бързо нещо като своето." },
+        ],
+      },
+      en: {
+        task: "Maremov Travaux renovates homes in and around Bordeaux and wanted more enquiries. We took on all of it: a new website in French, ads on Google, Facebook and Instagram, and the company's Google profile.",
+        site: [
+          { title: "A page for every service", text: "Drywall, load-bearing walls, bathrooms, painting, floors. Each service and each town has its own page, with the phone number and the quote always in view." },
+          { title: "Before and after", text: "Visitors move the slider and see the difference for themselves. The photos are from the company's own jobs." },
+          { title: "Real projects", text: "Finished renovations are sorted by type of work, so people quickly find something like theirs." },
+        ],
+      },
+      de: {
+        task: "Maremov Travaux renoviert in Bordeaux und Umgebung und wollte mehr Anfragen. Wir haben alles übernommen: eine neue Website auf Französisch, Werbung bei Google, Facebook und Instagram und das Google-Profil der Firma.",
+        site: [
+          { title: "Eine Seite für jede Leistung", text: "Trockenbau, tragende Wände, Bäder, Malerarbeiten, Böden. Jede Leistung und jeder Ort hat eine eigene Seite, Telefon und Angebot sind immer im Blick." },
+          { title: "Vorher und nachher", text: "Besucher bewegen den Regler und sehen den Unterschied selbst. Die Fotos stammen von Baustellen der Firma." },
+          { title: "Echte Projekte", text: "Fertige Renovierungen sind nach Art der Arbeit sortiert. So findet man schnell etwas Ähnliches wie das eigene Vorhaben." },
+        ],
+      },
+      nl: {
+        task: "Maremov Travaux renoveert in en rond Bordeaux en wilde meer aanvragen. We namen alles op ons: een nieuwe website in het Frans, advertenties op Google, Facebook en Instagram, en het Google-profiel van het bedrijf.",
+        site: [
+          { title: "Een pagina voor elke dienst", text: "Gipsplaten, dragende muren, badkamers, schilderwerk, vloeren. Elke dienst en elke gemeente heeft een eigen pagina, met telefoon en offerte altijd in beeld." },
+          { title: "Voor en na", text: "Bezoekers verschuiven de balk en zien zelf het verschil. De foto’s komen van eigen werven van het bedrijf." },
+          { title: "Echte projecten", text: "Afgewerkte renovaties zijn gesorteerd per soort werk, zodat u snel iets vindt dat op uw project lijkt." },
+        ],
+      },
+    },
+  },
   "gs-aluminium": {
-    site: ["/work/case/gs-aluminium-configurator.webp", "/work/case/gs-aluminium-chooser.webp", "/work/case/gs-aluminium-offer.webp"],
+    site: ["/work/case/gs-aluminium-configurator.webp", "/work/case/gs-aluminium-choice.webp", "/work/case/gs-aluminium-offer.webp"],
     before: { oldImg: "/work/case/gs-aluminium-old.webp", oldHost: "gsaluminium.eu", newImg: "/work/case/gs-aluminium-new.webp", newHost: "gsaluminium.com" },
     copy: {
       bg: {

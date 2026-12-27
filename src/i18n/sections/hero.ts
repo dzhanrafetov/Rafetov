@@ -42,7 +42,7 @@ const hero: Record<Lang, HeroCopy> = {
     cta: "Пишете ни в WhatsApp",
     quiet: "или вижте как работим",
     proofGoogle: "{r} в Google от {n} отзива",
-    proofCountries: "клиенти в 6 държави",
+    proofCountries: "клиенти в 7 държави",
     chat: {
       aria: "Примерен разговор: от първото съобщение до онлайн сайт",
       example: "примерен разговор",
@@ -66,7 +66,7 @@ const hero: Record<Lang, HeroCopy> = {
     cta: "Message us on WhatsApp",
     quiet: "or see how we work",
     proofGoogle: "{r} on Google from {n} reviews",
-    proofCountries: "clients in 6 countries",
+    proofCountries: "clients in 7 countries",
     chat: {
       aria: "Example conversation: from the first message to a live website",
       example: "example conversation",
@@ -90,7 +90,7 @@ const hero: Record<Lang, HeroCopy> = {
     cta: "Schreiben Sie uns auf WhatsApp",
     quiet: "oder sehen Sie, wie wir arbeiten",
     proofGoogle: "{r} bei Google aus {n} Bewertungen",
-    proofCountries: "Kunden in 6 Ländern",
+    proofCountries: "Kunden in 7 Ländern",
     chat: {
       aria: "Beispielgespräch: von der ersten Nachricht bis zur fertigen Webseite",
       example: "Beispielgespräch",
@@ -114,7 +114,7 @@ const hero: Record<Lang, HeroCopy> = {
     cta: "Stuur ons een WhatsApp-bericht",
     quiet: "of bekijk hoe we werken",
     proofGoogle: "{r} op Google uit {n} beoordelingen",
-    proofCountries: "klanten in 6 landen",
+    proofCountries: "klanten in 7 landen",
     chat: {
       aria: "Voorbeeldgesprek: van het eerste bericht tot een website die online staat",
       example: "voorbeeldgesprek",

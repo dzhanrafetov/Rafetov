@@ -33,7 +33,7 @@ export const REVIEW_PICKS: { name: string; country: CountryCode }[] = [
   { name: "Alpha Reiniging", country: "BE" },
   { name: "behlul kamber", country: "DE" },
   { name: "Osman Toko", country: "BE" },
-  { name: "Plamen Chalakov", country: "BG" },
+  { name: "CONCRETE ART", country: "FR" },
   { name: "Aptula Cholak", country: "DE" },
   { name: "Богомил Ивайлов", country: "BG" },
 ];
@@ -42,7 +42,7 @@ export const HOME: Record<Lang, HomeCopy> = {
   bg: {
     meta: {
       title: "Сайт и реклама за вашата фирма | Rafetov.com",
-      description: "Правим сайтове и онлайн магазини и водим реклама в Google и Facebook. Клиенти в 6 държави, 5,0 в Google. Отговаряме до 24 часа.",
+      description: "Правим сайтове и онлайн магазини и водим реклама в Google и Facebook. Клиенти в 7 държави, 5,0 в Google. Отговаряме до 24 часа.",
     },
     nav: { work: "Проекти", services: "Услуги", sites: "Сайтове", ads: "Реклама", shops: "Онлайн магазини", reviews: "Отзиви", faq: "Въпроси", contact: "Контакт", cta: "Искам оферта", menu: "Меню", close: "Затвори", call: "Обадете се" },
     bar: { call: "Обаждане", offer: "Оферта" },
@@ -54,7 +54,7 @@ export const HOME: Record<Lang, HomeCopy> = {
       showcase: "Сайтове на наши клиенти",
     },
     work: {
-      h2: "Фирми от 6 държави ни се довериха.",
+      h2: "Фирми от 7 държави ни се довериха.",
       sub: "Истински сайтове, които можете да отворите.",
       view: "Вижте проекта", all: "Вижте всички проекти", countriesTitle: "Къде са клиентите ни", countriesSub: "Натиснете сайт, за да го разгледате.",
       items: {
@@ -124,7 +124,7 @@ export const HOME: Record<Lang, HomeCopy> = {
         { q: "Колко време отнема?", a: "Сайт: около 1–2 седмици. Онлайн магазин: около 2–4 седмици. Точния срок пишем в офертата." },
         { q: "Не разбирам от сайтове. Проблем ли е?", a: "Не. Разказвате ни за фирмата си, останалото е наша работа. Накрая ви показваме как да ползвате сайта." },
         { q: "Плащам ли всеки месец за сайта?", a: "Не. Първите 30 дни дребните промени са безплатни. След това плащате само ако поискате промяна." },
-        { q: "Работите ли с фирми извън България?", a: "Да. Имаме клиенти във Франция, Белгия, Германия, Великобритания и Испания. Правим сайта на езика на вашите клиенти." },
+        { q: "Работите ли с фирми извън България?", a: "Да. Имаме клиенти във Франция, Белгия, Германия, Великобритания, Испания и Норвегия. Правим сайта на езика на вашите клиенти." },
       ],
     },
     contact: {
@@ -145,7 +145,7 @@ export const HOME: Record<Lang, HomeCopy> = {
   en: {
     meta: {
       title: "Websites and ads for your business | Rafetov.com",
-      description: "We build websites and online stores and run Google and Facebook ads. Clients in 6 countries, 5.0 on Google. We reply within 24 hours.",
+      description: "We build websites and online stores and run Google and Facebook ads. Clients in 7 countries, 5.0 on Google. We reply within 24 hours.",
     },
     nav: { work: "Projects", services: "Services", sites: "Websites", ads: "Ads", shops: "Online stores", reviews: "Reviews", faq: "Questions", contact: "Contact", cta: "Get a quote", menu: "Menu", close: "Close", call: "Call us" },
     bar: { call: "Call", offer: "Quote" },
@@ -157,7 +157,7 @@ export const HOME: Record<Lang, HomeCopy> = {
       showcase: "Our clients’ websites",
     },
     work: {
-      h2: "Businesses in 6 countries trust us.",
+      h2: "Businesses in 7 countries trust us.",
       sub: "Real websites you can open.",
       view: "See the project", all: "See all projects", countriesTitle: "Where our clients are", countriesSub: "Click a website to take a look.",
       items: {
@@ -227,7 +227,7 @@ export const HOME: Record<Lang, HomeCopy> = {
         { q: "How long does it take?", a: "A website: about 1–2 weeks. An online store: about 2–4 weeks. The exact deadline is in the offer." },
         { q: "I know nothing about websites. Is that a problem?", a: "No. You tell us about your business, the rest is our job. At the end we show you how to use the site." },
         { q: "Do I pay for the site every month?", a: "No. Small changes are free for the first 30 days. After that you pay only when you ask for a change." },
-        { q: "Do you work with businesses outside Bulgaria?", a: "Yes. We have clients in France, Belgium, Germany, the UK and Spain. We build the site in your customers’ language." },
+        { q: "Do you work with businesses outside Bulgaria?", a: "Yes. We have clients in France, Belgium, Germany, the UK, Spain and Norway. We build the site in your customers’ language." },
       ],
     },
     contact: {
@@ -248,7 +248,7 @@ export const HOME: Record<Lang, HomeCopy> = {
   de: {
     meta: {
       title: "Website und Werbung für Ihre Firma | Rafetov.com",
-      description: "Wir bauen Websites und Onlineshops und betreuen Werbung bei Google und Facebook. Kunden in 6 Ländern, 5,0 bei Google. Antwort in 24 Stunden.",
+      description: "Wir bauen Websites und Onlineshops und betreuen Werbung bei Google und Facebook. Kunden in 7 Ländern, 5,0 bei Google. Antwort in 24 Stunden.",
     },
     nav: { work: "Projekte", services: "Leistungen", sites: "Websites", ads: "Werbung", shops: "Onlineshops", reviews: "Bewertungen", faq: "Fragen", contact: "Kontakt", cta: "Angebot anfragen", menu: "Menü", close: "Schließen", call: "Anrufen" },
     bar: { call: "Anrufen", offer: "Angebot" },
@@ -260,7 +260,7 @@ export const HOME: Record<Lang, HomeCopy> = {
       showcase: "Websites unserer Kunden",
     },
     work: {
-      h2: "Firmen aus 6 Ländern vertrauen uns.",
+      h2: "Firmen aus 7 Ländern vertrauen uns.",
       sub: "Echte Websites, die Sie öffnen können.",
       view: "Projekt ansehen", all: "Alle Projekte ansehen", countriesTitle: "Wo unsere Kunden sind", countriesSub: "Klicken Sie auf eine Website, um sie anzusehen.",
       items: {
@@ -330,7 +330,7 @@ export const HOME: Record<Lang, HomeCopy> = {
         { q: "Wie lange dauert es?", a: "Eine Website: etwa 1–2 Wochen. Ein Onlineshop: etwa 2–4 Wochen. Den genauen Termin finden Sie im Angebot." },
         { q: "Ich kenne mich mit Websites nicht aus. Ist das ein Problem?", a: "Nein. Sie erzählen uns von Ihrer Firma, der Rest ist unsere Arbeit. Am Ende zeigen wir Ihnen, wie Sie die Website nutzen." },
         { q: "Zahle ich jeden Monat für die Website?", a: "Nein. Kleine Änderungen sind in den ersten 30 Tagen kostenlos. Danach zahlen Sie nur, wenn Sie eine Änderung möchten." },
-        { q: "Arbeiten Sie mit Firmen außerhalb Bulgariens?", a: "Ja. Wir haben Kunden in Deutschland, Frankreich, Belgien, Großbritannien und Spanien. Die Website machen wir in der Sprache Ihrer Kunden." },
+        { q: "Arbeiten Sie mit Firmen außerhalb Bulgariens?", a: "Ja. Wir haben Kunden in Deutschland, Frankreich, Belgien, Großbritannien, Spanien und Norwegen. Die Website machen wir in der Sprache Ihrer Kunden." },
       ],
     },
     contact: {
@@ -351,7 +351,7 @@ export const HOME: Record<Lang, HomeCopy> = {
   nl: {
     meta: {
       title: "Website en reclame voor uw bedrijf | Rafetov.com",
-      description: "Wij maken websites en webshops en beheren reclame op Google en Facebook. Klanten in 6 landen, 5,0 op Google. Antwoord binnen 24 uur.",
+      description: "Wij maken websites en webshops en beheren reclame op Google en Facebook. Klanten in 7 landen, 5,0 op Google. Antwoord binnen 24 uur.",
     },
     nav: { work: "Projecten", services: "Diensten", sites: "Websites", ads: "Reclame", shops: "Webshops", reviews: "Reviews", faq: "Vragen", contact: "Contact", cta: "Offerte aanvragen", menu: "Menu", close: "Sluiten", call: "Bel ons" },
     bar: { call: "Bellen", offer: "Offerte" },
@@ -363,7 +363,7 @@ export const HOME: Record<Lang, HomeCopy> = {
       showcase: "Websites van onze klanten",
     },
     work: {
-      h2: "Bedrijven uit 6 landen vertrouwen ons.",
+      h2: "Bedrijven uit 7 landen vertrouwen ons.",
       sub: "Echte websites die u kunt openen.",
       view: "Bekijk het project", all: "Bekijk alle projecten", countriesTitle: "Waar onze klanten zijn", countriesSub: "Klik op een website om die te bekijken.",
       items: {
@@ -433,7 +433,7 @@ export const HOME: Record<Lang, HomeCopy> = {
         { q: "Hoelang duurt het?", a: "Een website: ongeveer 1–2 weken. Een webshop: ongeveer 2–4 weken. De exacte termijn staat in de offerte." },
         { q: "Ik ken niets van websites. Is dat een probleem?", a: "Nee. U vertelt over uw bedrijf, de rest is ons werk. Op het einde tonen we hoe u de website gebruikt." },
         { q: "Betaal ik elke maand voor de website?", a: "Nee. Kleine aanpassingen zijn de eerste 30 dagen gratis. Daarna betaalt u alleen als u een wijziging vraagt." },
-        { q: "Werkt u met bedrijven buiten Bulgarije?", a: "Ja. We hebben klanten in België, Frankrijk, Duitsland, het Verenigd Koninkrijk en Spanje. We maken de website in de taal van uw klanten." },
+        { q: "Werkt u met bedrijven buiten Bulgarije?", a: "Ja. We hebben klanten in België, Frankrijk, Duitsland, het Verenigd Koninkrijk, Spanje en Noorwegen. We maken de website in de taal van uw klanten." },
       ],
     },
     contact: {

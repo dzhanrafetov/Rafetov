@@ -238,7 +238,7 @@ function ProjectCard({ p, title, what, made, small, to, view, country }: { p: Pr
 /** По държави, чуждите първо. Дванайсет, за да са пълни редовете (4 × 3 и 6 × 2). */
 const COUNTRY_SITES = ["maremov", "concrete-art", "alpha-reiniging", "het-pitta-loft", "beca", "innenausbau-ahmedov", "hh-edelstahl", "emis-cleaning", "santander", "hotel-fenix", "active-solar", "czpo"];
 
-/** Само на компютър: на телефон знамената при проектите и „6 държави“ в началото вече го казват. */
+/** Само на компютър: на телефон знамената при проектите и „7 държави“ в началото вече го казват. */
 function Countries({ all, title, heading, sub }: { all: Project[]; title: (p: Project) => string; heading: string; sub: string }) {
   const { t, lang, href } = useLang();
   const list = COUNTRY_SITES.map((id) => all.find((p) => p.id === id)).filter((p): p is Project => !!p);

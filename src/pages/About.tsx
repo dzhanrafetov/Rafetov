@@ -26,7 +26,7 @@ export default function About({ page = false }: { page?: boolean }) {
   const rating = GOOGLE_REVIEWS.rating.toLocaleString(lang, { minimumFractionDigits: 1 });
   const facts = [
     { v: String(PROJECTS.length), l: t.about.facts.projects },
-    { v: "6", l: t.about.facts.countries },
+    { v: "7", l: t.about.facts.countries },
     { v: rating, l: t.about.facts.rating.replace("{n}", String(GOOGLE_REVIEWS.count)) },
   ];
 

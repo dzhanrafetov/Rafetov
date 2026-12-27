@@ -54,6 +54,34 @@ export const REVIEW_TRANSLATIONS: Record<string, Partial<Record<Lang, ReviewTran
       text: "Sehr zufrieden mit der Website, die Dzhan von Rafetov für unser Unternehmen Alpha Reiniging erstellt hat! Von Anfang an hat er gut auf unsere Wünsche gehört und alles sehr professionell umgesetzt.\n\nDie Website wirkt modern, professionell und übersichtlich und passt perfekt zu unserem Unternehmen. Auch die Möglichkeit für Kunden, einfach ein Angebot anzufragen, ist sehr gut umgesetzt. Alles funktioniert reibungslos und sieht gepflegt aus.\n\nDzhan hat wirklich gute Arbeit geleistet und viel Wert auf die Details gelegt. Wir sind mit dem Ergebnis und der Zusammenarbeit sehr zufrieden.\n\nWeiter so, Dzhan! Absolut empfehlenswert für alle, die eine professionelle Website erstellen lassen möchten. 💪🏼",
     },
   },
+  "CONCRETE ART": {
+    en: {
+      highlight: "I warmly recommend him to all construction companies",
+      text: "I would like to thank Dzhan Rafetov for his professional work and the care he took in updating the website of my company, CONCRETE ART. I am extremely happy with the result. A fair, responsible and reliable professional. I warmly recommend him to all construction companies that want a modern, professional website. I wish him much success and many satisfied clients!",
+    },
+    de: {
+      highlight: "Ich empfehle ihn allen Baufirmen wärmstens",
+      text: "Ich möchte Dzhan Rafetov für die professionelle Arbeit und die Sorgfalt bei der Erneuerung der Website meiner Firma CONCRETE ART danken. Mit dem Ergebnis bin ich äußerst zufrieden. Ein korrekter, verantwortungsvoller und zuverlässiger Profi. Ich empfehle ihn allen Baufirmen wärmstens, die eine moderne und professionelle Website möchten. Ich wünsche ihm viel Erfolg und zufriedene Kunden!",
+    },
+    nl: {
+      highlight: "Ik beveel hem van harte aan bij alle bouwbedrijven",
+      text: "Ik wil Dzhan Rafetov bedanken voor het professionele werk en de aandacht bij het vernieuwen van de website van mijn bedrijf CONCRETE ART. Ik ben uiterst tevreden over het resultaat. Een correcte, verantwoordelijke en betrouwbare vakman. Ik beveel hem van harte aan bij alle bouwbedrijven die een moderne en professionele website willen. Ik wens hem veel succes en tevreden klanten!",
+    },
+  },
+  "Krasimira Georgieva": {
+    en: {
+      highlight: "The quick response and good attitude to the work",
+      text: "Sincere thanks for the product you created. The quick response and good attitude to the work are a fine example of how a business is built. Thank you!",
+    },
+    de: {
+      highlight: "Die schnelle Reaktion und die gute Einstellung zur Arbeit",
+      text: "Herzlichen Dank für das Produkt, das Sie geschaffen haben. Die schnelle Reaktion und die gute Einstellung zur Arbeit sind ein gutes Beispiel dafür, wie man ein Geschäft aufbaut. Danke!",
+    },
+    nl: {
+      highlight: "De snelle reactie en de goede instelling tegenover het werk",
+      text: "Oprecht bedankt voor het product dat u hebt gemaakt. De snelle reactie en de goede instelling tegenover het werk zijn een mooi voorbeeld van hoe je een bedrijf opbouwt. Bedankt!",
+    },
+  },
   "Aptula Cholak": {
     bg: {
       highlight: "Сътрудничеството беше приятно, надеждно и професионално",

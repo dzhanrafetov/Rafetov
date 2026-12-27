@@ -57,7 +57,7 @@ const FULL_SHOTS = new Set(["maremov", "burgundy", "concrete-art", "krisped", "m
 export const fullShot = (id: string, kind: "d" | "m"): string | undefined => (FULL_SHOTS.has(id) ? `/work/full/${id}-${kind}.webp?v=${SHOT_V[id] ?? 3}` : undefined);
 
 /** Сменените по-късно снимки получават свой номер, за да не стои старата в кеша на браузъра (30 дни). */
-const SHOT_V: Record<string, number> = { beca: 5, vulcho: 5 };
+const SHOT_V: Record<string, number> = { beca: 5, vulcho: 5, burgundy: 5 };
 
 export const PROJECTS: Project[] = [
   {
@@ -110,16 +110,6 @@ export const PROJECTS: Project[] = [
     country: "DE",
   },
   {
-    id: "amalfi-menu",
-    hidden: true,
-    siteLangs: ["no", "en"],
-    tag: "menu",
-    title: "Amalfi",
-    img: "/work/menu-amalfi.webp",
-    href: "https://www.amalfirestaurant.no/",
-    country: "NO",
-  },
-  {
     id: "chef-resat-menu",
     siteLangs: ["bg", "tr", "en"],
     tag: "menu",
@@ -129,8 +119,16 @@ export const PROJECTS: Project[] = [
     country: "BG",
   },
   {
+    id: "amalfi-menu",
+    siteLangs: ["no", "en"],
+    tag: "menu",
+    title: "Amalfi",
+    img: "/work/menu-amalfi.webp",
+    href: "https://www.amalfirestaurant.no/",
+    country: "NO",
+  },
+  {
     id: "pancetita-menu",
-    hidden: true,
     siteLangs: ["no", "en"],
     tag: "menu",
     title: "Pizza Pancetita",
@@ -400,6 +398,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "concrete-art",
+    review: "CONCRETE ART",
     tag: "site",
     title: "Concrete Art",
     img: "/work/concrete-art.webp",
@@ -417,6 +416,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "krisped",
+    review: "Krasimira Georgieva",
     siteLangs: ["bg", "en", "de", "tr", "ro"],
     tag: "site",
     title: "KRISPED",
@@ -507,7 +507,7 @@ export const BRANCH_ORDER: Branch[] = ["build", "shop", "food", "services", "pla
 const BRANCH_IDS: Record<Branch, string[]> = {
   build: ["maremov", "nn-bau", "bk-handwerk", "gs-aluminium", "taupe", "burgundy", "dudo-group", "mig-group", "hh-edelstahl", "korn-metal", "innenausbau-ahmedov", "active-solar", "creative-homes", "pachka-stil", "concrete-art", "masterwalls"],
   shop: ["vulcho", "zirve1", "azteca-site", "szo", "hustle-clothing", "shop4home", "kapisel", "aloeway", "printtopia", "arugen"],
-  food: ["chef-resat-site", "het-pitta-loft", "opaka-fits", "hotel-fenix", "amalfi-menu", "chef-resat-menu", "pancetita-menu"],
+  food: ["chef-resat-site", "het-pitta-loft", "opaka-fits", "hotel-fenix", "chef-resat-menu", "amalfi-menu", "pancetita-menu"],
   services: ["emis-cleaning", "alpha-reiniging", "beca", "abi-studio", "krisped", "santander", "pet-zvezdi", "primasell", "metesso", "jitara"],
   platform: ["czpo", "24tours", "slapfight"],
 };

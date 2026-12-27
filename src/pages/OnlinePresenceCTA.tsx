@@ -244,7 +244,9 @@ export default function SectionWorkGalleryMinimal({ page = false, branch }: { pa
     if (b !== "all") setShowAll(true);
   };
 
-  const sizeFor = (i: number): Size => (i === 0 ? "hero" : i < 3 ? "medium" : "small");
+  // Средните карти са толкова, че последният ред да е пълен: две, нито една или четири.
+  const mediums = [2, 0, 4][list.length % 3];
+  const sizeFor = (i: number): Size => (i === 0 ? "hero" : i <= mediums ? "medium" : "small");
   const spanFor = (s: Size) => (s === "hero" ? "sm:col-span-12" : s === "medium" ? "sm:col-span-6" : "sm:col-span-6 lg:col-span-4");
 
   return (

@@ -1,14 +1,16 @@
 /**
  * Пътят на клиента в четири стъпки, с рисунка до тях (по идеята на DakSchade от Alpha Reiniging).
- * Тръгва, когато цялата рисунка е на екрана, минава веднъж по 5 секунди на стъпка и спира на последната.
+ * Тръгва, когато рисунката е на екрана, минава веднъж по 5 секунди на стъпка и спира на последната.
+ * На телефон рисунката, текстът на стъпката и бутонът за следващата се виждат заедно (Джан, 26.12.2026).
  */
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Bell, Check, CreditCard, Package, Phone, RotateCcw, Search, ShoppingBag, Star, Truck } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode, type TouchEvent } from "react";
+import { ArrowRight, Bell, Check, CreditCard, Package, Phone, RotateCcw, Search, ShoppingBag, Star, Truck } from "lucide-react";
 import { FaFacebook } from "react-icons/fa";
 import { liveShot } from "../constants/projects";
 import { useLang } from "../i18n";
 import { COMMON, EXTRAS, type MainId } from "../services/extras";
 import { GoogleG } from "./GoogleRating";
+import { DARK, GHOST } from "./ui";
 
 const STEP_MS = 5000;
 const card = "rounded-2xl bg-paper shadow-[0_18px_40px_-22px_rgba(0,0,0,.45)] ring-1 ring-line";
@@ -27,7 +29,8 @@ export default function Journey({ id }: { id: MainId }) {
   useEffect(() => {
     if (mode !== "wait" || !stage.current) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const io = new IntersectionObserver(([e]) => { if (e.intersectionRatio > 0.9) setMode("run"); }, { threshold: [0.92] });
+    const need = window.matchMedia("(min-width: 1024px)").matches ? 0.92 : 0.7;
+    const io = new IntersectionObserver(([e]) => { if (e.intersectionRatio >= need) setMode("run"); }, { threshold: [need] });
     io.observe(stage.current);
     return () => io.disconnect();
   }, [mode]);
@@ -37,6 +40,22 @@ export default function Journey({ id }: { id: MainId }) {
     const timer = window.setTimeout(() => (step < 3 ? setStep(step + 1) : setMode("still")), step < 3 ? STEP_MS : 400);
     return () => window.clearTimeout(timer);
   }, [mode, step]);
+
+  const go = (i: number) => { setStep(i); setMode("still"); };
+  const replay = () => { setStep(0); setMode("run"); };
+  // Плъзгане с пръст наляво и надясно; вертикалното скролване не се пипа.
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const swipe = {
+    onTouchStart: (e: TouchEvent) => { touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; },
+    onTouchEnd: (e: TouchEvent) => {
+      if (!touch.current) return;
+      const dx = e.changedTouches[0].clientX - touch.current.x;
+      const dy = e.changedTouches[0].clientY - touch.current.y;
+      touch.current = null;
+      if (Math.abs(dx) < 45 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+      go(Math.min(3, Math.max(0, step + (dx < 0 ? 1 : -1))));
+    },
+  };
 
   const notice = (title: string, I: typeof Bell, lines: string[], action?: ReactNode) => (
     <div className={`${card} w-full max-w-[340px] p-5`}>
@@ -103,20 +122,45 @@ export default function Journey({ id }: { id: MainId }) {
   return (
     <div className="mt-12 sm:mt-16">
       <h3 className="text-balance text-[26px] font-extrabold leading-[1.12] tracking-[-0.02em] sm:text-[34px]">{j.h}</h3>
-      <div className="mt-6 grid gap-5 sm:mt-8 lg:grid-cols-[1.12fr_1fr] lg:items-stretch lg:gap-12">
-        <div ref={stage} className="relative h-[352px] overflow-hidden rounded-[20px] bg-fog sm:h-[430px] lg:h-auto lg:min-h-[430px]">
-          <span className="absolute left-4 top-4 z-10 text-[13px] font-semibold text-mute">{c.example}</span>
-          <div aria-hidden>
-            {scenes[id].map((s, i) => (
-              <div key={i} className={`absolute inset-0 flex items-center justify-center px-4 pt-5 transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none sm:px-8 ${i === step ? "opacity-100" : "invisible translate-y-2 opacity-0"}`}>{s}</div>
+      <div className="mt-2 grid gap-5 lg:mt-8 lg:grid-cols-[1.12fr_1fr] lg:items-stretch lg:gap-12">
+        <div className="flex flex-col" {...swipe}>
+          <ol className="grid grid-cols-4 gap-2 lg:hidden">
+            {j.steps.map((x, i) => (
+              <li key={x.t}>
+                <button type="button" onClick={() => go(i)} aria-label={`${i + 1}. ${x.t}`} aria-current={i === step ? "step" : undefined} className="flex h-11 w-full items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-night">
+                  <span className="block h-1.5 w-full overflow-hidden rounded-full bg-line">
+                    {i <= step && <i className={`block h-full origin-left rounded-full bg-night ${i === step && mode === "run" && step < 3 ? "jrn-bar" : ""}`} />}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ol>
+          <div ref={stage} className="relative h-[318px] overflow-hidden rounded-[20px] bg-fog sm:h-[430px] lg:h-auto lg:min-h-[430px] lg:flex-1">
+            <span className="absolute left-4 top-3 z-10 text-[13px] font-semibold text-mute lg:top-4">{c.example}</span>
+            <div aria-hidden>
+              {scenes[id].map((x, i) => (
+                <div key={i} className={`absolute inset-0 flex items-center justify-center px-4 pt-6 transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none sm:px-8 ${i === step ? "opacity-100" : "invisible translate-y-2 opacity-0"}`}>{x}</div>
+              ))}
+            </div>
+          </div>
+          {/* Четирите текста са един върху друг: височината е на най-дългия и бутонът не скача. */}
+          <div className="mt-5 grid lg:hidden">
+            {j.steps.map((x, i) => (
+              <div key={x.t} className={`flex gap-4 [grid-area:1/1] transition-opacity duration-500 motion-reduce:transition-none ${i === step ? "opacity-100" : "invisible opacity-0"}`}>
+                <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-night text-[19px] font-bold text-paper">{i + 1}</span>
+                <p><b className="block text-[22px] font-extrabold leading-tight tracking-[-0.01em]">{x.t}</b><span className="mt-1 block text-pretty text-[17px] leading-[1.4] text-mute">{x.d}</span></p>
+              </div>
             ))}
           </div>
+          <button type="button" onClick={() => (step < 3 ? go(step + 1) : replay())} className={`${step < 3 ? DARK : GHOST} mt-5 lg:hidden`}>
+            {step < 3 ? <>{step + 2}. {j.steps[step + 1].t}<ArrowRight className="h-5 w-5 shrink-0" aria-hidden /></> : <><RotateCcw className="h-5 w-5 shrink-0" aria-hidden />{c.replay}</>}
+          </button>
         </div>
-        <div>
+        <div className="max-lg:hidden">
           <ol className="grid gap-2">
             {j.steps.map((s, i) => (
               <li key={s.t}>
-                <button type="button" onClick={() => { setStep(i); setMode("still"); }} aria-current={i === step ? "step" : undefined} className={`relative flex w-full gap-4 overflow-hidden rounded-2xl p-4 text-left transition-colors duration-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-night sm:p-5 ${i === step ? "bg-night text-paper" : "hover:bg-fog"}`}>
+                <button type="button" onClick={() => go(i)} aria-current={i === step ? "step" : undefined} className={`relative flex w-full gap-4 overflow-hidden rounded-2xl p-4 text-left transition-colors duration-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-night sm:p-5 ${i === step ? "bg-night text-paper" : "hover:bg-fog"}`}>
                   <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[17px] font-bold ${i === step ? "bg-paper text-night" : "bg-fog text-night"}`}>{i + 1}</span>
                   <span><b className="block text-[19px] font-extrabold leading-tight sm:text-[21px]">{s.t}</b><span className={`mt-1 block text-pretty text-[16px] leading-[1.4] sm:text-[17px] ${i === step ? "text-[#c4c4c1]" : "text-mute"}`}>{s.d}</span></span>
                   {i === step && mode === "run" && step < 3 && <i aria-hidden className="jrn-bar absolute bottom-0 left-0 h-1 w-full origin-left bg-[#8a8a87]" />}
@@ -124,7 +168,7 @@ export default function Journey({ id }: { id: MainId }) {
               </li>
             ))}
           </ol>
-          <button type="button" onClick={() => { setStep(0); setMode("run"); }} className={`mt-2 inline-flex min-h-[44px] items-center gap-2 px-4 text-[16px] font-semibold underline-offset-4 hover:underline ${mode === "still" ? "" : "invisible"}`}><RotateCcw className="h-4 w-4" aria-hidden />{c.replay}</button>
+          <button type="button" onClick={replay} className={`mt-2 inline-flex min-h-[44px] items-center gap-2 px-4 text-[16px] font-semibold underline-offset-4 hover:underline ${mode === "still" ? "" : "invisible"}`}><RotateCcw className="h-4 w-4" aria-hidden />{c.replay}</button>
         </div>
       </div>
       <style>{`.jrn-bar{animation:jrn ${STEP_MS}ms linear both}@keyframes jrn{from{transform:scaleX(0)}to{transform:scaleX(1)}}`}</style>

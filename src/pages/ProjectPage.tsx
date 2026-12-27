@@ -6,27 +6,35 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { Link as RouterLink, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Lock, Pause, Play, X } from "lucide-react";
+import { type LucideIcon, ArrowLeft, ArrowRight, ArrowUpRight, Bookmark, Check, ChevronRight, Globe, Heart, Languages, LayoutDashboard, Lock, Megaphone, MessageCircle, Monitor, MoreHorizontal, Pause, Play, QrCode, Search, Send, Share2, ShoppingCart, ThumbsUp, X } from "lucide-react";
+import { FaFacebook, FaInstagram } from "react-icons/fa";
 import { useLang, withLang } from "../i18n";
 import { useSeo } from "../hooks/useSeo";
 import { SITE_ORIGIN } from "../seo/head";
 import { PROJECT_BASE, findBranch, findProject, fullShot, liveShot, projectAlternates, projectPath, projectsFor, type Project } from "../constants/projects";
 import { CASE_STUDIES } from "../constants/caseStudies";
 import { CASE_DETAILS, type CaseDetail, type CaseCopy } from "../constants/caseDetails";
-import { REVIEWS } from "../constants/reviews";
+import { ADS_UI, AD_WORDS, PROJECT_ADS, type AdCreative, type ProjectAds } from "../constants/projectAds";
+import { REVIEWS, type Review } from "../constants/reviews";
 import { GOOGLE_REVIEWS, googleReviewsUrl, whatsappHref } from "../constants/business";
 import { SERVICES, servicePath } from "../services";
+import { COMMON } from "../services/extras";
 import { servicesCopy } from "../i18n/sections/services";
 import { projectPageCopy } from "../i18n/sections/projectPage";
 import { GoogleG, Stars } from "../components/GoogleRating";
+import { IconTile } from "../components/ui";
 import WhatsAppIcon from "../components/WhatsAppIcon";
 import { CardsGrid } from "./OnlinePresenceCTA";
+import { REVIEW_TRANSLATIONS } from "./reviewTranslations";
 import NotFound from "./NotFound";
 import ProjectsIndex from "./ProjectsIndex";
 
 const BTN =
   "inline-flex h-14 items-center justify-center gap-2.5 rounded-[14px] bg-accent px-7 text-[15px] font-semibold text-ink shadow-[0_6px_20px_-8px_rgb(var(--accent)/.45)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_26px_-8px_rgb(var(--accent)/.6)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-text";
-const SHADOW = "shadow-[0_40px_80px_-36px_rgba(0,0,0,.95),0_16px_32px_-16px_rgba(0,0,0,.6)]";
+/** Лека сянка: заглавието под снимката трябва да се чете (Джан, 26.12.2026). */
+const SHADOW = "shadow-[0_22px_40px_-22px_rgba(0,0,0,.5),0_6px_16px_-8px_rgba(0,0,0,.22)]";
+
+const SERVICE_ICONS: Partial<Record<(typeof SERVICES)[number]["id"], LucideIcon>> = { site: Monitor, ads: Megaphone, shop: ShoppingCart, menu: QrCode, platform: LayoutDashboard };
 
 export default function ProjectPage() {
   const { slug = "" } = useParams();
@@ -47,6 +55,7 @@ function ProjectView({ project: p }: { project: Project }) {
   const description = t.work.projects[p.id];
   const detail = CASE_DETAILS[p.id];
   const caseCopy = detail?.copy[lang];
+  const ads = PROJECT_ADS[p.id];
   // При разширено case study списъкът „Какво включва“ се повтаря — показваме само подробните секции.
   const includes = caseCopy ? [] : CASE_STUDIES[p.id]?.[lang].includes ?? [];
   const review = p.review ? REVIEWS.find((r) => r.name === p.review) : undefined;
@@ -54,9 +63,10 @@ function ProjectView({ project: p }: { project: Project }) {
   const url = `${SITE_ORIGIN}${withLang(path, lang)}`;
   const typeLabel = t.work.tags[p.tag];
   const service = SERVICES.find((x) => x.tag === p.tag);
+  // Проект с реклама: двете услуги една до друга.
+  const services = [service, ads ? SERVICES.find((x) => x.id === "ads") : undefined].filter((x) => x !== undefined);
   const brief = href(`/?service=${service?.key ?? "sites"}#contact`);
   const host = p.href ? new URL(p.href).hostname.replace(/^www\./, "") : undefined;
-  const rating = GOOGLE_REVIEWS.rating.toLocaleString(lang, { minimumFractionDigits: 1 });
 
   const all = projectsFor(lang);
   const i = all.findIndex((x) => x.id === p.id);
@@ -66,8 +76,10 @@ function ProjectView({ project: p }: { project: Project }) {
 
   const facts = [
     typeLabel,
+    ads && servicesCopy[lang].items.ads.name,
     p.country && t.countries[p.country],
-    p.siteLangs && p.siteLangs.map((c) => t.reviews.langs[c as keyof typeof t.reviews.langs] ?? c.toUpperCase()).join(", "),
+    // При проект с реклама езикът е в описанието, за да останат етикетите на един ред на телефон.
+    !ads && p.siteLangs && p.siteLangs.map((c) => t.reviews.langs[c as keyof typeof t.reviews.langs] ?? c.toUpperCase()).join(", "),
   ].filter(Boolean) as string[];
 
   useSeo({
@@ -141,6 +153,9 @@ function ProjectView({ project: p }: { project: Project }) {
 
       {detail && caseCopy && <CaseStudy detail={detail} copy={caseCopy} title={title} />}
 
+      {/* Рекламата: истинските визии, обявата в Google и профилът */}
+      {ads && <CaseAds ads={ads} title={title} />}
+
       {/* ── Какво включва · отзив · услуга ── */}
       <section className={`mx-auto grid max-w-6xl gap-5 px-5 pb-20 sm:px-6 sm:pb-28 ${includes.length === 0 ? "" : review ? "lg:grid-cols-2" : "lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start"}`}>
         {includes.length > 0 && (
@@ -156,40 +171,24 @@ function ProjectView({ project: p }: { project: Project }) {
             </ul>
           </div>
         )}
-        <div className="flex flex-col gap-5">
-          {review && (
-            <figure className="rounded-[22px] border border-white/[0.08] bg-ink-panel p-6 sm:p-8">
-              <div className="flex items-center gap-2">
-                <GoogleG className="h-4 w-4" />
-                <Stars />
-                <span className="ml-1 text-[13px] text-slate-500">{cs.review}</span>
-              </div>
-              <blockquote lang={review.lang} className="mt-4 whitespace-pre-line text-[15.5px] leading-[1.7] text-slate-300" style={{ textWrap: "pretty" } as React.CSSProperties}>
-                {review.text}
-              </blockquote>
-              <figcaption className="mt-5 flex items-center justify-between gap-3 border-t border-white/[0.07] pt-4 text-[13px]">
-                <span className="font-bold text-slate-100">{review.name}</span>
-                <a href={googleReviewsUrl(lang)} target="_blank" rel="noopener noreferrer" className="rounded text-slate-500 transition-colors hover:text-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-text">
-                  {rating} · {t.reviews.count.replace("{n}", String(GOOGLE_REVIEWS.count))}
-                </a>
-              </figcaption>
-            </figure>
-          )}
-          {service && (
+        <div className={services.length > 1 && includes.length === 0 ? "grid gap-5 lg:grid-cols-2" : "flex flex-col gap-5"}>
+          {review && <ClientReview review={review} label={cs.review} />}
+          {services.map((service) => (
             <RouterLink
+              key={service.id}
               to={href(servicePath(service, lang))}
-              className="group flex items-center gap-5 rounded-[22px] border border-white/[0.08] bg-ink-panel p-6 transition-colors hover:border-white/[0.16] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text sm:p-8"
+              className="group flex items-center gap-4 rounded-[22px] border border-white/[0.08] bg-ink-panel p-5 transition-colors hover:border-white/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text sm:gap-6 sm:p-8"
             >
+              <IconTile I={SERVICE_ICONS[service.id] ?? Globe} className="sm:h-14 sm:w-14" />
               <span className="min-w-0 flex-1">
-                <span className="block text-[13px] text-slate-500">{s.service}</span>
-                <span className="mt-1 block text-[clamp(1.25rem,2.6vw,1.5rem)] font-extrabold tracking-[-0.02em] text-white">{servicesCopy[lang].items[service.key].name}</span>
-                <span className="mt-1.5 block text-[15px] leading-relaxed text-slate-400">{service.content[lang].title}</span>
-              </span>
-              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/10 text-accent-text transition-[border-color,transform] duration-200 group-hover:translate-x-0.5 group-hover:border-accent/50">
-                <ArrowRight aria-hidden className="h-4 w-4" />
+                <span className="block text-balance text-[clamp(1.25rem,2.6vw,1.5rem)] font-extrabold leading-tight tracking-[-0.02em] text-white">{servicesCopy[lang].items[service.key].name}</span>
+                <span className="mt-2 flex items-center gap-2 text-[16px] font-bold text-white">
+                  {COMMON[lang].more}
+                  <ArrowRight aria-hidden className="h-[18px] w-[18px] transition-transform duration-200 group-hover:translate-x-1" />
+                </span>
               </span>
             </RouterLink>
-          )}
+          ))}
         </div>
       </section>
 
@@ -346,8 +345,214 @@ function CaseStudy({ detail, copy, title }: { detail: CaseDetail; copy: CaseCopy
           </div>
         </section>
       )}
-
     </>
+  );
+}
+
+const FB_BLUE = "#1877F2";
+const IG_GRADIENT = "linear-gradient(45deg, #FEDA75, #FA7E1E 25%, #D62976 55%, #962FBF 80%, #4F5BD5)";
+
+/** Обява, както я вижда човек във Facebook или Instagram: истинската визия, текст и бутон, без измислени харесвания. */
+function AdPost({ ads, ad, alt }: { ads: ProjectAds; ad: AdCreative; alt: string }) {
+  const words = AD_WORDS[ads.lang];
+  const post = "flex flex-1 flex-col overflow-hidden rounded-[14px] border border-white/[0.1] bg-ink shadow-[0_14px_30px_-20px_rgba(0,0,0,.28)] sm:rounded-[18px]";
+  const picture = (
+    <span className="relative block">
+      <img src={ad.img} alt={alt} width={800} height={1000} loading="lazy" decoding="async" className="block h-auto w-full" />
+      {ad.video && <span aria-hidden className="absolute left-1/2 top-[81%] flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2" style={{ background: "rgba(0,0,0,.55)", borderColor: "#fff", color: "#fff" }}><Play className="ml-1 h-7 w-7 fill-current" strokeWidth={0} /></span>}
+    </span>
+  );
+  const avatar = <img src={ads.avatar} alt="" width={160} height={160} loading="lazy" decoding="async" className="h-7 w-7 rounded-full sm:h-9 sm:w-9" />;
+
+  if (ad.on === "instagram")
+    return (
+      <div lang={ads.lang} className={post}>
+        <div className="flex min-h-[46px] items-center gap-1.5 p-2 sm:min-h-[66px] sm:gap-2.5 sm:px-3.5">
+          <span className="shrink-0 rounded-full p-[2px]" style={{ background: IG_GRADIENT }}><span className="block rounded-full bg-ink p-[1.5px]">{avatar}</span></span>
+          <span className="min-w-0 flex-1 leading-tight">
+            <span className="block truncate text-[11.5px] font-bold tracking-[-0.01em] text-white sm:text-[13.5px]">{ads.handle}</span>
+            <span className="mt-0.5 block text-[11px] text-slate-500 sm:text-[12.5px]">{words.sponsored}</span>
+          </span>
+          <MoreHorizontal aria-hidden className="hidden h-4 w-4 shrink-0 text-slate-500 sm:block" />
+        </div>
+        {picture}
+        <p className="flex items-center justify-between gap-1 px-2.5 py-2.5 text-[12.5px] font-semibold sm:px-3.5 sm:py-3 sm:text-[14px]" style={{ background: "#0095F6", color: "#fff" }}>
+          {ads.cta}
+          <ChevronRight aria-hidden className="h-4 w-4 shrink-0" />
+        </p>
+        <div aria-hidden className="flex items-center gap-3 px-2.5 pb-2.5 pt-3 text-slate-200 sm:gap-3.5 sm:px-3.5">
+          <Heart className="h-[19px] w-[19px] sm:h-[22px] sm:w-[22px]" />
+          <MessageCircle className="h-[19px] w-[19px] -scale-x-100 sm:h-[22px] sm:w-[22px]" />
+          <Send className="h-[18px] w-[18px] sm:h-[21px] sm:w-[21px]" />
+          <Bookmark className="ml-auto h-[19px] w-[19px] sm:h-[22px] sm:w-[22px]" />
+        </div>
+        <p className="hidden px-3.5 pb-4 text-[13.5px] leading-snug text-slate-200 sm:block"><b className="font-bold text-white">{ads.handle}</b> {ad.text} <span className="whitespace-nowrap text-slate-500">… {words.more}</span></p>
+      </div>
+    );
+
+  return (
+    <div lang={ads.lang} className={post}>
+      <div className="flex min-h-[46px] items-center gap-1.5 p-2 sm:min-h-[66px] sm:gap-2.5 sm:px-3.5">
+        <span className="shrink-0">{avatar}</span>
+        <span className="min-w-0 flex-1 leading-tight">
+          <span className="block text-[12px] font-bold tracking-[-0.01em] text-white sm:text-[14px]">{ads.name}</span>
+          <span className="mt-0.5 flex items-center gap-1 whitespace-nowrap text-[11px] text-slate-500 sm:text-[12.5px]">{words.sponsored} · <Globe aria-hidden className="h-3 w-3" /></span>
+        </span>
+        <MoreHorizontal aria-hidden className="hidden h-4 w-4 shrink-0 text-slate-500 sm:block" />
+      </div>
+      <p className="hidden px-3.5 pb-3 text-[13.5px] leading-snug text-slate-200 sm:block lg:min-h-[calc(4.125em+0.75rem)]">{ad.text} <span className="whitespace-nowrap text-slate-500">… {words.more}</span></p>
+      {picture}
+      <div className="flex flex-1 flex-col bg-ink-raised p-2.5 sm:p-3.5">
+        <span className="truncate text-[11px] text-slate-500 sm:text-[12.5px]">{ads.host}</span>
+        <span className="mb-3 mt-0.5 text-[13px] font-bold leading-snug text-white sm:text-[14.5px]">{ad.headline}</span>
+        <span className="mt-auto rounded-[8px] px-2 py-2 text-center text-[12.5px] font-semibold sm:text-[14px]" style={{ background: "#D8DADF", color: "#050505" }}>{ads.cta}</span>
+      </div>
+      <div aria-hidden className="flex items-center justify-around py-2.5 text-slate-400 sm:py-3">
+        <ThumbsUp className="h-[18px] w-[18px]" style={{ color: FB_BLUE }} />
+        <MessageCircle className="h-[18px] w-[18px]" />
+        <Share2 className="h-[18px] w-[18px]" />
+      </div>
+    </div>
+  );
+}
+
+function PlatformName({ on }: { on: AdCreative["on"] }) {
+  return (
+    <h3 className="flex items-center gap-3 text-[20px] font-extrabold tracking-[-0.02em] text-white sm:text-[22px]">
+      {on === "facebook" ? (
+        <FaFacebook aria-hidden className="h-8 w-8" style={{ color: FB_BLUE }} />
+      ) : (
+        <span aria-hidden className="inline-flex h-8 w-8 items-center justify-center rounded-[9px]" style={{ background: IG_GRADIENT, color: "#fff" }}><FaInstagram className="h-5 w-5" /></span>
+      )}
+      {on === "facebook" ? "Facebook" : "Instagram"}
+    </h3>
+  );
+}
+
+/** Рекламите на проекта. Подредбата следва броя им: една обява до текста, четири в ред или по две на платформа. */
+function CaseAds({ ads, title }: { ads: ProjectAds; title: string }) {
+  const { lang } = useLang();
+  const ui = ADS_UI[lang];
+  const copy = ads.copy[lang];
+  const { google } = ads;
+  const profile = copy.profile;
+  const platforms = (["facebook", "instagram"] as const).filter((on) => ads.creatives.some((ad) => ad.on === on));
+  const single = ads.creatives.length === 1;
+  const post = (ad: AdCreative, i: number) => <AdPost ads={ads} ad={ad} alt={`${title}: ${copy.captions[i]}, ${ad.on === "facebook" ? "Facebook" : "Instagram"}`} />;
+  const card = "rounded-[22px] border border-white/[0.08] bg-ink-panel p-5 sm:p-8";
+  const sample = "flex flex-1 flex-col justify-center rounded-[16px] border border-white/[0.08] bg-ink p-5 sm:p-6";
+  const h3 = "text-[clamp(1.3rem,2.6vw,1.6rem)] font-extrabold tracking-[-0.02em] text-white";
+  const intro = "mt-2 max-w-[46ch] text-[16px] leading-relaxed text-slate-400";
+  const heading = (
+    <>
+      <h2 className={H2}>{single ? ui.one : ui.title}</h2>
+      <p className="mt-4 max-w-[60ch] text-[16px] leading-relaxed text-slate-400" style={{ textWrap: "pretty" } as React.CSSProperties}>{copy.text}</p>
+    </>
+  );
+
+  return (
+    <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-6 sm:pb-28">
+      {single ? (
+        <div className="grid gap-9 rounded-[22px] bg-ink-panel p-5 sm:p-10 lg:grid-cols-2 lg:items-center lg:gap-16 lg:p-14">
+          <div>
+            {heading}
+            <div className="mt-7"><PlatformName on={ads.creatives[0].on} /></div>
+          </div>
+          <div className="mx-auto flex w-full max-w-[380px]">{post(ads.creatives[0], 0)}</div>
+        </div>
+      ) : (
+        <>
+          {heading}
+          <div className={`mt-10 grid gap-12 sm:mt-14 lg:gap-8 ${platforms.length > 1 ? "lg:grid-cols-2" : ""}`}>
+            {platforms.map((on) => (
+              <div key={on} className="flex flex-col">
+                <PlatformName on={on} />
+                <ul className={`mt-5 grid flex-1 grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-5 ${platforms.length > 1 ? "" : "lg:grid-cols-4"}`}>
+                  {ads.creatives.map((ad, i) => ad.on === on && (
+                    <li key={ad.img} className="flex flex-col">
+                      {post(ad, i)}
+                      <p className="mt-3.5 text-center text-[14px] font-medium leading-snug text-slate-300 sm:text-[15px]">{copy.captions[i]}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+
+      {google && copy.google && (
+        <div className={`mt-12 grid gap-4 sm:mt-16 lg:gap-5 ${profile ? "lg:grid-cols-2" : ""}`}>
+          <article className={`${card} ${profile ? "flex flex-col" : "grid gap-6 lg:grid-cols-2 lg:items-center lg:gap-12"}`}>
+            <div>
+              <h3 className={h3}>{ui.google}</h3>
+              <p className={`${intro} ${profile ? "lg:min-h-[3.25em]" : ""}`}>{copy.google}</p>
+            </div>
+            <div className={`${sample} ${profile ? "mt-6" : ""}`}>
+              <p lang={ads.lang} className="mb-5 flex items-center gap-3 rounded-full border border-white/[0.14] px-4 py-2.5 text-[14.5px] text-slate-200">
+                <Search aria-hidden className="h-4 w-4 shrink-0 text-slate-500" />
+                {google.query}
+              </p>
+              <p className="text-[13px] font-semibold text-slate-200">{ui.sponsored}</p>
+              <p className="mt-2 flex items-center gap-2.5 text-[13.5px] text-slate-400"><GoogleG className="h-5 w-5 shrink-0" />{ads.host}</p>
+              <p lang={ads.lang} className="mt-2.5 text-[18px] font-semibold leading-snug text-white">{google.headline}</p>
+              <p lang={ads.lang} className="mt-1.5 text-[14.5px] leading-relaxed text-slate-400">{google.line}</p>
+            </div>
+          </article>
+          {profile && (
+            <article className={`${card} flex flex-col`}>
+              <h3 className={h3}>{ui.profile}</h3>
+              <p className={`${intro} lg:min-h-[3.25em]`}>{profile.text}</p>
+              <div className={`${sample} mt-6`}>
+                <p className="flex items-center gap-2.5 text-[20px] font-bold tracking-[-0.01em] text-white"><GoogleG className="h-5 w-5 shrink-0" />{ads.name}</p>
+                <p lang={ads.lang} className="mt-1.5 text-[14.5px] text-slate-400">{ads.kind}</p>
+                <ul className="mt-4 space-y-2.5 border-t border-white/[0.08] pt-4">
+                  {profile.done.map((x) => (
+                    <li key={x} className="flex items-start gap-3 text-[15px] leading-snug text-slate-200">
+                      <Check aria-hidden strokeWidth={2.5} className="mt-0.5 h-4 w-4 shrink-0 text-accent-text" />
+                      {x}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}
+
+/** Отзивът на езика на клиента; когато страницата е на друг език, преводът е на един бутон (Джан, 27.12.2026). */
+function ClientReview({ review, label }: { review: Review; label: string }) {
+  const { lang, t } = useLang();
+  const [translated, setTranslated] = useState(false);
+  const tr = review.lang === lang ? undefined : REVIEW_TRANSLATIONS[review.name]?.[lang];
+  const shown = translated && tr ? tr.text : review.text;
+  const rating = GOOGLE_REVIEWS.rating.toLocaleString(lang, { minimumFractionDigits: 1 });
+  return (
+    <figure className="rounded-[22px] border border-white/[0.08] bg-ink-panel p-6 sm:p-8 lg:col-span-full">
+      <div className="flex items-center gap-2">
+        <GoogleG className="h-4 w-4 shrink-0" />
+        <Stars />
+        <span className="ml-1 text-[13px] text-slate-500">{label}</span>
+      </div>
+      <blockquote lang={translated && tr ? lang : review.lang} aria-live="polite" className="mt-4 whitespace-pre-line text-[15.5px] leading-[1.7] text-slate-300" style={{ textWrap: "pretty" } as React.CSSProperties}>
+        {shown}
+      </blockquote>
+      {tr && (
+        <button type="button" onClick={() => setTranslated((v) => !v)} className="mt-5 inline-flex h-11 items-center gap-2.5 rounded-xl border border-white/25 px-4 text-[15px] font-bold text-white transition-colors hover:border-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text">
+          <Languages aria-hidden className="h-[18px] w-[18px]" />
+          {translated ? t.reviews.showOriginal : t.reviews.showTranslation}
+        </button>
+      )}
+      <figcaption className="mt-5 flex items-center justify-between gap-3 border-t border-white/[0.07] pt-4 text-[13px]">
+        <span className="font-bold text-slate-100">{review.name}</span>
+        <a href={googleReviewsUrl(lang)} target="_blank" rel="noopener noreferrer" className="shrink-0 rounded text-slate-500 transition-colors hover:text-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-text">
+          {rating} · {t.reviews.count.replace("{n}", String(GOOGLE_REVIEWS.count))}
+        </a>
+      </figcaption>
+    </figure>
   );
 }
 

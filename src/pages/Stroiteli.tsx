@@ -4,6 +4,7 @@
  * /stroiteli/blagodarya — след изпратена форма: номерът, от който ще звъня, и бутон за Viber. Lead към Meta се праща оттук.
  * Стиловете са в stroiteli.css (всичко под .st) и се вграждат в HTML-а, за да няма примигване при пререндера.
  */
+import { GOOGLE_REVIEWS } from "../constants/business";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import css from "./stroiteli.css?raw";
@@ -240,7 +241,7 @@ function Landing() {
             <p className="proof-note">Запитвания, не сключени сделки.</p>
 
             <p className="proof-text proof-second">
-              Направил съм <strong>12 сайта</strong> на строителни фирми. <strong>5,0 в Google</strong> от 20 отзива.
+              Направил съм <strong>12 сайта</strong> на строителни фирми. <strong>5,0 в Google</strong> от {GOOGLE_REVIEWS.count} отзива.
             </p>
           </section>
         </div>

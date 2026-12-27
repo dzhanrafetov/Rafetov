@@ -39,6 +39,12 @@ export const REVIEWS: Review[] = [
     text: "Zeer tevreden over de website die Dzhan van Rafetov voor ons bedrijf Alpha Reiniging heeft gemaakt! Vanaf het begin heeft hij goed geluisterd naar onze wensen en alles zeer professioneel uitgewerkt.\n\nDe website ziet er modern, professioneel en overzichtelijk uit en past perfect bij ons bedrijf. Ook de mogelijkheid voor klanten om gemakkelijk een offerte aan te vragen is zeer goed uitgewerkt. Alles werkt vlot en ziet er verzorgd uit.\n\nDzhan heeft echt goed werk geleverd en veel aandacht besteed aan de details. We zijn zeer tevreden met het eindresultaat en de samenwerking.\n\nGoed zo Dzhan, doe zo voort! Zeker een aanrader voor iedereen die een professionele website wil laten maken. 💪🏼",
   },
   {
+    name: "CONCRETE ART",
+    lang: "bg",
+    highlight: "Препоръчвам го с две ръце на всички строителни фирми",
+    text: "Искам да благодаря на Джан Рафетов за професионалната работа и вниманието при обновяването на уебсайта на моята фирма CONCRETE ART. Изключително съм доволен от резултата. Коректен, отговорен и надежден професионалист. Препоръчвам го с две ръце на всички строителни фирми, които искат модерен и професионален уебсайт. Пожелавам му много успехи и доволни клиенти!",
+  },
+  {
     name: "Aptula Cholak",
     lang: "de",
     highlight: "Die Zusammenarbeit war angenehm, zuverlässig und professionell",
@@ -90,6 +96,12 @@ export const REVIEWS: Review[] = [
     lang: "tr",
     highlight: "hayal ettiğimden daha iyi bir site ortaya çıkarttı",
     text: "Benim tarif ettiğimden ve hayal ettiğimden daha iyi bir site ortaya çıkarttı.Kendi vizyonuyla siteye daha fonksiyonel şeyler ekledi.Sonrasında ise her zaman destek oldu ve problemlerle ilgilendi.İşini severek ve hakkını fazlasıyla vererek yapıyor. 🙌",
+  },
+  {
+    name: "Krasimira Georgieva",
+    lang: "bg",
+    highlight: "Бърза реакция и доброто отношение към работата",
+    text: "Искренно благодаря за продукта , който създадохте. Бърза реакция и доброто отношение към работата е един добър пример как се създава бизнес. Благодаря!",
   },
   {
     name: "Миглена Иванова",
