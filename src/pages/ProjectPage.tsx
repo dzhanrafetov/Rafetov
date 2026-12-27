@@ -57,7 +57,7 @@ function ProjectView({ project: p }: { project: Project }) {
   const caseCopy = detail?.copy[lang];
   const ads = PROJECT_ADS[p.id];
   // При разширено case study списъкът „Какво включва“ се повтаря — показваме само подробните секции.
-  const includes = caseCopy ? [] : CASE_STUDIES[p.id]?.[lang].includes ?? [];
+  const included = caseCopy ? [] : CASE_STUDIES[p.id]?.[lang].includes ?? [];
   const review = p.review ? REVIEWS.find((r) => r.name === p.review) : undefined;
   const path = projectPath(p, lang);
   const url = `${SITE_ORIGIN}${withLang(path, lang)}`;
@@ -113,8 +113,8 @@ function ProjectView({ project: p }: { project: Project }) {
     ],
   });
 
-  /** Проба за Джан (27.12.2026): на телефон сайтът е след етикетите, преди текста, с пауза в рамката. Засега само Taupe. */
-  const siteFirst = p.id === "taupe";
+  /** При проект с реклама списъкът е сам преди рекламите, а отзивът и услугите остават след тях. */
+  const includes = ads ? [] : included;
   /** Отзив и услуги една под друга: само когато списъкът вляво е достатъчно дълъг за двете. */
   const stacked = includes.length > 0 && (review ? includes.length >= 5 : services.length > 1);
   /** Една услуга до списъка: висока плочка, колкото него. */
@@ -122,7 +122,7 @@ function ProjectView({ project: p }: { project: Project }) {
 
   return (
     <main className="prj-page bg-ink text-slate-200">
-      {/* ── Заглавие и истинският сайт: сайтът е след бутоните; при siteFirst на телефон е веднага след етикетите ── */}
+      {/* ── Заглавие и истинският сайт: на компютър сайтът е след бутоните, на телефон веднага след етикетите, преди текста ── */}
       <div className="flex flex-col">
       <header className="mx-auto w-full max-w-4xl px-5 pt-28 text-center sm:px-6 sm:pt-32">
         <nav aria-label="breadcrumb" className="flex items-center justify-center gap-2 text-[13px] text-slate-500">
@@ -137,8 +137,8 @@ function ProjectView({ project: p }: { project: Project }) {
           ))}
         </ul>
       </header>
-      <Showcase project={p} title={title} host={host} first={siteFirst} />
-      <div className={`mx-auto w-full max-w-4xl px-5 text-center sm:order-1 sm:px-6 sm:pb-0 sm:pt-6 ${siteFirst ? "pb-16 pt-7" : "order-1 pt-6"}`}>
+      <Showcase project={p} title={title} host={host} />
+      <div className="mx-auto w-full max-w-4xl px-5 pb-[72px] pt-7 text-center sm:order-1 sm:px-6 sm:pb-0 sm:pt-6">
         <p className="balance mx-auto max-w-[60ch] text-[16.5px] leading-[1.65] text-slate-400 sm:text-[17px]">{description}</p>
         <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <RouterLink to={brief} className={BTN}>
@@ -162,11 +162,26 @@ function ProjectView({ project: p }: { project: Project }) {
 
       {detail && caseCopy && <CaseStudy detail={detail} copy={caseCopy} title={title} />}
 
-      {/* Рекламата: истинските визии, обявата в Google и профилът */}
+      {/* Рекламата идва след това, което сме направили: след подробния вид или, когато го няма, след „Какво включва“ */}
+      {ads && included.length > 0 && (
+        <section className="mx-auto max-w-6xl px-5 pb-[72px] sm:px-6 sm:pb-28">
+          <div className="grid gap-5 rounded-[22px] border border-white/[0.08] bg-ink-panel p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-center lg:gap-16 lg:p-12">
+            <h2 className="text-[clamp(1.35rem,3vw,2.1rem)] font-extrabold tracking-[-0.02em] text-white">{cs.includes}</h2>
+            <ul className="flex flex-col divide-y divide-white/[0.07]">
+              {included.map((item) => (
+                <li key={item} className="flex items-center gap-3.5 py-3.5 text-[15.5px] leading-snug text-slate-200 lg:text-[16.5px]">
+                  <Check aria-hidden strokeWidth={2.5} className="mt-0.5 h-4 w-4 shrink-0 self-start text-accent-text lg:mt-0 lg:self-center" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
       {ads && <CaseAds ads={ads} title={title} />}
 
       {/* ── Какво включва · отзив · услуга ── */}
-      <section className={`mx-auto grid max-w-6xl gap-5 px-5 pb-20 sm:px-6 sm:pb-28 ${includes.length === 0 ? "" : review ? "lg:grid-cols-2" : "lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"}`}>
+      <section className={`mx-auto grid max-w-6xl gap-4 px-5 pb-12 sm:gap-5 sm:px-6 sm:pb-28 ${includes.length === 0 ? "" : review ? "lg:grid-cols-2" : "lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"}`}>
         {includes.length > 0 && (
           <div className="flex flex-col rounded-[22px] border border-white/[0.08] bg-ink-panel p-6 sm:p-8">
             <h2 className="text-[clamp(1.35rem,3vw,1.7rem)] font-extrabold tracking-[-0.02em] text-white">{cs.includes}</h2>
@@ -182,7 +197,7 @@ function ProjectView({ project: p }: { project: Project }) {
         )}
         {/* Двете колони свършват на една линия: при кратък списък отзивът е до него, а услугите минават отдолу */}
         {review && !stacked && <ClientReview review={review} label={cs.review} wide={includes.length === 0} />}
-        <div className={stacked ? "flex flex-col gap-5" : `grid gap-5 ${services.length > 1 ? "lg:grid-cols-2" : ""} ${review ? "lg:col-span-full" : ""}`}>
+        <div className={stacked ? "flex flex-col gap-4 sm:gap-5" : `grid gap-4 sm:gap-5 ${services.length > 1 ? "lg:grid-cols-2" : ""} ${review ? "lg:col-span-full" : ""}`}>
           {review && stacked && <ClientReview review={review} label={cs.review} />}
           {services.map((service) => (
             <RouterLink
@@ -204,7 +219,7 @@ function ProjectView({ project: p }: { project: Project }) {
       </section>
 
       {/* ── Един бутон ── */}
-      <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-6 sm:pb-28">
+      <section className="mx-auto max-w-6xl px-5 pb-12 sm:px-6 sm:pb-28">
         <div className="rounded-[24px] border border-white/[0.08] bg-ink-panel px-6 py-10 text-center sm:px-10 sm:py-14">
           <h2 className="balance mx-auto max-w-[24ch] text-[clamp(1.6rem,4.4vw,2.4rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-white">{cs.cta}</h2>
           <p className="balance mx-auto mt-3 max-w-[48ch] text-[15.5px] leading-relaxed text-slate-400">{cs.ctaSub}</p>
@@ -250,7 +265,7 @@ function ProjectView({ project: p }: { project: Project }) {
       </nav>
 
       {more.length > 0 && (
-        <section className="mx-auto max-w-6xl px-5 pb-24 pt-16 sm:px-6">
+        <section className="mx-auto max-w-6xl px-5 pb-20 pt-[72px] sm:px-6 sm:pb-24 sm:pt-16">
           <div className="mb-6 flex items-center justify-between gap-4">
             <h2 className="text-[clamp(1.35rem,3vw,1.7rem)] font-extrabold tracking-[-0.02em] text-white">{cs.more}</h2>
             <RouterLink to={href(PROJECT_BASE[lang])} className="group inline-flex items-center gap-1.5 rounded text-[14px] font-semibold text-slate-300 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-text">
@@ -261,7 +276,7 @@ function ProjectView({ project: p }: { project: Project }) {
           <CardsGrid projects={more} />
         </section>
       )}
-      {more.length === 0 && <div className="pb-24" />}
+      {more.length === 0 && <div className="pb-20 sm:pb-24" />}
 
       <style>{`
         .prj-page .balance { text-wrap: balance; }
@@ -292,7 +307,7 @@ function CaseStudy({ detail, copy, title }: { detail: CaseDetail; copy: CaseCopy
   return (
     <>
       {/* Задачата */}
-      <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-6 sm:pb-28">
+      <section className="mx-auto max-w-6xl px-5 pb-[72px] sm:px-6 sm:pb-28">
         <div className="grid gap-6 border-t border-white/[0.08] pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16 lg:pt-14">
           <h2 className={H2}>{s.task}</h2>
           <p className="max-w-[58ch] text-[clamp(1.1rem,2.1vw,1.35rem)] leading-[1.55] text-slate-300" style={{ textWrap: "pretty" } as React.CSSProperties}>{copy.task}</p>
@@ -301,10 +316,10 @@ function CaseStudy({ detail, copy, title }: { detail: CaseDetail; copy: CaseCopy
 
       {/* Преди и след (само при смяна на стар сайт) */}
       {detail.before && copy.before && (
-        <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-6 sm:pb-28">
+        <section className="mx-auto max-w-6xl px-5 pb-[72px] sm:px-6 sm:pb-28">
           <h2 className={H2}>{s.before}</h2>
           <p className="mt-4 max-w-[60ch] text-[16px] leading-relaxed text-slate-400" style={{ textWrap: "pretty" } as React.CSSProperties}>{copy.before.intro}</p>
-          <div className="mt-10 grid gap-10 sm:mt-14 lg:grid-cols-2 lg:gap-8">
+          <div className="mt-8 grid gap-10 sm:mt-14 lg:grid-cols-2 lg:gap-8">
             {([
               { label: s.beforeOld, host: detail.before.oldHost, img: detail.before.oldImg, list: s.beforeOldList, items: copy.before.old, isNew: false },
               { label: s.beforeNew, host: detail.before.newHost, img: detail.before.newImg, list: s.beforeNewList, items: copy.before.new, isNew: true },
@@ -338,9 +353,9 @@ function CaseStudy({ detail, copy, title }: { detail: CaseDetail; copy: CaseCopy
 
       {/* Какво направихме */}
       {copy.site.length > 0 && (
-        <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-6 sm:pb-28">
+        <section className="mx-auto max-w-6xl px-5 pb-[72px] sm:px-6 sm:pb-28">
           <h2 className={H2}>{s.built}</h2>
-          <div className="mt-10 space-y-14 sm:mt-14 sm:space-y-20">
+          <div className="mt-8 space-y-14 sm:mt-14 sm:space-y-20">
             {copy.site.map((b, i) => (
               <article key={b.title} className="grid items-center gap-6 lg:grid-cols-12 lg:gap-12">
                 <figure className={`overflow-hidden rounded-[18px] border border-white/[0.1] bg-ink-raised ${SHADOW} lg:col-span-7 ${i % 2 ? "lg:order-2" : ""}`}>
@@ -544,7 +559,7 @@ function CaseAds({ ads, title }: { ads: ProjectAds; title: string }) {
   );
 
   return (
-    <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-6 sm:pb-28">
+    <section className="mx-auto max-w-6xl px-5 pb-[72px] sm:px-6 sm:pb-28">
       {single ? (
         <div className="grid gap-9 rounded-[22px] bg-ink-panel p-5 sm:p-10 lg:grid-cols-2 lg:items-center lg:gap-16 lg:p-14">
           <div>
@@ -625,10 +640,10 @@ function ClientReview({ review, label, wide = false }: { review: Review; label: 
   const rating = GOOGLE_REVIEWS.rating.toLocaleString(lang, { minimumFractionDigits: 1 });
   return (
     <figure className={`flex flex-col rounded-[22px] border border-white/[0.08] bg-ink-panel p-6 sm:p-8 ${wide ? "lg:col-span-full" : ""}`}>
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <GoogleG className="h-4 w-4 shrink-0" />
         <Stars />
-        <span className="ml-1 text-[13px] text-slate-500">{label}</span>
+        <span className="w-full text-[13px] text-slate-500 sm:ml-1 sm:w-auto">{label}</span>
       </div>
       <blockquote lang={translated && tr ? lang : review.lang} aria-live="polite" className="mt-4 whitespace-pre-line text-[15.5px] leading-[1.7] text-slate-300" style={{ textWrap: "pretty" } as React.CSSProperties}>
         {shown}
@@ -652,7 +667,7 @@ function ClientReview({ review, label, wide = false }: { review: Review; label: 
 
 /* ——— Истинският сайт в браузър и телефон, превъртан бавно ——— */
 
-function Showcase({ project: p, title, host, first }: { project: Project; title: string; host?: string; first: boolean }) {
+function Showcase({ project: p, title, host }: { project: Project; title: string; host?: string }) {
   const { lang } = useLang();
   const s = projectPageCopy[lang];
   const desk = fullShot(p.id, "d");
@@ -660,8 +675,8 @@ function Showcase({ project: p, title, host, first }: { project: Project; title:
   const [paused, setPaused] = useState(false);
 
   return (
-    <section aria-label={s.recording} className={`mx-auto w-full max-w-[1060px] px-5 sm:order-2 sm:px-6 sm:pb-28 sm:pt-16 ${first ? "pt-7" : "order-2 pb-20 pt-14"}`}>
-      <div className={`mb-4 items-center justify-between gap-3 ${first ? "hidden sm:flex" : "flex"}`}>
+    <section aria-label={s.recording} className="mx-auto w-full max-w-[1060px] px-5 pt-7 sm:order-2 sm:px-6 sm:pb-28 sm:pt-16">
+      <div className="mb-4 hidden items-center justify-between gap-3 sm:flex">
         <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-ink-panel px-3 py-1.5 text-[12px] font-semibold text-white">
           <i aria-hidden className="prj-dot h-1.5 w-1.5 rounded-full bg-accent" />
           {s.recording}
@@ -683,7 +698,7 @@ function Showcase({ project: p, title, host, first }: { project: Project; title:
         {/* Браузър */}
         <div className={`w-full rounded-[14px] border border-line bg-fog p-[3px]`}>
           <div className="overflow-hidden rounded-[11px] bg-ink-raised">
-            <div className={`flex items-center gap-1.5 border-b border-white/[0.08] px-3.5 ${first ? "h-11 sm:h-9" : "h-9"}`}>
+            <div className="flex h-11 items-center gap-1.5 border-b border-white/[0.08] px-3.5 sm:h-9">
               <i aria-hidden className="h-2.5 w-2.5 rounded-full bg-white/[0.14]" />
               <i aria-hidden className="h-2.5 w-2.5 rounded-full bg-white/[0.14]" />
               <i aria-hidden className="h-2.5 w-2.5 rounded-full bg-white/[0.14]" />
@@ -691,7 +706,7 @@ function Showcase({ project: p, title, host, first }: { project: Project; title:
                 <Lock aria-hidden className="h-3 w-3 shrink-0 text-slate-500" />
                 <span className="truncate">{host ?? title}</span>
               </span>
-              {first && desk && (
+              {desk && (
                 <button
                   type="button"
                   onClick={() => setPaused((v) => !v)}
@@ -711,7 +726,7 @@ function Showcase({ project: p, title, host, first }: { project: Project; title:
         </div>
 
       </div>
-      {desk && <p className={`mt-6 text-center text-[13px] text-slate-500 ${first ? "hidden sm:block" : ""}`}>{s.hint}</p>}
+      {desk && <p className="mt-6 hidden text-center text-[13px] text-slate-500 sm:block">{s.hint}</p>}
       <style>{`
         .prj-dot { animation: prj-pulse 2.4s ease-out infinite; }
         @keyframes prj-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgb(var(--accent)/.4); } 50% { box-shadow: 0 0 0 5px rgb(var(--accent)/0); } }

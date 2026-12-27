@@ -30,7 +30,7 @@ function Shot({ p, alt, sizes, eager }: { p: Project; alt: string; sizes: string
   const live = liveShot(p.id);
   const phone = portrait ? mobileShot(p.id) : undefined;
   return (
-    <div className="work-shot relative aspect-[16/10] w-full overflow-hidden bg-[#0a0f1d]">
+    <div className={`work-shot relative aspect-[16/10] w-full overflow-hidden ${phone ? "bg-[#0a0f1d]" : "bg-fog"}`}>
       {phone ? (
         // Дигиталното меню се гледа от телефона — показваме го в телефон, за да е ясно какво е.
         <div className="absolute inset-0 flex items-start justify-center pt-[6%]">
