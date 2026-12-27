@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
-import { Link as RouterLink } from "react-router-dom";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Link as RouterLink, useLocation, useNavigate } from "react-router-dom";
+import { track } from "@vercel/analytics";
 import { ArrowRight, ArrowUpRight, ChevronDown, Globe, LayoutGrid, QrCode, ShoppingBag, UtensilsCrossed, type LucideIcon } from "lucide-react";
 import { useLang } from "../i18n";
 import type { WorkTag } from "../i18n/types";
@@ -7,6 +8,11 @@ import { PROJECTS_COPY } from "../i18n/sections/projects";
 import { BRANCH_ORDER, PROJECT_BASE, branchOf, branchPath, featuredFor, liveShot, mobileShot, projectPath, projectsFor, type Branch, type Project } from "../constants/projects";
 import PathMark from "../components/PathMark";
 import Flag from "../components/Flag";
+import { GHOST } from "../components/ui";
+
+/** На телефон „Всички проекти“ показва първо толкова; останалите са в HTML-а (за Google), но скрити до бутона (Джан, 27.12.2026). */
+const PHONE_FIRST = 12;
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 type Tag = WorkTag;
 type Size = "hero" | "medium" | "small";
@@ -227,6 +233,14 @@ export default function SectionWorkGalleryMinimal({ page = false, branch }: { pa
   const [filter, setFilter] = useState<Branch | "all">(branch ?? "all");
   const Heading = page ? "h1" : "h2";
 
+  // Разгънатият списък се помни в самия запис от историята: след „назад“ от проект човек е на същото място.
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [opened, setOpened] = useState(false);
+  const firstNew = useRef<HTMLDivElement>(null);
+  const wasOpened = (location.state as { allProjects?: boolean } | null)?.allProjects === true;
+  useIsoLayoutEffect(() => setOpened(wasOpened), [wasOpened]);
+
   // Картите, които са в първия рендер (SSR), са видими веднага; само добавените после се появяват с движение.
   const mounted = useRef(false);
   useEffect(() => {
@@ -238,6 +252,15 @@ export default function SectionWorkGalleryMinimal({ page = false, branch }: { pa
   const countOf = (b: Branch) => projects.filter((p) => branchOf(p) === b).length;
   const chips: (Branch | "all")[] = ["all", ...BRANCH_ORDER.filter((b) => countOf(b) > 0)];
   const bp = branch ? c.branchPage[branch] : undefined;
+
+  const phoneShort = page && !branch && !opened && list.length > PHONE_FIRST;
+
+  const openAll = () => {
+    track("projects_show_more");
+    setOpened(true);
+    navigate({ pathname: location.pathname, search: location.search }, { replace: true, state: { allProjects: true } });
+    requestAnimationFrame(() => firstNew.current?.querySelector("a")?.focus({ preventScroll: true }));
+  };
 
   const pick = (b: Branch | "all") => {
     setFilter(b);
@@ -294,12 +317,19 @@ export default function SectionWorkGalleryMinimal({ page = false, branch }: { pa
             const s = sizeFor(i);
             return (
               // На телефон първо 4 проекта; останалите избрани излизат с „Покажи всички“.
-              <div key={p.id} className={`${spanFor(s)} ${!showAll && !page && i >= 4 ? "max-sm:hidden" : ""}`}>
+              <div key={p.id} ref={i === PHONE_FIRST ? firstNew : undefined} className={`${spanFor(s)} ${(!showAll && !page && i >= 4) || (phoneShort && i >= PHONE_FIRST) ? "max-sm:hidden" : ""}`}>
                 <WorkCard p={p} size={s} index={i} animate={mounted.current} />
               </div>
             );
           })}
         </div>
+
+        {phoneShort && (
+          <button type="button" onClick={openAll} className={`${GHOST} mt-6 sm:hidden`}>
+            {c.more.replace("{n}", String(list.length - PHONE_FIRST))}
+            <ChevronDown className="h-5 w-5 shrink-0" strokeWidth={2.25} aria-hidden />
+          </button>
+        )}
 
         {/* Разгъване: навигация, не покана за действие. */}
         {!page && (
