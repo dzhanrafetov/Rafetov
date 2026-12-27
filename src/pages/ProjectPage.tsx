@@ -6,7 +6,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { Link as RouterLink, useParams } from "react-router-dom";
-import { type LucideIcon, ArrowLeft, ArrowRight, ArrowUpRight, Bookmark, Check, ChevronRight, Globe, Heart, Languages, LayoutDashboard, Lock, Megaphone, MessageCircle, Monitor, MoreHorizontal, Pause, Play, QrCode, Search, Send, Share2, ShoppingCart, ThumbsUp, X } from "lucide-react";
+import { type LucideIcon, ArrowLeft, ArrowRight, ArrowUpRight, Bookmark, Check, ChevronRight, Forward, Globe, Heart, Languages, LayoutDashboard, Lock, Megaphone, MessageCircle, Monitor, MoreHorizontal, Pause, Play, QrCode, Search, Send, ShoppingCart, ThumbsUp, X } from "lucide-react";
 import { FaFacebook, FaInstagram } from "react-icons/fa";
 import { useLang, withLang } from "../i18n";
 import { useSeo } from "../hooks/useSeo";
@@ -113,10 +113,18 @@ function ProjectView({ project: p }: { project: Project }) {
     ],
   });
 
+  /** Проба за Джан (27.12.2026): на телефон сайтът е след етикетите, преди текста, с пауза в рамката. Засега само Taupe. */
+  const siteFirst = p.id === "taupe";
+  /** Отзив и услуги една под друга: само когато списъкът вляво е достатъчно дълъг за двете. */
+  const stacked = includes.length > 0 && (review ? includes.length >= 5 : services.length > 1);
+  /** Една услуга до списъка: висока плочка, колкото него. */
+  const tile = includes.length > 0 && !review && services.length === 1;
+
   return (
     <main className="prj-page bg-ink text-slate-200">
-      {/* ── Заглавие ── */}
-      <header className="mx-auto max-w-4xl px-5 pt-28 text-center sm:px-6 sm:pt-32">
+      {/* ── Заглавие и истинският сайт: сайтът е след бутоните; при siteFirst на телефон е веднага след етикетите ── */}
+      <div className="flex flex-col">
+      <header className="mx-auto w-full max-w-4xl px-5 pt-28 text-center sm:px-6 sm:pt-32">
         <nav aria-label="breadcrumb" className="flex items-center justify-center gap-2 text-[13px] text-slate-500">
           <RouterLink to={href("/")} className="rounded transition-colors hover:text-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-text">Rafetov.com</RouterLink>
           <span aria-hidden>/</span>
@@ -128,7 +136,10 @@ function ProjectView({ project: p }: { project: Project }) {
             <li key={f} className="rounded-full border border-white/[0.09] bg-white/[0.03] px-3.5 py-1.5 text-[13px] font-medium text-slate-300">{f}</li>
           ))}
         </ul>
-        <p className="balance mx-auto mt-6 max-w-[60ch] text-[16.5px] leading-[1.65] text-slate-400 sm:text-[17px]">{description}</p>
+      </header>
+      <Showcase project={p} title={title} host={host} first={siteFirst} />
+      <div className={`mx-auto w-full max-w-4xl px-5 text-center sm:order-1 sm:px-6 sm:pb-0 sm:pt-6 ${siteFirst ? "pb-16 pt-7" : "order-1 pt-6"}`}>
+        <p className="balance mx-auto max-w-[60ch] text-[16.5px] leading-[1.65] text-slate-400 sm:text-[17px]">{description}</p>
         <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <RouterLink to={brief} className={BTN}>
             {s.cta}
@@ -146,10 +157,8 @@ function ProjectView({ project: p }: { project: Project }) {
             </a>
           )}
         </div>
-      </header>
-
-      {/* ── Истинският сайт ── */}
-      <Showcase project={p} title={title} host={host} />
+      </div>
+      </div>
 
       {detail && caseCopy && <CaseStudy detail={detail} copy={caseCopy} title={title} />}
 
@@ -157,32 +166,34 @@ function ProjectView({ project: p }: { project: Project }) {
       {ads && <CaseAds ads={ads} title={title} />}
 
       {/* ── Какво включва · отзив · услуга ── */}
-      <section className={`mx-auto grid max-w-6xl gap-5 px-5 pb-20 sm:px-6 sm:pb-28 ${includes.length === 0 ? "" : review ? "lg:grid-cols-2" : "lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start"}`}>
+      <section className={`mx-auto grid max-w-6xl gap-5 px-5 pb-20 sm:px-6 sm:pb-28 ${includes.length === 0 ? "" : review ? "lg:grid-cols-2" : "lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"}`}>
         {includes.length > 0 && (
-          <div className="rounded-[22px] border border-white/[0.08] bg-ink-panel p-6 sm:p-8">
+          <div className="flex flex-col rounded-[22px] border border-white/[0.08] bg-ink-panel p-6 sm:p-8">
             <h2 className="text-[clamp(1.35rem,3vw,1.7rem)] font-extrabold tracking-[-0.02em] text-white">{cs.includes}</h2>
-            <ul className="mt-5 divide-y divide-white/[0.07]">
+            <ul className="mt-5 flex flex-1 flex-col divide-y divide-white/[0.07]">
               {includes.map((item) => (
-                <li key={item} className="flex items-start gap-3.5 py-3.5 text-[15.5px] leading-snug text-slate-200">
-                  <Check aria-hidden strokeWidth={2.5} className="mt-0.5 h-4 w-4 shrink-0 text-accent-text" />
+                <li key={item} className="flex flex-1 items-center gap-3.5 py-3.5 text-[15.5px] leading-snug text-slate-200">
+                  <Check aria-hidden strokeWidth={2.5} className="mt-0.5 h-4 w-4 shrink-0 self-start text-accent-text lg:mt-0 lg:self-center" />
                   {item}
                 </li>
               ))}
             </ul>
           </div>
         )}
-        <div className={services.length > 1 && includes.length === 0 ? "grid gap-5 lg:grid-cols-2" : "flex flex-col gap-5"}>
-          {review && <ClientReview review={review} label={cs.review} />}
+        {/* Двете колони свършват на една линия: при кратък списък отзивът е до него, а услугите минават отдолу */}
+        {review && !stacked && <ClientReview review={review} label={cs.review} wide={includes.length === 0} />}
+        <div className={stacked ? "flex flex-col gap-5" : `grid gap-5 ${services.length > 1 ? "lg:grid-cols-2" : ""} ${review ? "lg:col-span-full" : ""}`}>
+          {review && stacked && <ClientReview review={review} label={cs.review} />}
           {services.map((service) => (
             <RouterLink
               key={service.id}
               to={href(servicePath(service, lang))}
-              className="group flex items-center gap-4 rounded-[22px] border border-white/[0.08] bg-ink-panel p-5 transition-colors hover:border-white/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text sm:gap-6 sm:p-8"
+              className={`group flex items-center gap-4 rounded-[22px] border border-white/[0.08] bg-ink-panel p-5 transition-colors hover:border-white/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text sm:gap-6 sm:p-8 ${stacked ? "lg:flex-1" : ""} ${tile ? "lg:flex-col lg:items-start lg:justify-between" : ""}`}
             >
-              <IconTile I={SERVICE_ICONS[service.id] ?? Globe} className="sm:h-14 sm:w-14" />
-              <span className="min-w-0 flex-1">
-                <span className="block text-balance text-[clamp(1.25rem,2.6vw,1.5rem)] font-extrabold leading-tight tracking-[-0.02em] text-white">{servicesCopy[lang].items[service.key].name}</span>
-                <span className="mt-2 flex items-center gap-2 text-[16px] font-bold text-white">
+              <IconTile I={SERVICE_ICONS[service.id] ?? Globe} className={`sm:h-14 sm:w-14 ${tile ? "lg:h-[72px] lg:w-[72px]" : ""}`} />
+              <span className={`min-w-0 flex-1 ${tile ? "lg:flex-none" : ""}`}>
+                <span className={`block text-balance text-[clamp(1.25rem,2.6vw,1.5rem)] font-extrabold leading-tight tracking-[-0.02em] text-white ${tile ? "lg:text-[1.9rem]" : ""}`}>{servicesCopy[lang].items[service.key].name}</span>
+                <span className="mt-0.5 flex items-center gap-2 text-[16px] font-bold leading-snug lg:mt-2 lg:leading-normal text-white">
                   {COMMON[lang].more}
                   <ArrowRight aria-hidden className="h-[18px] w-[18px] transition-transform duration-200 group-hover:translate-x-1" />
                 </span>
@@ -254,6 +265,8 @@ function ProjectView({ project: p }: { project: Project }) {
 
       <style>{`
         .prj-page .balance { text-wrap: balance; }
+        .prj-page .ad-row { scrollbar-width: none; }
+        .prj-page .ad-row::-webkit-scrollbar { display: none; }
         .prj-page ::selection { background: rgb(var(--accent)/.28); color: #fff; }
         /* Превъртане на записа: равномерно, с кратка пауза горе и долу, после обратно. Спира само с бутона. Разстоянието и времето идват от JS. */
         .shot-img { will-change: transform; }
@@ -352,65 +365,123 @@ function CaseStudy({ detail, copy, title }: { detail: CaseDetail; copy: CaseCopy
 const FB_BLUE = "#1877F2";
 const IG_GRADIENT = "linear-gradient(45deg, #FEDA75, #FA7E1E 25%, #D62976 55%, #962FBF 80%, #4F5BD5)";
 
+/** Френските „ ?“ и „ :“ не остават сами на нов ред. */
+const tie = (text: string) => text.replace(/ ([?!:;»])/g, "\u00a0$1");
+
+/**
+ * Текстът над визията във Facebook: винаги точно два реда, отрязан на цяла дума като в самото приложение.
+ * Така визиите на съседните карти са на една линия и няма празно място над тях.
+ */
+function AdText({ text, more }: { text: string; more: string }) {
+  const box = useRef<HTMLSpanElement>(null);
+  const [cut, setCut] = useState({ text, short: false });
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    let width = 0;
+    const fit = () => {
+      width = el.clientWidth;
+      if (!width) return;
+      const line = parseFloat(getComputedStyle(el).lineHeight);
+      const probe = document.createElement("span");
+      probe.style.cssText = `position:absolute;visibility:hidden;left:0;top:0;display:block;width:${el.getBoundingClientRect().width}px`;
+      el.appendChild(probe);
+      const tail = `… ${more}`.replace(/ /g, "\u00a0");
+      const lines = (t: string) => {
+        probe.textContent = `${t} ${tail}`;
+        return Math.round(probe.offsetHeight / line);
+      };
+      const words = text.split(" ");
+      while (words.length > 1 && lines(words.join(" ")) > 2) {
+        words.pop();
+        // без увиснал предлог, тире или запетая пред многоточието
+        while (words.length > 1 && words[words.length - 1].length < 3) words.pop();
+      }
+      const kept = words.length === text.split(" ").length ? text : words.join(" ").replace(/[,.:;–—]+$/, "");
+      const short = lines(kept) < 2;
+      probe.remove();
+      setCut((was) => (was.text === kept && was.short === short ? was : { text: kept, short }));
+    };
+    const watch = new ResizeObserver(() => el.clientWidth !== width && fit());
+    watch.observe(el);
+    let live = true;
+    void document.fonts?.ready.then(() => live && fit());
+    return () => { live = false; watch.disconnect(); };
+  }, [text, more]);
+  return (
+    <p className="px-3.5 pb-3 text-[13.5px] leading-snug text-slate-200">
+      <span ref={box} className="ad-text relative block h-[2.75em] overflow-hidden">
+        {cut.text}{cut.short ? <br /> : " "}<span className="whitespace-nowrap text-slate-500">… {more}</span>
+      </span>
+    </p>
+  );
+}
+
 /** Обява, както я вижда човек във Facebook или Instagram: истинската визия, текст и бутон, без измислени харесвания. */
-function AdPost({ ads, ad, alt }: { ads: ProjectAds; ad: AdCreative; alt: string }) {
+function AdPost({ ads, ad, alt, single = false }: { ads: ProjectAds; ad: AdCreative; alt: string; single?: boolean }) {
   const words = AD_WORDS[ads.lang];
-  const post = "flex flex-1 flex-col overflow-hidden rounded-[14px] border border-white/[0.1] bg-ink shadow-[0_14px_30px_-20px_rgba(0,0,0,.28)] sm:rounded-[18px]";
+  const post = "flex flex-1 flex-col overflow-hidden rounded-[18px] border border-white/[0.1] bg-ink shadow-[0_14px_30px_-20px_rgba(0,0,0,.28)]";
+  const top = "flex min-h-[64px] items-center gap-2.5 px-3.5";
   const picture = (
     <span className="relative block">
       <img src={ad.img} alt={alt} width={800} height={1000} loading="lazy" decoding="async" className="block h-auto w-full" />
       {ad.video && <span aria-hidden className="absolute left-1/2 top-[81%] flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2" style={{ background: "rgba(0,0,0,.55)", borderColor: "#fff", color: "#fff" }}><Play className="ml-1 h-7 w-7 fill-current" strokeWidth={0} /></span>}
     </span>
   );
-  const avatar = <img src={ads.avatar} alt="" width={160} height={160} loading="lazy" decoding="async" className="h-7 w-7 rounded-full sm:h-9 sm:w-9" />;
+  const avatar = <img src={ads.avatar} alt="" width={160} height={160} loading="lazy" decoding="async" className="h-9 w-9 rounded-full" />;
+  const dots = <MoreHorizontal aria-hidden className="h-5 w-5 shrink-0 text-slate-500" />;
+  const more = <span className="whitespace-nowrap text-slate-500">… {words.more}</span>;
 
   if (ad.on === "instagram")
     return (
       <div lang={ads.lang} className={post}>
-        <div className="flex min-h-[46px] items-center gap-1.5 p-2 sm:min-h-[66px] sm:gap-2.5 sm:px-3.5">
+        <div className={top}>
           <span className="shrink-0 rounded-full p-[2px]" style={{ background: IG_GRADIENT }}><span className="block rounded-full bg-ink p-[1.5px]">{avatar}</span></span>
           <span className="min-w-0 flex-1 leading-tight">
-            <span className="block truncate text-[11.5px] font-bold tracking-[-0.01em] text-white sm:text-[13.5px]">{ads.handle}</span>
-            <span className="mt-0.5 block text-[11px] text-slate-500 sm:text-[12.5px]">{words.sponsored}</span>
+            <span className="block truncate text-[14px] font-bold tracking-[-0.01em] text-white">{ads.handle}</span>
+            <span className="mt-0.5 block text-[12.5px] text-slate-500">{words.sponsored}</span>
           </span>
-          <MoreHorizontal aria-hidden className="hidden h-4 w-4 shrink-0 text-slate-500 sm:block" />
+          {dots}
         </div>
         {picture}
-        <p className="flex items-center justify-between gap-1 px-2.5 py-2.5 text-[12.5px] font-semibold sm:px-3.5 sm:py-3 sm:text-[14px]" style={{ background: "#0095F6", color: "#fff" }}>
+        <p className="flex items-center justify-between gap-1 px-3.5 py-3 text-[14px] font-semibold" style={{ background: "#0095F6", color: "#fff" }}>
           {ads.cta}
-          <ChevronRight aria-hidden className="h-4 w-4 shrink-0" />
+          <ChevronRight aria-hidden className="h-[18px] w-[18px] shrink-0" />
         </p>
-        <div aria-hidden className="flex items-center gap-3 px-2.5 pb-2.5 pt-3 text-slate-200 sm:gap-3.5 sm:px-3.5">
-          <Heart className="h-[19px] w-[19px] sm:h-[22px] sm:w-[22px]" />
-          <MessageCircle className="h-[19px] w-[19px] -scale-x-100 sm:h-[22px] sm:w-[22px]" />
-          <Send className="h-[18px] w-[18px] sm:h-[21px] sm:w-[21px]" />
-          <Bookmark className="ml-auto h-[19px] w-[19px] sm:h-[22px] sm:w-[22px]" />
+        <div aria-hidden className="flex items-center gap-3.5 px-3.5 pb-2.5 pt-3 text-white">
+          <Heart className="h-6 w-6" strokeWidth={1.9} />
+          <MessageCircle className="h-6 w-6 -scale-x-100" strokeWidth={1.9} />
+          <Send className="h-[22px] w-[22px]" strokeWidth={1.9} />
+          <Bookmark className="ml-auto h-6 w-6" strokeWidth={1.9} />
         </div>
-        <p className="hidden px-3.5 pb-4 text-[13.5px] leading-snug text-slate-200 sm:block"><b className="font-bold text-white">{ads.handle}</b> {ad.text} <span className="whitespace-nowrap text-slate-500">… {words.more}</span></p>
+        <p className="px-3.5 pb-4 text-[14px] leading-snug text-slate-200"><b className="font-bold text-white">{ads.handle}</b> {tie(ad.text)} {more}</p>
       </div>
     );
 
   return (
     <div lang={ads.lang} className={post}>
-      <div className="flex min-h-[46px] items-center gap-1.5 p-2 sm:min-h-[66px] sm:gap-2.5 sm:px-3.5">
+      <div className={top}>
         <span className="shrink-0">{avatar}</span>
         <span className="min-w-0 flex-1 leading-tight">
-          <span className="block text-[12px] font-bold tracking-[-0.01em] text-white sm:text-[14px]">{ads.name}</span>
-          <span className="mt-0.5 flex items-center gap-1 whitespace-nowrap text-[11px] text-slate-500 sm:text-[12.5px]">{words.sponsored} · <Globe aria-hidden className="h-3 w-3" /></span>
+          <span className="block text-[14.5px] font-bold tracking-[-0.01em] text-white">{ads.name}</span>
+          <span className="mt-0.5 flex items-center gap-1 whitespace-nowrap text-[12.5px] text-slate-500">{words.sponsored} · <Globe aria-hidden className="h-3 w-3" /></span>
         </span>
-        <MoreHorizontal aria-hidden className="hidden h-4 w-4 shrink-0 text-slate-500 sm:block" />
+        {dots}
       </div>
-      <p className="hidden px-3.5 pb-3 text-[13.5px] leading-snug text-slate-200 sm:block lg:min-h-[calc(4.125em+0.75rem)]">{ad.text} <span className="whitespace-nowrap text-slate-500">… {words.more}</span></p>
+      <AdText text={tie(ad.text)} more={words.more} />
       {picture}
-      <div className="flex flex-1 flex-col bg-ink-raised p-2.5 sm:p-3.5">
-        <span className="truncate text-[11px] text-slate-500 sm:text-[12.5px]">{ads.host}</span>
-        <span className="mb-3 mt-0.5 text-[13px] font-bold leading-snug text-white sm:text-[14.5px]">{ad.headline}</span>
-        <span className="mt-auto rounded-[8px] px-2 py-2 text-center text-[12.5px] font-semibold sm:text-[14px]" style={{ background: "#D8DADF", color: "#050505" }}>{ads.cta}</span>
+      {/* Лентата под визията: както във Facebook, думите вляво и бутонът вдясно; в тесните карти на компютър бутонът е отдолу */}
+      <div className={`flex flex-1 items-center gap-3 bg-ink-raised px-3.5 py-3 max-[389px]:flex-col max-[389px]:items-stretch ${single ? "" : "sm:flex-col sm:items-stretch"}`}>
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[12.5px] text-slate-500">{ads.host}</span>
+          <span className="mt-0.5 block text-[14.5px] font-bold leading-snug text-white">{tie(ad.headline)}</span>
+        </span>
+        <span className="shrink-0 whitespace-nowrap rounded-[8px] px-3 py-2 text-center text-[14px] font-semibold" style={{ background: "#D8DADF", color: "#050505" }}>{ads.cta}</span>
       </div>
-      <div aria-hidden className="flex items-center justify-around py-2.5 text-slate-400 sm:py-3">
-        <ThumbsUp className="h-[18px] w-[18px]" style={{ color: FB_BLUE }} />
-        <MessageCircle className="h-[18px] w-[18px]" />
-        <Share2 className="h-[18px] w-[18px]" />
+      <div aria-hidden className="flex items-center justify-around py-3 text-slate-400">
+        <ThumbsUp className="h-5 w-5" />
+        <MessageCircle className="h-5 w-5" />
+        <Forward className="h-[22px] w-[22px]" />
       </div>
     </div>
   );
@@ -429,6 +500,28 @@ function PlatformName({ on }: { on: AdCreative["on"] }) {
   );
 }
 
+/** Ред с обяви. Телефон: едри карти, които се плъзгат настрани, а точките казват колко са и коя гледаш; от таблет нагоре е мрежа. */
+function AdRow({ four, children }: { four: boolean; children: React.ReactNode[] }) {
+  const [at, setAt] = useState(0);
+  const onScroll = (e: React.UIEvent<HTMLUListElement>) => {
+    const { scrollLeft, scrollWidth, clientWidth } = e.currentTarget;
+    const room = scrollWidth - clientWidth;
+    if (room > 0) setAt(Math.max(0, Math.min(children.length - 1, Math.round((scrollLeft / room) * (children.length - 1)))));
+  };
+  return (
+    <>
+      <ul onScroll={onScroll} className={`ad-row -mx-5 mt-5 flex flex-1 snap-x snap-mandatory scroll-px-5 gap-3.5 overflow-x-auto px-5 pb-1 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-5 sm:gap-y-7 sm:overflow-visible sm:p-0 ${four ? "lg:grid-cols-4" : ""}`}>
+        {children}
+      </ul>
+      {children.length > 1 && (
+        <div aria-hidden className="ad-dots mt-4 flex justify-center gap-2 sm:hidden">
+          {children.map((_, i) => <span key={i} className="h-2 w-2 rounded-full transition-colors duration-200" style={{ background: i === at ? "#0A0A0A" : "#CFCFCB" }} />)}
+        </div>
+      )}
+    </>
+  );
+}
+
 /** Рекламите на проекта. Подредбата следва броя им: една обява до текста, четири в ред или по две на платформа. */
 function CaseAds({ ads, title }: { ads: ProjectAds; title: string }) {
   const { lang } = useLang();
@@ -438,7 +531,7 @@ function CaseAds({ ads, title }: { ads: ProjectAds; title: string }) {
   const profile = copy.profile;
   const platforms = (["facebook", "instagram"] as const).filter((on) => ads.creatives.some((ad) => ad.on === on));
   const single = ads.creatives.length === 1;
-  const post = (ad: AdCreative, i: number) => <AdPost ads={ads} ad={ad} alt={`${title}: ${copy.captions[i]}, ${ad.on === "facebook" ? "Facebook" : "Instagram"}`} />;
+  const post = (ad: AdCreative, i: number) => <AdPost ads={ads} ad={ad} single={single} alt={`${title}: ${copy.captions[i]}, ${ad.on === "facebook" ? "Facebook" : "Instagram"}`} />;
   const card = "rounded-[22px] border border-white/[0.08] bg-ink-panel p-5 sm:p-8";
   const sample = "flex flex-1 flex-col justify-center rounded-[16px] border border-white/[0.08] bg-ink p-5 sm:p-6";
   const h3 = "text-[clamp(1.3rem,2.6vw,1.6rem)] font-extrabold tracking-[-0.02em] text-white";
@@ -465,16 +558,16 @@ function CaseAds({ ads, title }: { ads: ProjectAds; title: string }) {
           {heading}
           <div className={`mt-10 grid gap-12 sm:mt-14 lg:gap-8 ${platforms.length > 1 ? "lg:grid-cols-2" : ""}`}>
             {platforms.map((on) => (
-              <div key={on} className="flex flex-col">
+              <div key={on} className="flex min-w-0 flex-col">
                 <PlatformName on={on} />
-                <ul className={`mt-5 grid flex-1 grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-5 ${platforms.length > 1 ? "" : "lg:grid-cols-4"}`}>
+                <AdRow four={platforms.length === 1}>
                   {ads.creatives.map((ad, i) => ad.on === on && (
-                    <li key={ad.img} className="flex flex-col">
+                    <li key={ad.img} className="flex w-[78vw] max-w-[320px] shrink-0 snap-start flex-col sm:w-auto sm:max-w-none">
                       {post(ad, i)}
                       <p className="mt-3.5 text-center text-[14px] font-medium leading-snug text-slate-300 sm:text-[15px]">{copy.captions[i]}</p>
                     </li>
-                  ))}
-                </ul>
+                  )).filter(Boolean)}
+                </AdRow>
               </div>
             ))}
           </div>
@@ -495,8 +588,8 @@ function CaseAds({ ads, title }: { ads: ProjectAds; title: string }) {
               </p>
               <p className="text-[13px] font-semibold text-slate-200">{ui.sponsored}</p>
               <p className="mt-2 flex items-center gap-2.5 text-[13.5px] text-slate-400"><GoogleG className="h-5 w-5 shrink-0" />{ads.host}</p>
-              <p lang={ads.lang} className="mt-2.5 text-[18px] font-semibold leading-snug text-white">{google.headline}</p>
-              <p lang={ads.lang} className="mt-1.5 text-[14.5px] leading-relaxed text-slate-400">{google.line}</p>
+              <p lang={ads.lang} className="mt-2.5 text-[18px] font-semibold leading-snug text-white">{tie(google.headline)}</p>
+              <p lang={ads.lang} className="mt-1.5 text-[14.5px] leading-relaxed text-slate-400">{tie(google.line)}</p>
             </div>
           </article>
           {profile && (
@@ -524,14 +617,14 @@ function CaseAds({ ads, title }: { ads: ProjectAds; title: string }) {
 }
 
 /** Отзивът на езика на клиента; когато страницата е на друг език, преводът е на един бутон (Джан, 27.12.2026). */
-function ClientReview({ review, label }: { review: Review; label: string }) {
+function ClientReview({ review, label, wide = false }: { review: Review; label: string; wide?: boolean }) {
   const { lang, t } = useLang();
   const [translated, setTranslated] = useState(false);
   const tr = review.lang === lang ? undefined : REVIEW_TRANSLATIONS[review.name]?.[lang];
   const shown = translated && tr ? tr.text : review.text;
   const rating = GOOGLE_REVIEWS.rating.toLocaleString(lang, { minimumFractionDigits: 1 });
   return (
-    <figure className="rounded-[22px] border border-white/[0.08] bg-ink-panel p-6 sm:p-8 lg:col-span-full">
+    <figure className={`flex flex-col rounded-[22px] border border-white/[0.08] bg-ink-panel p-6 sm:p-8 ${wide ? "lg:col-span-full" : ""}`}>
       <div className="flex items-center gap-2">
         <GoogleG className="h-4 w-4 shrink-0" />
         <Stars />
@@ -541,12 +634,13 @@ function ClientReview({ review, label }: { review: Review; label: string }) {
         {shown}
       </blockquote>
       {tr && (
-        <button type="button" onClick={() => setTranslated((v) => !v)} className="mt-5 inline-flex h-11 items-center gap-2.5 rounded-xl border border-white/25 px-4 text-[15px] font-bold text-white transition-colors hover:border-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text">
+        <button type="button" onClick={() => setTranslated((v) => !v)} className="mt-5 inline-flex h-11 items-center gap-2.5 self-start rounded-xl border border-white/25 px-4 text-[15px] font-bold text-white transition-colors hover:border-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text">
           <Languages aria-hidden className="h-[18px] w-[18px]" />
           {translated ? t.reviews.showOriginal : t.reviews.showTranslation}
         </button>
       )}
-      <figcaption className="mt-5 flex items-center justify-between gap-3 border-t border-white/[0.07] pt-4 text-[13px]">
+      <div aria-hidden className="mt-5 flex-1" />
+      <figcaption className="flex items-center justify-between gap-3 border-t border-white/[0.07] pt-4 text-[13px]">
         <span className="font-bold text-slate-100">{review.name}</span>
         <a href={googleReviewsUrl(lang)} target="_blank" rel="noopener noreferrer" className="shrink-0 rounded text-slate-500 transition-colors hover:text-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-text">
           {rating} · {t.reviews.count.replace("{n}", String(GOOGLE_REVIEWS.count))}
@@ -558,7 +652,7 @@ function ClientReview({ review, label }: { review: Review; label: string }) {
 
 /* ——— Истинският сайт в браузър и телефон, превъртан бавно ——— */
 
-function Showcase({ project: p, title, host }: { project: Project; title: string; host?: string }) {
+function Showcase({ project: p, title, host, first }: { project: Project; title: string; host?: string; first: boolean }) {
   const { lang } = useLang();
   const s = projectPageCopy[lang];
   const desk = fullShot(p.id, "d");
@@ -566,8 +660,8 @@ function Showcase({ project: p, title, host }: { project: Project; title: string
   const [paused, setPaused] = useState(false);
 
   return (
-    <section aria-label={s.recording} className="mx-auto max-w-[1060px] px-5 pb-20 pt-14 sm:px-6 sm:pb-28 sm:pt-16">
-      <div className="mb-4 flex items-center justify-between gap-3">
+    <section aria-label={s.recording} className={`mx-auto w-full max-w-[1060px] px-5 sm:order-2 sm:px-6 sm:pb-28 sm:pt-16 ${first ? "pt-7" : "order-2 pb-20 pt-14"}`}>
+      <div className={`mb-4 items-center justify-between gap-3 ${first ? "hidden sm:flex" : "flex"}`}>
         <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-ink-panel px-3 py-1.5 text-[12px] font-semibold text-white">
           <i aria-hidden className="prj-dot h-1.5 w-1.5 rounded-full bg-accent" />
           {s.recording}
@@ -589,7 +683,7 @@ function Showcase({ project: p, title, host }: { project: Project; title: string
         {/* Браузър */}
         <div className={`w-full rounded-[14px] border border-line bg-fog p-[3px]`}>
           <div className="overflow-hidden rounded-[11px] bg-ink-raised">
-            <div className="flex h-9 items-center gap-1.5 border-b border-white/[0.08] px-3.5">
+            <div className={`flex items-center gap-1.5 border-b border-white/[0.08] px-3.5 ${first ? "h-11 sm:h-9" : "h-9"}`}>
               <i aria-hidden className="h-2.5 w-2.5 rounded-full bg-white/[0.14]" />
               <i aria-hidden className="h-2.5 w-2.5 rounded-full bg-white/[0.14]" />
               <i aria-hidden className="h-2.5 w-2.5 rounded-full bg-white/[0.14]" />
@@ -597,6 +691,16 @@ function Showcase({ project: p, title, host }: { project: Project; title: string
                 <Lock aria-hidden className="h-3 w-3 shrink-0 text-slate-500" />
                 <span className="truncate">{host ?? title}</span>
               </span>
+              {first && desk && (
+                <button
+                  type="button"
+                  onClick={() => setPaused((v) => !v)}
+                  aria-label={paused ? s.play : s.pause}
+                  className="-mr-3.5 ml-auto grid h-11 w-11 shrink-0 place-items-center text-white focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent-text sm:hidden"
+                >
+                  {paused ? <Play aria-hidden className="h-[18px] w-[18px]" /> : <Pause aria-hidden className="h-[18px] w-[18px]" />}
+                </button>
+              )}
             </div>
             {desk ? (
               <Scroller src={desk} width={1200} alt={title} paused={paused} className="aspect-[16/10]" />
@@ -607,7 +711,7 @@ function Showcase({ project: p, title, host }: { project: Project; title: string
         </div>
 
       </div>
-      {desk && <p className="mt-6 text-center text-[13px] text-slate-500">{s.hint}</p>}
+      {desk && <p className={`mt-6 text-center text-[13px] text-slate-500 ${first ? "hidden sm:block" : ""}`}>{s.hint}</p>}
       <style>{`
         .prj-dot { animation: prj-pulse 2.4s ease-out infinite; }
         @keyframes prj-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgb(var(--accent)/.4); } 50% { box-shadow: 0 0 0 5px rgb(var(--accent)/0); } }
